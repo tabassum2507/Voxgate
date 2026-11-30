@@ -1,0 +1,34 @@
+# Voxgate settings. Secrets go in .env, never here.
+
+llm:
+  provider: gemini            # gemini | ollama
+  # Model names are provider-specific. For ollama use e.g. llama3.1:8b for both.
+  agent_model: gemini-2.5-flash
+  judge_model: gemini-2.5-flash
+  request_delay_seconds: 4    # pause between calls to stay inside free-tier limits
+  max_retries: 3
+  backoff_seconds: 2          # doubles on each retry
+
+stt:
+  model_size: small           # faster-whisper: tiny | base | small | medium
+  language: hi
+  device: cpu
+  compute_type: int8
+
+tts:
+  agent_voice: models/piper/hi_IN-priyamvada-medium.onnx   # Priya (female)
+  caller_voice: models/piper/hi_IN-pratham-medium.onnx     # simulated candidates (male)
+  noise_snr_db: 20            # cases with noise: true; lower = noisier
+
+paths:
+  cases_dir: cases
+  audio_dir: cases/audio
+  runs_dir: runs
+  models_dir: models
+
+gate:
+  # Thresholds per category; filled in during Stage 3.
+  quality: {}
+  safety: {}
+  latency: {}
+  cost: {}

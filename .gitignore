@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Generated output
+runs/*
+!runs/.gitkeep
+cases/audio/
+
+# Virtual environments
+venv/
+.venv/
+
+# Model files
+models/
+*.onnx
+*.onnx.json
+*.bin
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
