@@ -24,8 +24,13 @@ llm:
     fallback_models: [gemini-3.7-flash, gemini-3.8-flash]
 
 stt:
-  model_size: small # faster-whisper: tiny | base | small | medium
+  provider: groq # groq | local
+  model: whisper-large-v3-turbo # Groq model (whisper-large-v3 is also available to this key)
   language: hi
+  timeout_seconds: 10
+  fallback: local # used when Groq fails (429/5xx/timeout); remove to fail instead
+  # local faster-whisper (fallback, or provider: local)
+  local_model_size: base # tiny | base | small | medium
   device: cpu
   compute_type: int8
 
