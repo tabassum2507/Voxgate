@@ -1,9 +1,10 @@
 // Build-time params for the dynamic routes (server only).
 //
-// Static export (NEXT_PUBLIC_STATIC=1): every run and call in public/data, written by
-// `python scripts/export_static.py`.
-// Live API mode: Cache Components needs at least one param at build time; any real
-// id is rendered on request, so a placeholder is enough.
+// Recorded runs (NEXT_PUBLIC_STATIC=1): prerender every run and call in public/data,
+// written by `python scripts/export_static.py`.
+// Live API mode: Cache Components needs at least one param at build time.
+// Either way, ids not listed here are still rendered on request (the page loads its
+// data in the browser), so a placeholder is enough when there is nothing to list.
 import fs from "node:fs";
 import path from "node:path";
 

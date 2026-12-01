@@ -1,8 +1,6 @@
-import { Info } from "lucide-react";
 import { LiveCall } from "@/components/demo/LiveCall";
-import { Card, CardContent } from "@/components/ui/card";
-import { IS_STATIC } from "@/lib/api";
 
+// The demo turns itself on when the server has GROQ_API_KEY (LiveCall asks GET /api/agent).
 export default function CallDemoPage() {
   return (
     <div className="space-y-6">
@@ -12,17 +10,7 @@ export default function CallDemoPage() {
           A Hinglish recruiter voice agent. Speak in Hindi, English or Hinglish, then end the call to see how Voxgate grades it.
         </p>
       </div>
-      {IS_STATIC ? (
-        <Card>
-          <CardContent className="flex items-start gap-3 text-sm text-muted-foreground">
-            <Info className="mt-0.5 size-4 shrink-0" />
-            The live demo needs the server version of this dashboard (it calls the agent from an API route).
-            This static snapshot only shows recorded runs.
-          </CardContent>
-        </Card>
-      ) : (
-        <LiveCall />
-      )}
+      <LiveCall />
       <p className="text-center text-xs text-muted-foreground">
         Live demo uses browser speech recognition; release tests use Whisper.
       </p>

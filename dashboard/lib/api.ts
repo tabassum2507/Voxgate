@@ -3,6 +3,8 @@
 //   static: public/data/*.json from scripts/export_static.py (NEXT_PUBLIC_STATIC=1)
 import type { CallDetail, Finding, RunDetail, RunListItem } from "./types";
 
+// NEXT_PUBLIC_STATIC=1: read recorded runs from public/data/*.json (e.g. on Vercel).
+// It does not change the build; the server and its API routes (live demo) still run.
 export const IS_STATIC = process.env.NEXT_PUBLIC_STATIC === "1";
 const API = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 

@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </Link>
               </nav>
               <span className="ml-auto hidden rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground sm:inline">
-                {IS_STATIC ? "static snapshot" : "live API"}
+                {IS_STATIC ? "recorded runs" : "live API"}
               </span>
             </div>
           </header>

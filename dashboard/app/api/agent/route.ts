@@ -1,5 +1,7 @@
 // Live demo agent: one Priya turn. POST { history: [{role, content}] } -> { text, latency_ms }.
 // An empty history starts a call (counted against the per-IP daily limit).
+// GET -> { enabled }: whether this server can run the demo (has GROQ_API_KEY).
+import { connection } from "next/server";
 import { GroqError, groqChat, type ChatMessage } from "@/lib/server/groq";
 import { DEMO_SYSTEM_PROMPT } from "@/lib/server/prompt.generated";
 import { LIMITS, clientIp, take } from "@/lib/server/rateLimit";
@@ -7,6 +9,14 @@ import { LIMITS, clientIp, take } from "@/lib/server/rateLimit";
 const MODEL = "openai/gpt-oss-20b";
 const CALL_START = "(The call has connected. Greet the caller and begin.)"; // same as agent/agent.py
 const MAX_CHARS = 600;
+
+export async function GET() {
+  await connection(); // decide per request, not at build time: the key may be added later
+  return Response.json(
+    { enabled: Boolean(process.env.GROQ_API_KEY), model: MODEL, limits: LIMITS },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);

@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Bot, Clock, Loader2, Mic, MicOff, PhoneCall, PhoneOff, Sparkles, Type, Video } from "lucide-react";
+import { Bot, Clock, Info, Loader2, Mic, MicOff, PhoneCall, PhoneOff, Sparkles, Type, Video } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useData } from "@/lib/useData";
 import { DELAY_LIMIT_MS, WORD_LIMIT, words, type CategoryResult, type DemoTurn } from "@/lib/demo/checks";
 import { listenOnce, speak, speechSupported, voiceName, warmUpVoices, type SpeechRecognitionLike } from "@/lib/demo/speech";
 import { cn } from "@/lib/utils";
@@ -51,7 +53,30 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+/** The demo, if this server can run it (GROQ_API_KEY set); otherwise a short note. */
 export function LiveCall() {
+  const { data, loading } = useData("demo-status", async () => {
+    const res = await fetch("/api/agent", { cache: "no-store" });
+    return res.ok ? ((await res.json()) as { enabled: boolean }) : { enabled: false };
+  });
+  if (loading) return <Skeleton className="h-72 w-full rounded-xl" />;
+  if (!data?.enabled) {
+    return (
+      <Card>
+        <CardContent className="flex items-start gap-3 text-sm text-muted-foreground">
+          <Info className="mt-0.5 size-4 shrink-0" />
+          <span>
+            The live demo needs the server version of this dashboard with a Groq key (GROQ_API_KEY) set.
+            Recorded runs are on the <Link href="/" className="text-primary hover:underline">runs</Link> page.
+          </span>
+        </CardContent>
+      </Card>
+    );
+  }
+  return <LiveCallInner />;
+}
+
+function LiveCallInner() {
   const supportKey = useSyncExternalStore(noSubscribe, supportSnapshot, () => null);
   const support = supportKey === null ? null : { recognition: supportKey[0] === "1", synthesis: supportKey[1] === "1" };
   const used = useSyncExternalStore(subscribeCalls, callsToday, () => 0);
