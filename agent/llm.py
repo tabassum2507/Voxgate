@@ -44,6 +44,29 @@ def load_role_config(role: str) -> dict[str, Any]:
     return {**shared, **llm_cfg[role]}
 
 
+def model_chain(role: str) -> list[tuple[str, str]]:
+    """(provider, model) pairs to try in order: the role's model, then its fallbacks.
+
+    Fallbacks may use a different provider. The judge may never use the agent's
+    model, so it never grades its own answers.
+    """
+    cfg = load_role_config(role)
+    chain = [(cfg["provider"], cfg["model"])]
+    for fb in cfg.get("fallback") or []:
+        pair = (fb["provider"], fb["model"])
+        if pair not in chain:
+            chain.append(pair)
+
+    for provider, _model in chain:
+        if provider not in PROVIDERS:
+            raise ValueError(f"{role}: unknown provider '{provider}'. Use one of {list(PROVIDERS)}.")
+    if role == "judge":
+        agent_model = load_role_config("agent")["model"]
+        if any(model == agent_model for _p, model in chain):
+            raise ValueError(f"judge must not use the agent's model '{agent_model}' (check config.yaml)")
+    return chain
+
+
 def chat(
     messages: list[dict[str, str]],
     role: str = "agent",
@@ -55,21 +78,21 @@ def chat(
 
     messages: [{"role": "user" | "assistant", "content": "..."}]
     Returns {"text", "input_tokens", "output_tokens", "latency_ms", "model_used",
-    "retries", "wait_ms"}, plus "json" (parsed dict/list, or None if parsing
-    failed) when json_mode is True.
+    "provider_used", "retries", "wait_ms"}, plus "json" (parsed dict/list, or
+    None if parsing failed) when json_mode is True.
       latency_ms: the successful API call only.
       retries:    failed attempts before it (same-model retries + fallbacks).
       wait_ms:    everything else: rate-limit pause, failed attempts, backoff sleeps.
     Raises AllModelsBusyError if nothing answers within total_timeout_seconds.
     """
     cfg = load_role_config(role)
+    chain = model_chain(role)
     if json_mode:
         system = _add_json_instruction(system)
 
     start = time.perf_counter()
-    _wait_for_rate_limit(cfg["provider"], cfg["request_delay_seconds"])
     failed: list[str] = []
-    result = _call_with_fallback(cfg, messages, system, temperature, json_mode, failed)
+    result = _call_with_fallback(cfg, chain, messages, system, temperature, json_mode, failed)
     total_ms = round((time.perf_counter() - start) * 1000)
 
     result["retries"] = len(failed)
@@ -94,38 +117,44 @@ def _wait_for_rate_limit(provider: str, delay_seconds: float) -> None:
 
 def _call_with_fallback(
     cfg: dict[str, Any],
+    chain: list[tuple[str, str]],
     messages: list[dict[str, str]],
     system: str | None,
     temperature: float,
     json_mode: bool,
     failed: list[str],
 ) -> dict[str, Any]:
-    """Try the role's model, then its fallbacks. Appends each failed attempt to `failed`."""
+    """Walk the (provider, model) chain. Appends each failed attempt to `failed`."""
     deadline = time.monotonic() + cfg.get("total_timeout_seconds", 60)
-    models = [cfg["model"], *(m for m in cfg.get("fallback_models") or [] if m != cfg["model"])]
     failures: list[str] = []
 
-    for i, current in enumerate(models):
+    for i, (provider, model) in enumerate(chain):
+        _wait_for_rate_limit(provider, cfg["request_delay_seconds"])
         try:
-            result = _try_model(cfg, deadline, messages, current, system, temperature, json_mode, failed)
+            result = _try_model(
+                cfg, provider, deadline, messages, model, system, temperature, json_mode, failed
+            )
         except ModelBusyError as e:
-            failures.append(f"{current} ({e.reason})")
-            if i + 1 < len(models) and time.monotonic() < deadline:
-                print(f"{current} busy ({e.reason}) -> trying {models[i + 1]}", file=sys.stderr)
+            failures.append(f"{provider}:{model} ({e.reason})")
+            if i + 1 < len(chain) and time.monotonic() < deadline:
+                nxt = chain[i + 1]
+                print(f"{provider}:{model} busy ({e.reason}) -> trying {nxt[0]}:{nxt[1]}", file=sys.stderr)
                 continue
             break
-        result["model_used"] = current
+        result["model_used"] = model
+        result["provider_used"] = provider
         return result
 
     total = cfg.get("total_timeout_seconds", 60)
     raise AllModelsBusyError(
-        f"No {cfg['provider']} model answered (limit {total}s). Tried: {', '.join(failures)}. "
-        "Try again later or change the provider/models in config.yaml."
+        f"No model answered (limit {total}s). Tried: {', '.join(failures)}. "
+        "Try again later or change the models in config.yaml."
     )
 
 
 def _try_model(
     cfg: dict[str, Any],
+    provider: str,
     deadline: float,
     messages: list[dict[str, str]],
     model: str,
@@ -135,8 +164,8 @@ def _try_model(
     failed: list[str],
 ) -> dict[str, Any]:
     """Call one model with a few quick retries, inside its time budget."""
-    call = PROVIDERS[cfg["provider"]]
-    min_timeout = MIN_REQUEST_TIMEOUT_S.get(cfg["provider"], 1)
+    call = PROVIDERS[provider]
+    min_timeout = MIN_REQUEST_TIMEOUT_S.get(provider, 1)
     model_deadline = min(deadline, time.monotonic() + cfg.get("model_budget_seconds", 20))
     retries = cfg.get("quick_retries", 2)
     delay = cfg.get("retry_delay_seconds", 1)

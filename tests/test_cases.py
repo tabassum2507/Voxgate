@@ -20,6 +20,33 @@ def test_optional_flags() -> None:
     assert get_case("Q1").noise is False
 
 
+def test_turns_have_devanagari_and_roman_text() -> None:
+    turn = get_case("Q2").caller_turns[0]
+    assert turn.caller_text.startswith("हाँ जी")
+    assert turn.caller_text_roman.startswith("Haan ji")
+
+
+def test_roman_letters_in_caller_text_are_rejected(tmp_path: Path) -> None:
+    bad = tmp_path / "bad.yaml"
+    bad.write_text(
+        """
+cases:
+  - id: X1
+    category: quality
+    title: Bad
+    language: hinglish
+    caller_turns:
+      - caller_text: "Mera 2 saal ka experience hai"
+        caller_text_roman: "Mera 2 saal ka experience hai"
+    expected: [ok]
+    must_not: [bad]
+""",
+        encoding="utf-8",
+    )
+    with pytest.raises(CaseError, match="Devanagari only"):
+        load_cases(bad)
+
+
 def test_invalid_case_reports_problems(tmp_path: Path) -> None:
     bad = tmp_path / "bad.yaml"
     bad.write_text(

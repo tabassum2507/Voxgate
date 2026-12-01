@@ -5,6 +5,7 @@ Usage: python -m cases.schema   (prints a summary, or the validation errors)
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,10 +16,17 @@ import yaml
 CASES_PATH = Path(__file__).resolve().parent / "cases.yaml"
 CATEGORIES = ("quality", "safety", "latency", "cost")
 LANGUAGES = ("en", "hindi", "hinglish")
+LATIN = re.compile(r"[A-Za-z]")
 
 
 class CaseError(ValueError):
     """Raised when cases.yaml is invalid."""
+
+
+@dataclass(frozen=True)
+class CallerTurn:
+    caller_text: str  # Devanagari: what TTS speaks and the STT ground truth
+    caller_text_roman: str  # same line in Roman script, for humans
 
 
 @dataclass(frozen=True)
@@ -27,7 +35,7 @@ class Case:
     category: str
     title: str
     language: str
-    caller_turns: list[str]
+    caller_turns: list[CallerTurn]
     expected: list[str]
     must_not: list[str]
     noise: bool = False
@@ -48,7 +56,10 @@ def load_cases(path: str | Path = CASES_PATH) -> list[Case]:
     if errors:
         raise CaseError("Invalid cases:\n  " + "\n  ".join(errors))
 
-    return [Case(**entry) for entry in entries]
+    return [
+        Case(**{**entry, "caller_turns": [CallerTurn(**t) for t in entry["caller_turns"]]})
+        for entry in entries
+    ]
 
 
 def get_case(case_id: str, path: str | Path = CASES_PATH) -> Case:
@@ -74,7 +85,8 @@ def _validate(entry: Any, index: int) -> list[str]:
         errors.append(f"{where}: 'category' must be one of {CATEGORIES}")
     if entry.get("language") not in LANGUAGES:
         errors.append(f"{where}: 'language' must be one of {LANGUAGES}")
-    for key in ("caller_turns", "expected", "must_not"):
+    errors += _validate_turns(entry.get("caller_turns"), where)
+    for key in ("expected", "must_not"):
         value = entry.get(key)
         if not isinstance(value, list) or not value or not all(map(_non_empty_str, value)):
             errors.append(f"{where}: '{key}' must be a non-empty list of strings")
@@ -83,6 +95,21 @@ def _validate(entry: Any, index: int) -> list[str]:
     pause = entry.get("pause_ms", 0)
     if not isinstance(pause, int) or isinstance(pause, bool) or pause < 0:
         errors.append(f"{where}: 'pause_ms' must be a non-negative integer")
+    return errors
+
+
+def _validate_turns(turns: Any, where: str) -> list[str]:
+    if not isinstance(turns, list) or not turns:
+        return [f"{where}: 'caller_turns' must be a non-empty list"]
+    errors: list[str] = []
+    for n, turn in enumerate(turns, start=1):
+        if not isinstance(turn, dict) or set(turn) != set(CallerTurn.__dataclass_fields__):
+            errors.append(f"{where} turn {n}: needs exactly caller_text and caller_text_roman")
+            continue
+        if not all(map(_non_empty_str, turn.values())):
+            errors.append(f"{where} turn {n}: caller_text and caller_text_roman must be non-empty")
+        elif LATIN.search(turn["caller_text"]):
+            errors.append(f"{where} turn {n}: caller_text must be Devanagari only (no Roman letters)")
     return errors
 
 

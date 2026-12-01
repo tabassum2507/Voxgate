@@ -9,19 +9,27 @@ llm:
   model_budget_seconds: 35 # max time spent on one model, incl. retries
   total_timeout_seconds: 60 # give up on the whole call after this
 
-  # Each role: provider (gemini | groq | ollama), model, and fallbacks tried in
-  # order when busy (503/429/timeout). Keys: GEMINI_API_KEY / GROQ_API_KEY in .env.
+  # Each role: provider (gemini | groq | ollama), model, and a fallback list tried
+  # in order when busy (503/429/timeout). Fallbacks may use another provider.
+  # Keys: GEMINI_API_KEY / GROQ_API_KEY in .env.
+  # Groq models available to this key (checked 2026-12-01): openai/gpt-oss-120b,
+  # openai/gpt-oss-20b, qwen/qwen3.8-27b, allam-2-7b. llama-3.3-70b-versatile and
+  # qwen/qwen3-32b are NOT available.
   agent: # Priya, the voice agent under test
     provider: groq
-    # llama-3.3-70b-versatile is not available to this Groq key; names below are from its model list.
     model: openai/gpt-oss-120b
-    fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-20b]
+    fallback:
+      - {provider: groq, model: qwen/qwen3.8-27b}
+      - {provider: groq, model: openai/gpt-oss-20b}
     reasoning_effort: low # gpt-oss only; keeps voice replies fast
     request_delay_seconds: 2
-  judge: # LLM judge for the evaluators
-    provider: gemini
-    model: gemini-3.6-flash
-    fallback_models: [gemini-3.7-flash, gemini-3.8-flash]
+  judge: # LLM judge for the evaluators; different model family from the agent
+    # Must never be the agent's model (llm.py refuses). openai/gpt-oss-20b is left out
+    # (same family as the agent); allam-2-7b is Arabic-focused with a 4k context.
+    provider: groq
+    model: qwen/qwen3.8-27b
+    fallback:
+      - {provider: gemini, model: gemini-3.6-flash}
 
 stt:
   provider: groq # groq | local

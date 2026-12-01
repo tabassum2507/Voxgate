@@ -6,7 +6,7 @@ pydub = pytest.importorskip("pydub")
 from pydub.generators import Sine  # noqa: E402
 
 from agent import tts  # noqa: E402
-from cases.schema import Case  # noqa: E402
+from cases.schema import CallerTurn, Case  # noqa: E402
 from scripts import make_caller_audio as mca  # noqa: E402
 
 
@@ -28,7 +28,8 @@ def test_existing_recordings_are_never_overwritten(tmp_path: Path, monkeypatch: 
         return {"duration_ms": 800, "latency_ms": 1}
 
     monkeypatch.setattr(tts, "speak", fake_speak)
-    case = Case("T1", "quality", "t", "en", ["one", "two"], ["x"], ["y"], noise=True)
+    turns = [CallerTurn("एक", "ek"), CallerTurn("दो", "do")]
+    case = Case("T1", "quality", "t", "hinglish", turns, ["x"], ["y"], noise=True)
 
     mine = tmp_path / "T1" / "turn_1.wav"
     mine.parent.mkdir(parents=True)

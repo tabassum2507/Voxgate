@@ -70,12 +70,13 @@ def make_case(case: Case, audio_dir: Path, snr_db: float) -> CaseResult:
     case_dir.mkdir(parents=True, exist_ok=True)
     result = CaseResult(case.id, len(case.caller_turns), noise=case.noise, pause_ms=case.pause_ms)
 
-    for n, text in enumerate(case.caller_turns, start=1):
+    for n, turn in enumerate(case.caller_turns, start=1):
         path = case_dir / f"turn_{n}.wav"
         if path.exists():
             result.kept += 1
         else:
-            make_turn(text, path, case.noise, case.pause_ms, snr_db)
+            # Devanagari caller_text: Piper's Hindi voice mispronounces Roman script.
+            make_turn(turn.caller_text, path, case.noise, case.pause_ms, snr_db)
             result.made += 1
         result.seconds += tts.wav_duration_ms(path) / 1000
     return result
