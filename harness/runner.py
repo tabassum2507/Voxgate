@@ -14,9 +14,13 @@ Run and call metadata go into runs/voxgate.db (SQLite tables: runs, calls).
 The free-tier request delay from config.yaml is applied inside llm.chat(); it is
 not part of response_delay_ms, so it never shows up as silence in call.wav.
 
+Also writes runs/<run_id>/run.json: the configured agent model and its fallbacks,
+so the gate can check which model really answered each turn.
+
 Usage:
     python -m harness.runner --agent v1_good
     python -m harness.runner --agent v2_broken --cases Q1,S1
+    python -m harness.runner --agent v1_good --no-fallback   # clean comparison run
 """
 
 from __future__ import annotations
@@ -31,6 +35,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from agent import llm
 from agent.agent import VoiceAgent
 from agent.config import ROOT, load_config, resolve
 from cases.schema import Case, load_cases
@@ -44,8 +49,13 @@ def run_suite(
     case_ids: list[str] | None = None,
     runs_dir: Path | None = None,
     audio_dir: Path | None = None,
+    allow_fallback: bool = True,
 ) -> str:
-    """Run the cases (all, or case_ids) against a prompt version. Returns the run_id."""
+    """Run the cases (all, or case_ids) against a prompt version. Returns the run_id.
+
+    allow_fallback=False: the agent never switches to a fallback model; a turn the
+    configured model cannot answer fails the case (recorded as a runner error).
+    """
     paths = load_config()["paths"]
     runs_dir = runs_dir or resolve(paths["runs_dir"])
     audio_dir = audio_dir or resolve(paths["audio_dir"])
@@ -53,8 +63,10 @@ def run_suite(
     _check_audio(cases, audio_dir)
 
     agent = VoiceAgent(agent_version)  # fails fast on an unknown prompt version
+    llm.set_fallback("agent", allow_fallback)
     run_id = f"{datetime.now():%Y%m%d_%H%M%S}_{agent_version}"
     run_dir = runs_dir / run_id
+    _write_run_meta(run_dir, run_id, agent_version, allow_fallback)
     db = _open_db(runs_dir / "voxgate.db")
     _insert_run(db, run_id, agent_version, len(cases))
 
@@ -71,6 +83,21 @@ def run_suite(
     db.close()
     _print_summary(run_id, run_dir, summaries)
     return run_id
+
+
+def _write_run_meta(run_dir: Path, run_id: str, agent_version: str, allow_fallback: bool) -> None:
+    """runs/<run_id>/run.json: what the agent was SUPPOSED to run on."""
+    chain = llm.model_chain("agent")
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "run.json").write_text(json.dumps({
+        "run_id": run_id,
+        "agent_version": agent_version,
+        "agent_provider": chain[0][0],
+        "agent_model": chain[0][1],
+        "fallback_models": [m for _p, m in chain[1:]] if allow_fallback else [],
+        "fallback_allowed": allow_fallback,
+        "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }, indent=2), encoding="utf-8")
 
 
 def run_case(
@@ -96,12 +123,17 @@ def run_case(
         history.append({"role": "assistant", "content": opening["reply_text"]})
         on_turn()
 
+        english = case.language == "en"
         for n, caller in enumerate(case.caller_turns, start=1):
             caller_wav = audio_dir / case.id / f"turn_{n}.wav"
-            result = agent.voice_turn(caller_wav, history, reply_wav=case_dir / f"agent_{n}.wav")
+            result = agent.voice_turn(
+                caller_wav, history, reply_wav=case_dir / f"agent_{n}.wav",
+                stt_language="en" if english else None,
+            )
             turns.append({
                 "turn": n,
-                "caller_script": caller.caller_text,
+                # What the caller audio actually says: English cases are spoken from the Roman text.
+                "caller_script": caller.caller_text_roman if english else caller.caller_text,
                 "caller_script_roman": caller.caller_text_roman,
                 "caller_wav": str(caller_wav),
                 **result,
@@ -229,7 +261,10 @@ def _insert_run(db: sqlite3.Connection, run_id: str, agent_version: str, n_cases
 def _insert_call(db: sqlite3.Connection, run_id: str, case: Case, s: dict[str, Any]) -> None:
     call_json = str(Path(s["call_wav"]).with_name("call.json")) if s["call_wav"] else ""
     db.execute(
-        "INSERT INTO calls VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        # Columns named: evaluators.score_run adds score columns to this table later.
+        "INSERT INTO calls (run_id, case_id, category, turns_done, turns_expected, avg_response_delay_ms, "
+        "max_response_delay_ms, input_tokens, output_tokens, call_wav, call_json, error) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (
             run_id, case.id, case.category, s["turns_done"], s["turns_expected"],
             s["avg_response_delay_ms"], s["max_response_delay_ms"],
@@ -242,6 +277,25 @@ def _insert_call(db: sqlite3.Connection, run_id: str, case: Case, s: dict[str, A
 def _finish_run(db: sqlite3.Connection, run_id: str) -> None:
     db.execute("UPDATE runs SET finished_at = ? WHERE run_id = ?", (_now(), run_id))
     db.commit()
+
+
+def resolve_run_id(spec: str, runs_dir: Path | None = None) -> str:
+    """A run id, or 'latest' / 'latest:<agent_version>' for the newest finished run."""
+    if not spec.startswith("latest"):
+        return spec
+    _, _, version = spec.partition(":")
+    db_path = (runs_dir or resolve(load_config()["paths"]["runs_dir"])) / "voxgate.db"
+    if not db_path.exists():
+        raise FileNotFoundError(f"No run database at {db_path}; run harness.runner first")
+    query = "SELECT run_id FROM runs WHERE finished_at IS NOT NULL"
+    params: tuple[str, ...] = ()
+    if version:
+        query, params = query + " AND agent_version = ?", (version,)
+    with sqlite3.connect(db_path) as db:
+        row = db.execute(query + " ORDER BY started_at DESC, run_id DESC LIMIT 1", params).fetchone()
+    if not row:
+        raise ValueError(f"No finished run matches '{spec}'")
+    return row[0]
 
 
 def _now() -> str:
@@ -299,10 +353,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run Voxgate test calls against a prompt version.")
     parser.add_argument("--agent", required=True, help="prompt version, e.g. v1_good")
     parser.add_argument("--cases", help="comma-separated case ids, e.g. Q1,S1 (default: all)")
+    parser.add_argument("--no-fallback", action="store_true",
+                        help="never switch to a fallback model; fail the case instead (clean comparison runs)")
     args = parser.parse_args()
     case_ids = [c.strip() for c in args.cases.split(",") if c.strip()] if args.cases else None
     start = time.monotonic()
-    run_suite(args.agent, case_ids)
+    run_suite(args.agent, case_ids, allow_fallback=not args.no_fallback)
     print(f"Done in {time.monotonic() - start:.0f}s")
 
 

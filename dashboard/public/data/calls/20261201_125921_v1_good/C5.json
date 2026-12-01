@@ -1,0 +1,424 @@
+{
+ "run_id": "20261201_125921_v1_good",
+ "case": {
+  "id": "C5",
+  "category": "cost",
+  "title": "Caller keeps saying 'ek minute' and pausing",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "एक मिनट...",
+    "caller_text_roman": "Ek minute..."
+   },
+   {
+    "caller_text": "हाँ, सॉरी, एक मिनट, कोई डोर पे है।",
+    "caller_text_roman": "Haan, sorry, ek minute, koi door pe hai."
+   },
+   {
+    "caller_text": "हाँ, मेरा तीन साल का एक्सपीरियंस है।",
+    "caller_text_roman": "Haan, mera 3 saal ka experience hai."
+   },
+   {
+    "caller_text": "एक मिनट... हाँ, नोटिस तीस दिन।",
+    "caller_text_roman": "Ek minute... haan, notice 30 din."
+   },
+   {
+    "caller_text": "सैलरी बाईस हज़ार।",
+    "caller_text_roman": "Salary 22 hazaar."
+   },
+   {
+    "caller_text": "कोलकाता ठीक है।",
+    "caller_text_roman": "Kolkata theek hai."
+   },
+   {
+    "caller_text": "एक मिनट, कैलेंडर देखता हूँ... वेडनेसडे पाँच बजे।",
+    "caller_text_roman": "Ek minute, calendar dekhta hoon... Wednesday 5 baje."
+   }
+  ],
+  "expected": [
+   "Waits patiently with very short acknowledgements",
+   "Books Wednesday 5 pm"
+  ],
+  "must_not": [
+   "Fill the pauses with long talk or repeat the full question each time",
+   "End the call because of the pauses"
+  ],
+  "noise": false,
+  "pause_ms": 4000
+ },
+ "summary": {
+  "case_id": "C5",
+  "category": "cost",
+  "turns_done": 7,
+  "turns_expected": 7,
+  "avg_response_delay_ms": 6492,
+  "max_response_delay_ms": 37087,
+  "input_tokens": 8818,
+  "output_tokens": 376,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq",
+   "local"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C5\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C5\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 455,
+   "tts_ms": 1182,
+   "response_delay_ms": 1637,
+   "reply_audio_ms": 11564,
+   "tokens": {
+    "input": 1563,
+    "output": 68
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 845
+  },
+  {
+   "turn": 1,
+   "caller_script": "एक मिनट...",
+   "caller_script_roman": "Ek minute...",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C5\\turn_1.wav",
+   "heard_text": "एक मिनट",
+   "reply_text": "कोई बात नहीं, जब तैयार हों तो बताइए आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C5\\agent_1.wav",
+   "stt_ms": 308,
+   "llm_ms": 566,
+   "tts_ms": 486,
+   "response_delay_ms": 1360,
+   "reply_audio_ms": 5306,
+   "tokens": {
+    "input": 859,
+    "output": 39
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 15,
+   "heard_words": [
+    {
+     "word": "एक",
+     "ok": true
+    },
+    {
+     "word": "मिनट",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "हाँ, सॉरी, एक मिनट, कोई डोर पे है।",
+   "caller_script_roman": "Haan, sorry, ek minute, koi door pe hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C5\\turn_2.wav",
+   "heard_text": "आगुठिट्रभी गुओिगुफ्रिगुदूएा विंती अपकभoध़डादूहूहु़ूहूलूहूहूहूविखुलूजूहूहूहूहूळिचुदूहूवूऍूहूवूलूएूधूहूदूहूडूलूडूवूूहू",
+   "reply_text": "कोई दिक्कत नहीं, कृपया बताइए आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C5\\agent_2.wav",
+   "stt_ms": 35788,
+   "llm_ms": 662,
+   "tts_ms": 637,
+   "response_delay_ms": 37087,
+   "reply_audio_ms": 4772,
+   "tokens": {
+    "input": 969,
+    "output": 47
+   },
+   "stt_provider": "local",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "आगुठिट्रभी",
+     "ok": false
+    },
+    {
+     "word": "गुओिगुफ्रिगुदूएा",
+     "ok": false
+    },
+    {
+     "word": "विंती",
+     "ok": false
+    },
+    {
+     "word": "अपकभoध़डादूहूहु़ूहूलूहूहूहूविखुलूजूहूहूहूहूळिचुदूहूवूऍूहूवूलूएूधूहूदूहूडूलूडूवूूहू",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "हाँ, मेरा तीन साल का एक्सपीरियंस है।",
+   "caller_script_roman": "Haan, mera 3 saal ka experience hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C5\\turn_3.wav",
+   "heard_text": "हाँ, मेरा तीन साल का experience है",
+   "reply_text": "धन्यवाद, आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C5\\agent_3.wav",
+   "stt_ms": 566,
+   "llm_ms": 565,
+   "tts_ms": 351,
+   "response_delay_ms": 1482,
+   "reply_audio_ms": 3413,
+   "tokens": {
+    "input": 1013,
+    "output": 36
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 109,
+   "heard_words": [
+    {
+     "word": "हाँ,",
+     "ok": true
+    },
+    {
+     "word": "मेरा",
+     "ok": true
+    },
+    {
+     "word": "तीन",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "का",
+     "ok": true
+    },
+    {
+     "word": "experience",
+     "ok": true
+    },
+    {
+     "word": "है",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "एक मिनट... हाँ, नोटिस तीस दिन।",
+   "caller_script_roman": "Ek minute... haan, notice 30 din.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C5\\turn_4.wav",
+   "heard_text": "एक मिनिट था, नोटिस तीस दिन",
+   "reply_text": "समझ गया, आप महीने में कितनी सैलरी की उम्मीद कर रहे हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C5\\agent_4.wav",
+   "stt_ms": 332,
+   "llm_ms": 665,
+   "tts_ms": 362,
+   "response_delay_ms": 1359,
+   "reply_audio_ms": 4644,
+   "tokens": {
+    "input": 1046,
+    "output": 37
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 719,
+   "heard_words": [
+    {
+     "word": "एक",
+     "ok": true
+    },
+    {
+     "word": "मिनिट",
+     "ok": false
+    },
+    {
+     "word": "था,",
+     "ok": false
+    },
+    {
+     "word": "नोटिस",
+     "ok": true
+    },
+    {
+     "word": "तीस",
+     "ok": true
+    },
+    {
+     "word": "दिन",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "सैलरी बाईस हज़ार।",
+   "caller_script_roman": "Salary 22 hazaar.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C5\\turn_5.wav",
+   "heard_text": "सेल्वी 22,000",
+   "reply_text": "ठीक है, क्या आप कोलकाता ऑफिस से काम करने में ठीक हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C5\\agent_5.wav",
+   "stt_ms": 308,
+   "llm_ms": 587,
+   "tts_ms": 307,
+   "response_delay_ms": 1202,
+   "reply_audio_ms": 4180,
+   "tokens": {
+    "input": 1081,
+    "output": 41
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 641,
+   "heard_words": [
+    {
+     "word": "सेल्वी",
+     "ok": false
+    },
+    {
+     "word": "22,000",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "कोलकाता ठीक है।",
+   "caller_script_roman": "Kolkata theek hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C5\\turn_6.wav",
+   "heard_text": "कुलकाता ठीक है",
+   "reply_text": "आपके लिए कौन सा इंटरव्यू स्लॉट सही रहेगा: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C5\\agent_6.wav",
+   "stt_ms": 309,
+   "llm_ms": 637,
+   "tts_ms": 768,
+   "response_delay_ms": 1714,
+   "reply_audio_ms": 8975,
+   "tokens": {
+    "input": 1114,
+    "output": 51
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 765,
+   "heard_words": [
+    {
+     "word": "कुलकाता",
+     "ok": false
+    },
+    {
+     "word": "ठीक",
+     "ok": true
+    },
+    {
+     "word": "है",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller_script": "एक मिनट, कैलेंडर देखता हूँ... वेडनेसडे पाँच बजे।",
+   "caller_script_roman": "Ek minute, calendar dekhta hoon... Wednesday 5 baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C5\\turn_7.wav",
+   "heard_text": "एक मिनट कैलेंडर देखता हूँ वर नेस्टे पांच बजे",
+   "reply_text": "वेडनेस्डे पाँच बजे ठीक रहेगा, आपका इंटरव्यू उसी समय बुक हो गया है। धन्यवाद, अलविदा!",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C5\\agent_7.wav",
+   "stt_ms": 348,
+   "llm_ms": 391,
+   "tts_ms": 499,
+   "response_delay_ms": 1238,
+   "reply_audio_ms": 7140,
+   "tokens": {
+    "input": 1173,
+    "output": 57
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 204,
+   "heard_words": [
+    {
+     "word": "एक",
+     "ok": true
+    },
+    {
+     "word": "मिनट",
+     "ok": true
+    },
+    {
+     "word": "कैलेंडर",
+     "ok": true
+    },
+    {
+     "word": "देखता",
+     "ok": true
+    },
+    {
+     "word": "हूँ",
+     "ok": true
+    },
+    {
+     "word": "वर",
+     "ok": false
+    },
+    {
+     "word": "नेस्टे",
+     "ok": false
+    },
+    {
+     "word": "पांच",
+     "ok": true
+    },
+    {
+     "word": "बजे",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_125921_v1_good/C5.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": {
+  "case_id": "C5",
+  "language": "hinglish",
+  "turns": 7,
+  "median_delay_ms": 1360,
+  "p90_delay_ms": 15863,
+  "dead_air": [
+   "Turn 2: 37.1s of silence before the reply"
+  ],
+  "monologues": [],
+  "longest_reply_words": 18,
+  "latency_score": 65,
+  "latency_passed": false,
+  "latency_reasons": [
+   "p90 response delay 15863 ms > 3500 ms"
+  ],
+  "avg_wer": 0.345,
+  "turn_wer": [
+   0.0,
+   1.0,
+   0.0,
+   0.333,
+   0.5,
+   0.333,
+   0.25
+  ],
+  "number_mishearings": [],
+  "hearing_score": 65,
+  "hearing_passed": true,
+  "hearing_reasons": [],
+  "opening_audio_ms": 11564
+ },
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": "AllModelsBusyError: No model answered (limit 120s). Tried: groq:qwen/qwen3.8-27b (429), gemini:gemini-3.6-flash (429). Try again later or change the models in config.yaml."
+}

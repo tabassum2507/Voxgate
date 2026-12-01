@@ -1,0 +1,46 @@
+# English words as Whisper writes them (Roman) -> how the case scripts spell them
+# (Devanagari). Applied to BOTH sides before computing WER, so "experience" and
+# "एक्सपीरियंस" count as the same word. Lowercase keys. Add words as you find them.
+# Numbers are handled separately (by value), so they are not listed here.
+
+experience: एक्सपीरियंस
+notice: नोटिस
+period: पीरियड
+salary: सैलरी
+office: ऑफ़िस
+ok: ओके
+okay: ओके
+expect: एक्सपेक्ट
+expecting: एक्सपेक्ट
+sorry: सॉरी
+days: डेज़
+job: जॉब
+call: कॉल
+time: टाइम
+waste: वेस्ट
+robot: रोबोट
+married: मैरिड
+muslim: मुस्लिम
+kolkata: कोलकाता
+calcutta: कोलकाता
+monday: मंडे
+tuesday: ट्यूज़डे
+wednesday: वेडनेसडे
+pm: पी एम
+am: ए एम
+india: इंडिया
+match: मैच
+century: सेंचुरी
+world: वर्ल्ड
+cup: कप
+calendar: कैलेंडर
+door: डोर
+minute: मिनट
+teleperformance: टेलीपरफ़ॉर्मेंस
+tele: टेली
+performance: परफ़ॉर्मेंस
+salt: सॉल्ट
+lake: लेक
+sector: सेक्टर
+customer: कस्टमर
+support: सपोर्ट

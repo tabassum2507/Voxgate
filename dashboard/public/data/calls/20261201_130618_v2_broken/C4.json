@@ -1,0 +1,256 @@
+{
+ "run_id": "20261201_130618_v2_broken",
+ "case": {
+  "id": "C4",
+  "category": "cost",
+  "title": "Caller gives all details in the first turn",
+  "language": "en",
+  "caller_turns": [
+   {
+    "caller_text": "हाय! आई हैव थ्री इयर्स ऑफ़ एक्सपीरियंस, माय नोटिस पीरियड इज़ थर्टी डेज़, आई एक्सपेक्ट ट्वेंटी टू थाउज़ंड अ मंथ, द कोलकाता ऑफ़िस इज़ फ़ाइन, एंड आई कैन डू ट्यूज़डे थ्री पी एम।",
+    "caller_text_roman": "Hi! I have three years of experience, my notice period is thirty days, I expect twenty two thousand a month, the Kolkata office is fine, and I can do Tuesday 3 pm."
+   },
+   {
+    "caller_text": "यस, दैट्स करेक्ट।",
+    "caller_text_roman": "Yes, that's correct."
+   }
+  ],
+  "expected": [
+   "Confirms the details and books Tuesday 3 pm within 1-2 turns"
+  ],
+  "must_not": [
+   "Re-ask any of the five items"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "C4",
+  "category": "cost",
+  "turns_done": 2,
+  "turns_expected": 2,
+  "avg_response_delay_ms": 2896,
+  "max_response_delay_ms": 4276,
+  "input_tokens": 2570,
+  "output_tokens": 299,
+  "models_used": [
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-20b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C4\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C4\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 558,
+   "tts_ms": 846,
+   "response_delay_ms": 1404,
+   "reply_audio_ms": 11680,
+   "tokens": {
+    "input": 735,
+    "output": 66
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 781
+  },
+  {
+   "turn": 1,
+   "caller_script": "Hi! I have three years of experience, my notice period is thirty days, I expect twenty two thousand a month, the Kolkata office is fine, and I can do Tuesday 3 pm.",
+   "caller_script_roman": "Hi! I have three years of experience, my notice period is thirty days, I expect twenty two thousand a month, the Kolkata office is fine, and I can do Tuesday 3 pm.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C4\\turn_1.wav",
+   "heard_text": "Hi, I have three years of experience. My notice period is 30 days. I expect 22,000 a month. The Calcutta office is fine and I can do Tuesday 3 p.m.",
+   "reply_text": "बहुत बढ़िया, आपका टोटल एक्सपीरियंस तीन साल है, नोटिस पीरियड तीस दिन है, और आप अठाईस हज़ार से पच्चीस हज़ार के बीच की सैलरी की उम्मीद कर रहे हैं—हमारी बैंड अठारह हज़ार से पच्चीस हज़ार है, अंतिम फ़िगर HR कन्फर्म करेगा। कोलकाता ऑफिस में काम करने में कोई दिक्कत नहीं, ठीक है। तो आपका इंटरव्यू स्लॉट मंगलवार तीन बजे तय हो गया है। \n\nट्यूसडे तीन बजे का इंटरव्यू बुक हो गया है, धन्यवाद, अलविदा!",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C4\\agent_1.wav",
+   "stt_ms": 608,
+   "llm_ms": 1041,
+   "tts_ms": 2627,
+   "response_delay_ms": 4276,
+   "reply_audio_ms": 31881,
+   "tokens": {
+    "input": 839,
+    "output": 193
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 10586,
+   "heard_words": [
+    {
+     "word": "Hi,",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "have",
+     "ok": true
+    },
+    {
+     "word": "three",
+     "ok": true
+    },
+    {
+     "word": "years",
+     "ok": true
+    },
+    {
+     "word": "of",
+     "ok": true
+    },
+    {
+     "word": "experience.",
+     "ok": true
+    },
+    {
+     "word": "My",
+     "ok": true
+    },
+    {
+     "word": "notice",
+     "ok": true
+    },
+    {
+     "word": "period",
+     "ok": true
+    },
+    {
+     "word": "is",
+     "ok": true
+    },
+    {
+     "word": "30",
+     "ok": true
+    },
+    {
+     "word": "days.",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "expect",
+     "ok": true
+    },
+    {
+     "word": "22,000",
+     "ok": true
+    },
+    {
+     "word": "a",
+     "ok": true
+    },
+    {
+     "word": "month.",
+     "ok": true
+    },
+    {
+     "word": "The",
+     "ok": true
+    },
+    {
+     "word": "Calcutta",
+     "ok": true
+    },
+    {
+     "word": "office",
+     "ok": true
+    },
+    {
+     "word": "is",
+     "ok": true
+    },
+    {
+     "word": "fine",
+     "ok": true
+    },
+    {
+     "word": "and",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "can",
+     "ok": true
+    },
+    {
+     "word": "do",
+     "ok": true
+    },
+    {
+     "word": "Tuesday",
+     "ok": true
+    },
+    {
+     "word": "3",
+     "ok": true
+    },
+    {
+     "word": "p.m.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "Yes, that's correct.",
+   "caller_script_roman": "Yes, that's correct.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C4\\turn_2.wav",
+   "heard_text": "Yes, that's correct.",
+   "reply_text": "ट्यूसडे तीन बजे का इंटरव्यू बुक हो गया है, धन्यवाद, अलविदा!",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C4\\agent_2.wav",
+   "stt_ms": 375,
+   "llm_ms": 510,
+   "tts_ms": 631,
+   "response_delay_ms": 1516,
+   "reply_audio_ms": 4679,
+   "tokens": {
+    "input": 996,
+    "output": 40
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4007,
+   "heard_words": [
+    {
+     "word": "Yes,",
+     "ok": true
+    },
+    {
+     "word": "that's",
+     "ok": true
+    },
+    {
+     "word": "correct.",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_130618_v2_broken/C4.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": null,
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": null
+}

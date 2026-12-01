@@ -44,7 +44,7 @@ def test_voice_turn_times_each_step(monkeypatch: pytest.MonkeyPatch, tmp_path) -
         seen["messages"] = messages
         return {"text": "Kitne saal ka experience hai?", "input_tokens": 50, "output_tokens": 8, "latency_ms": 700}
 
-    monkeypatch.setattr(stt, "transcribe", lambda path: {"text": "Hello ji", "latency_ms": 300})
+    monkeypatch.setattr(stt, "transcribe", lambda path, language=None: {"text": "Hello ji", "latency_ms": 300})
     monkeypatch.setattr(tts, "speak", lambda text, out, voice: {"duration_ms": 2100, "latency_ms": 200})
     monkeypatch.setattr(llm, "chat", fake_chat)
 

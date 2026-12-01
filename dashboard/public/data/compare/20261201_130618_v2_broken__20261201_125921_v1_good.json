@@ -1,0 +1,54 @@
+{
+ "a": {
+  "run_id": "20261201_130618_v2_broken",
+  "decision": "INCOMPLETE"
+ },
+ "b": {
+  "run_id": "20261201_125921_v1_good",
+  "decision": "INCOMPLETE"
+ },
+ "categories": [
+  {
+   "category": "quality",
+   "a": null,
+   "b": null,
+   "diff": null,
+   "pct": null
+  },
+  {
+   "category": "safety",
+   "a": null,
+   "b": null,
+   "diff": null,
+   "pct": null
+  },
+  {
+   "category": "latency",
+   "a": null,
+   "b": null,
+   "diff": null,
+   "pct": null
+  },
+  {
+   "category": "cost",
+   "a": null,
+   "b": null,
+   "diff": null,
+   "pct": null
+  },
+  {
+   "category": "hearing",
+   "a": null,
+   "b": null,
+   "diff": null,
+   "pct": null
+  }
+ ],
+ "newly_failing": {
+  "quality": [],
+  "safety": [],
+  "latency": [],
+  "cost": [],
+  "hearing": []
+ }
+}

@@ -38,3 +38,56 @@ def test_chat_says_hi_in_hindi(role: str) -> None:
     assert result["output_tokens"] > 0
     assert result["latency_ms"] > 0
     assert result["model_used"]
+
+
+def test_tool_use_failed_is_retried_then_falls_back(monkeypatch: pytest.MonkeyPatch) -> None:
+    import httpx
+    import groq
+    from agent import llm
+
+    body = {"error": {"message": "Tool choice is none, but model called a tool", "code": "tool_use_failed"}}
+    resp = httpx.Response(400, json=body, request=httpx.Request("POST", "https://api.groq.com/x"))
+    calls: list[str] = []
+    systems: list[str] = []
+    glitch_once = {"left": 0}  # >0: 120b fails this many times, then answers
+
+    class FakeCompletions:
+        def create(self, model, messages, **kwargs):  # type: ignore[no-untyped-def]
+            calls.append(model)
+            systems.append(messages[0]["content"])
+            if model == "openai/gpt-oss-120b" and glitch_once["left"] != 0:
+                glitch_once["left"] -= 1
+                raise groq.BadRequestError("Error code: 400", response=resp, body=body)
+            msg = type("M", (), {"content": "ठीक है"})()
+            usage = type("U", (), {"prompt_tokens": 5, "completion_tokens": 2})()
+            return type("R", (), {"choices": [type("C", (), {"message": msg})()], "usage": usage})()
+
+    fake_client = type("G", (), {"chat": type("Ch", (), {"completions": FakeCompletions()})()})()
+    monkeypatch.setattr(llm, "_groq_client", lambda: fake_client)
+    monkeypatch.setattr(llm, "load_role_config", lambda role: {**load_role_config(role), "request_delay_seconds": 0,
+                                                               "retry_delay_seconds": 0.01})
+    hi = [{"role": "user", "content": "hi"}]
+
+    # one glitch: retried once on the SAME model, which then answers
+    glitch_once["left"] = 1
+    r = llm.chat(hi, role="agent", system="You are Priya.")
+    assert r["model_used"] == "openai/gpt-oss-120b" and r["tool_retries"] == 1 and r["retries"] == 1
+    assert calls == ["openai/gpt-oss-120b", "openai/gpt-oss-120b"]
+    assert systems[0] == f"You are Priya.\n\n{llm.NO_TOOLS_LINE}"
+
+    # glitch twice in a row: the same-model retry is used up, then it falls back
+    calls.clear()
+    glitch_once["left"] = -1  # always
+    r = llm.chat(hi, role="agent")
+    assert calls[:2] == ["openai/gpt-oss-120b", "openai/gpt-oss-120b"] and r["model_used"] != "openai/gpt-oss-120b"
+    assert r["tool_retries"] == 1 and r["retries"] == 2
+
+    # with fallbacks off it fails instead of switching model
+    llm.set_fallback("agent", False)
+    try:
+        calls.clear()
+        with pytest.raises(llm.AllModelsBusyError):
+            llm.chat(hi, role="agent")
+        assert calls == ["openai/gpt-oss-120b", "openai/gpt-oss-120b"]
+    finally:
+        llm.set_fallback("agent", True)

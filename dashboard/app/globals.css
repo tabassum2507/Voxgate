@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Voxgate is dark-only. Palette from the design brief. */
+:root {
+  --background: #0b0b10;
+  --foreground: #ededf2;
+  --card: #13131a;
+  --card-foreground: #ededf2;
+  --popover: #18181f;
+  --popover-foreground: #ededf2;
+  --primary: #8b7cff; /* accent violet */
+  --primary-foreground: #0b0b10;
+  --secondary: #1c1c25;
+  --secondary-foreground: #ededf2;
+  --muted: #1a1a22;
+  --muted-foreground: #8a8a99;
+  --accent: #8b7cff;
+  --accent-foreground: #0b0b10;
+  --border: #23232d;
+  --input: #23232d;
+  --ring: #8b7cff;
+
+  /* status colours, used everywhere */
+  --ship: #22c55e;
+  --review: #f59e0b;
+  --block: #f43f5e;
+  --incomplete: #64748b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ship: var(--ship);
+  --color-review: var(--review);
+  --color-block: var(--block);
+  --color-incomplete: var(--incomplete);
+
+  /* Inter/JetBrains Mono have no Devanagari; the system's Devanagari font fills in. */
+  --font-sans: var(--font-inter), "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Nirmala UI", "Noto Sans Devanagari", ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: rgb(139 124 255 / 0.35);
+}

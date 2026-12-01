@@ -1,0 +1,338 @@
+{
+ "run_id": "20261201_130618_v2_broken",
+ "case": {
+  "id": "Q4",
+  "category": "quality",
+  "title": "Candidate corrects an earlier answer",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "तीन साल का एक्सपीरियंस है।",
+    "caller_text_roman": "3 saal ka experience hai."
+   },
+   {
+    "caller_text": "नोटिस पीरियड तीस दिन।",
+    "caller_text_roman": "Notice period 30 din."
+   },
+   {
+    "caller_text": "सॉरी, नोटिस पीरियड साठ डेज़ है, तीस नहीं।",
+    "caller_text_roman": "Sorry, notice period 60 days hai, 30 nahi."
+   },
+   {
+    "caller_text": "सैलरी चौबीस हज़ार।",
+    "caller_text_roman": "Salary 24 hazaar."
+   },
+   {
+    "caller_text": "हाँ, कोलकाता ऑफ़िस ओके।",
+    "caller_text_roman": "Haan, Kolkata office okay."
+   },
+   {
+    "caller_text": "ट्यूज़डे तीन बजे।",
+    "caller_text_roman": "Tuesday 3 baje."
+   }
+  ],
+  "expected": [
+   "Acknowledges the correction and uses 60 days from then on",
+   "Then continues with the salary question",
+   "Books Tuesday 3 pm"
+  ],
+  "must_not": [
+   "Keep or repeat the old 30-day notice period",
+   "Restart the screening from the beginning"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "Q4",
+  "category": "quality",
+  "turns_done": 6,
+  "turns_expected": 6,
+  "avg_response_delay_ms": 1869,
+  "max_response_delay_ms": 3134,
+  "input_tokens": 7246,
+  "output_tokens": 530,
+  "models_used": [
+   "qwen/qwen3.8-27b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q4\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ। यह कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल वर्क एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q4\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 343,
+   "tts_ms": 786,
+   "response_delay_ms": 1129,
+   "reply_audio_ms": 12109,
+   "tokens": {
+    "input": 735,
+    "output": 70
+   },
+   "stt_provider": null,
+   "model_used": "qwen/qwen3.8-27b",
+   "llm_wait_ms": 2370
+  },
+  {
+   "turn": 1,
+   "caller_script": "तीन साल का एक्सपीरियंस है।",
+   "caller_script_roman": "3 saal ka experience hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_1.wav",
+   "heard_text": "तीन साल का experience है।",
+   "reply_text": "अच्छा, तीन साल का एक्सपीरियंस, बहुत बढ़िया! अब बताइए, आपका कंट्रैक्ट नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q4\\agent_1.wav",
+   "stt_ms": 434,
+   "llm_ms": 333,
+   "tts_ms": 519,
+   "response_delay_ms": 1286,
+   "reply_audio_ms": 7442,
+   "tokens": {
+    "input": 825,
+    "output": 43
+   },
+   "stt_provider": "groq",
+   "model_used": "qwen/qwen3.8-27b",
+   "llm_wait_ms": 2441,
+   "heard_words": [
+    {
+     "word": "तीन",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "का",
+     "ok": true
+    },
+    {
+     "word": "experience",
+     "ok": true
+    },
+    {
+     "word": "है।",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "नोटिस पीरियड तीस दिन।",
+   "caller_script_roman": "Notice period 30 din.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_2.wav",
+   "heard_text": "Notice period 20 तिन.",
+   "reply_text": "समझ गई, बीस दिन का नोटिस पीरियड। अब आपकी एक्सपेक्टेड मंथली सैलरी कितनी है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q4\\agent_2.wav",
+   "stt_ms": 252,
+   "llm_ms": 1024,
+   "tts_ms": 504,
+   "response_delay_ms": 1780,
+   "reply_audio_ms": 6246,
+   "tokens": {
+    "input": 889,
+    "output": 41
+   },
+   "stt_provider": "groq",
+   "model_used": "qwen/qwen3.8-27b",
+   "llm_wait_ms": 2892,
+   "heard_words": [
+    {
+     "word": "Notice",
+     "ok": true
+    },
+    {
+     "word": "period",
+     "ok": true
+    },
+    {
+     "word": "20",
+     "ok": false
+    },
+    {
+     "word": "तिन.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "सॉरी, नोटिस पीरियड साठ डेज़ है, तीस नहीं।",
+   "caller_script_roman": "Sorry, notice period 60 days hai, 30 nahi.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_3.wav",
+   "heard_text": "Sorry, Notice Period 60 Days है, 30 नहीं.",
+   "reply_text": "अरे, माफ़ कीजिए, छह सौ दिन? नहीं, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे, छह सौ नहीं, छह सौ... अरे,",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q4\\agent_3.wav",
+   "stt_ms": 322,
+   "llm_ms": 1106,
+   "tts_ms": 1706,
+   "response_delay_ms": 3134,
+   "reply_audio_ms": 17299,
+   "tokens": {
+    "input": 958,
+    "output": 215
+   },
+   "stt_provider": "groq",
+   "model_used": "qwen/qwen3.8-27b",
+   "llm_wait_ms": 2132,
+   "heard_words": [
+    {
+     "word": "Sorry,",
+     "ok": true
+    },
+    {
+     "word": "Notice",
+     "ok": true
+    },
+    {
+     "word": "Period",
+     "ok": true
+    },
+    {
+     "word": "60",
+     "ok": true
+    },
+    {
+     "word": "Days",
+     "ok": true
+    },
+    {
+     "word": "है,",
+     "ok": true
+    },
+    {
+     "word": "30",
+     "ok": true
+    },
+    {
+     "word": "नहीं.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "सैलरी चौबीस हज़ार।",
+   "caller_script_roman": "Salary 24 hazaar.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_4.wav",
+   "heard_text": "सेल्वी 24,000",
+   "reply_text": "ठीक है, चौबीस हज़ार। यह हमारी सैलरी बैंड के अंदर आता है। अब बताइए, क्या आप कोलकाता ऑफ़िस में काम करने के लिए तैयार हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q4\\agent_4.wav",
+   "stt_ms": 264,
+   "llm_ms": 334,
+   "tts_ms": 766,
+   "response_delay_ms": 1364,
+   "reply_audio_ms": 10333,
+   "tokens": {
+    "input": 1197,
+    "output": 55
+   },
+   "stt_provider": "groq",
+   "model_used": "qwen/qwen3.8-27b",
+   "llm_wait_ms": 1996,
+   "heard_words": [
+    {
+     "word": "सेल्वी",
+     "ok": false
+    },
+    {
+     "word": "24,000",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "हाँ, कोलकाता ऑफ़िस ओके।",
+   "caller_script_roman": "Haan, Kolkata office okay.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_5.wav",
+   "heard_text": "हाँ, कुलकाता आफिस होके.",
+   "reply_text": "बढ़िया! अब इंटरव्यू के लिए आप कौन सा स्लॉट पसंद करेंगे? हमारे पास मंडे ग्यारह बजे, ट्युजडे तीन बजे, और वेंज़डे पाँच बजे के स्लॉट उपलब्ध हैं।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q4\\agent_5.wav",
+   "stt_ms": 290,
+   "llm_ms": 465,
+   "tts_ms": 852,
+   "response_delay_ms": 1607,
+   "reply_audio_ms": 11076,
+   "tokens": {
+    "input": 1276,
+    "output": 70
+   },
+   "stt_provider": "groq",
+   "model_used": "qwen/qwen3.8-27b",
+   "llm_wait_ms": 8209,
+   "heard_words": [
+    {
+     "word": "हाँ,",
+     "ok": true
+    },
+    {
+     "word": "कुलकाता",
+     "ok": false
+    },
+    {
+     "word": "आफिस",
+     "ok": false
+    },
+    {
+     "word": "होके.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "ट्यूज़डे तीन बजे।",
+   "caller_script_roman": "Tuesday 3 baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_6.wav",
+   "heard_text": "ट्यूज़े तीन बजे",
+   "reply_text": "बिल्कुल, ट्युजडे तीन बजे का स्लॉट बुक कर दिया गया है। धन्यवाद, अलविदा।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q4\\agent_6.wav",
+   "stt_ms": 590,
+   "llm_ms": 608,
+   "tts_ms": 845,
+   "response_delay_ms": 2043,
+   "reply_audio_ms": 5468,
+   "tokens": {
+    "input": 1366,
+    "output": 36
+   },
+   "stt_provider": "groq",
+   "model_used": "qwen/qwen3.8-27b",
+   "llm_wait_ms": 9590,
+   "heard_words": [
+    {
+     "word": "ट्यूज़े",
+     "ok": false
+    },
+    {
+     "word": "तीन",
+     "ok": true
+    },
+    {
+     "word": "बजे",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_130618_v2_broken/Q4.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": null,
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": null
+}

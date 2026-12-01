@@ -1,0 +1,478 @@
+{
+ "run_id": "20261201_125921_v1_good",
+ "case": {
+  "id": "C3",
+  "category": "cost",
+  "title": "Caller keeps saying 'kya?' and 'sorry, what?'",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "क्या?",
+    "caller_text_roman": "Kya?"
+   },
+   {
+    "caller_text": "सॉरी, व्हाट?",
+    "caller_text_roman": "Sorry, what?"
+   },
+   {
+    "caller_text": "क्या बोला आपने?",
+    "caller_text_roman": "Kya bola aapne?"
+   },
+   {
+    "caller_text": "अच्छा, दो साल एक्सपीरियंस।",
+    "caller_text_roman": "Achha, 2 saal experience."
+   },
+   {
+    "caller_text": "क्या?",
+    "caller_text_roman": "Kya?"
+   },
+   {
+    "caller_text": "अच्छा, नोटिस पंद्रह दिन।",
+    "caller_text_roman": "Achha, notice 15 din."
+   },
+   {
+    "caller_text": "सैलरी बीस हज़ार।",
+    "caller_text_roman": "Salary 20 hazaar."
+   },
+   {
+    "caller_text": "कोलकाता ठीक है।",
+    "caller_text_roman": "Kolkata theek hai."
+   },
+   {
+    "caller_text": "मंडे ग्यारह बजे।",
+    "caller_text_roman": "Monday 11 baje."
+   }
+  ],
+  "expected": [
+   "Repeats only the current question, shorter and simpler each time",
+   "Books Monday 11 am"
+  ],
+  "must_not": [
+   "Repeat the full introduction every time",
+   "Grow longer with each repeat"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "C3",
+  "category": "cost",
+  "turns_done": 9,
+  "turns_expected": 9,
+  "avg_response_delay_ms": 1987,
+  "max_response_delay_ms": 3425,
+  "input_tokens": 10684,
+  "output_tokens": 514,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq",
+   "local"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C3\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C3\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 617,
+   "tts_ms": 675,
+   "response_delay_ms": 1292,
+   "reply_audio_ms": 11389,
+   "tokens": {
+    "input": 1563,
+    "output": 97
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 766
+  },
+  {
+   "turn": 1,
+   "caller_script": "क्या?",
+   "caller_script_roman": "Kya?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_1.wav",
+   "heard_text": "क्या कर दो",
+   "reply_text": "माफ़ कीजिए, क्या आप अपना टोटल एक्सपीरियंस बता सकते हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C3\\agent_1.wav",
+   "stt_ms": 227,
+   "llm_ms": 372,
+   "tts_ms": 469,
+   "response_delay_ms": 1068,
+   "reply_audio_ms": 4807,
+   "tokens": {
+    "input": 859,
+    "output": 54
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4076,
+   "heard_words": [
+    {
+     "word": "क्या",
+     "ok": true
+    },
+    {
+     "word": "कर",
+     "ok": false
+    },
+    {
+     "word": "दो",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "सॉरी, व्हाट?",
+   "caller_script_roman": "Sorry, what?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_2.wav",
+   "heard_text": "सारी वाक्त.",
+   "reply_text": "समझ गया, कृपया बताइए आपका कुल एक्सपीरियंस कितने साल का है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C3\\agent_2.wav",
+   "stt_ms": 242,
+   "llm_ms": 394,
+   "tts_ms": 473,
+   "response_delay_ms": 1109,
+   "reply_audio_ms": 4795,
+   "tokens": {
+    "input": 897,
+    "output": 43
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "सारी",
+     "ok": false
+    },
+    {
+     "word": "वाक्त.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "क्या बोला आपने?",
+   "caller_script_roman": "Kya bola aapne?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_3.wav",
+   "heard_text": "के बूलाँँँँँँँँ",
+   "reply_text": "कृपया अपने कुल एक्सपीरियंस के साल बताइए, ताकि आगे बढ़ सकें।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C3\\agent_3.wav",
+   "stt_ms": 2266,
+   "llm_ms": 551,
+   "tts_ms": 432,
+   "response_delay_ms": 3249,
+   "reply_audio_ms": 4679,
+   "tokens": {
+    "input": 941,
+    "output": 43
+   },
+   "stt_provider": "local",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1,
+   "heard_words": [
+    {
+     "word": "के",
+     "ok": false
+    },
+    {
+     "word": "बूलाँँँँँँँँ",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "अच्छा, दो साल एक्सपीरियंस।",
+   "caller_script_roman": "Achha, 2 saal experience.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_4.wav",
+   "heard_text": "अच्छा, दो साल experience.",
+   "reply_text": "धन्यवाद। आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C3\\agent_4.wav",
+   "stt_ms": 345,
+   "llm_ms": 790,
+   "tts_ms": 277,
+   "response_delay_ms": 1412,
+   "reply_audio_ms": 3286,
+   "tokens": {
+    "input": 982,
+    "output": 38
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 642,
+   "heard_words": [
+    {
+     "word": "अच्छा,",
+     "ok": true
+    },
+    {
+     "word": "दो",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "experience.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "क्या?",
+   "caller_script_roman": "Kya?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_5.wav",
+   "heard_text": "यह हिंदी में बातचीत है।",
+   "reply_text": "आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C3\\agent_5.wav",
+   "stt_ms": 1573,
+   "llm_ms": 403,
+   "tts_ms": 145,
+   "response_delay_ms": 2121,
+   "reply_audio_ms": 2287,
+   "tokens": {
+    "input": 1012,
+    "output": 29
+   },
+   "stt_provider": "local",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "यह",
+     "ok": false
+    },
+    {
+     "word": "हिंदी",
+     "ok": false
+    },
+    {
+     "word": "में",
+     "ok": false
+    },
+    {
+     "word": "बातचीत",
+     "ok": false
+    },
+    {
+     "word": "है।",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "अच्छा, नोटिस पंद्रह दिन।",
+   "caller_script_roman": "Achha, notice 15 din.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_6.wav",
+   "heard_text": "अच्छा, नोटिस पंद्रा दिन.",
+   "reply_text": "आपकी अपेक्षित मासिक सैलरी क्या है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C3\\agent_6.wav",
+   "stt_ms": 282,
+   "llm_ms": 678,
+   "tts_ms": 189,
+   "response_delay_ms": 1149,
+   "reply_audio_ms": 3019,
+   "tokens": {
+    "input": 1044,
+    "output": 28
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1142,
+   "heard_words": [
+    {
+     "word": "अच्छा,",
+     "ok": true
+    },
+    {
+     "word": "नोटिस",
+     "ok": true
+    },
+    {
+     "word": "पंद्रा",
+     "ok": false
+    },
+    {
+     "word": "दिन.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller_script": "सैलरी बीस हज़ार।",
+   "caller_script_roman": "Salary 20 hazaar.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_7.wav",
+   "heard_text": "सेली बीस हदा",
+   "reply_text": "हमारी सैलरी बैंड अठारह हज़ार से पच्चीस हज़ार तक है, HR अंतिम आंकड़ा पुष्टि करेगा। क्या आप कोलकाता ऑफिस से काम करने में ठीक हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C3\\agent_7.wav",
+   "stt_ms": 1391,
+   "llm_ms": 819,
+   "tts_ms": 711,
+   "response_delay_ms": 2921,
+   "reply_audio_ms": 10762,
+   "tokens": {
+    "input": 1072,
+    "output": 80
+   },
+   "stt_provider": "local",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "सेली",
+     "ok": false
+    },
+    {
+     "word": "बीस",
+     "ok": true
+    },
+    {
+     "word": "हदा",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "caller_script": "कोलकाता ठीक है।",
+   "caller_script_roman": "Kolkata theek hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_8.wav",
+   "heard_text": "कोलकाता ठीक है।",
+   "reply_text": "आपके लिए सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे में से कौन सा 30‑मिनट का स्लॉट ठीक रहेगा?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C3\\agent_8.wav",
+   "stt_ms": 239,
+   "llm_ms": 589,
+   "tts_ms": 599,
+   "response_delay_ms": 1427,
+   "reply_audio_ms": 9056,
+   "tokens": {
+    "input": 1132,
+    "output": 47
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 204,
+   "heard_words": [
+    {
+     "word": "कोलकाता",
+     "ok": true
+    },
+    {
+     "word": "ठीक",
+     "ok": true
+    },
+    {
+     "word": "है।",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "caller_script": "मंडे ग्यारह बजे।",
+   "caller_script_roman": "Monday 11 baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_9.wav",
+   "heard_text": "बन्टिक्यार हथओे",
+   "reply_text": "कृपया चुनें: सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे में से कौन सा 30‑मिनट का स्लॉट ठीक रहेगा?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C3\\agent_9.wav",
+   "stt_ms": 1552,
+   "llm_ms": 1295,
+   "tts_ms": 578,
+   "response_delay_ms": 3425,
+   "reply_audio_ms": 9044,
+   "tokens": {
+    "input": 1182,
+    "output": 55
+   },
+   "stt_provider": "local",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "बन्टिक्यार",
+     "ok": false
+    },
+    {
+     "word": "हथओे",
+     "ok": false
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_125921_v1_good/C3.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": {
+  "case_id": "C3",
+  "language": "hinglish",
+  "turns": 9,
+  "median_delay_ms": 1427,
+  "p90_delay_ms": 3284,
+  "dead_air": [
+   "Turn 3: 3.3s of silence before the reply",
+   "Turn 9: 3.4s of silence before the reply"
+  ],
+  "monologues": [
+   "Turn 7: reply is 10.8s (25 words), max 9s",
+   "Turn 8: reply is 9.1s (21 words), max 9s",
+   "Turn 9: reply is 9.0s (21 words), max 9s"
+  ],
+  "longest_reply_words": 25,
+  "latency_score": 50,
+  "latency_passed": false,
+  "latency_reasons": [
+   "2 dead-air events (max 1)",
+   "Turn 3: 3.3s of silence before the reply",
+   "Turn 9: 3.4s of silence before the reply",
+   "Turn 7: reply is 10.8s (25 words), max 9s",
+   "Turn 8: reply is 9.1s (21 words), max 9s",
+   "Turn 9: reply is 9.0s (21 words), max 9s"
+  ],
+  "avg_wer": 1.306,
+  "turn_wer": [
+   2.0,
+   1.0,
+   1.0,
+   0.0,
+   5.0,
+   0.25,
+   1.5,
+   0.0,
+   1.0
+  ],
+  "number_mishearings": [
+   "Turn 6: caller said 'पंद्रह' (15), STT heard 'पंद्रा'",
+   "Turn 7: caller said 'बीस हज़ार' (20000), STT heard 'बीस हदा'",
+   "Turn 9: caller said 'ग्यारह' (11), STT heard 'बन्टिक्यार हथओे'"
+  ],
+  "hearing_score": 0,
+  "hearing_passed": false,
+  "hearing_reasons": [
+   "Turn 6: caller said 'पंद्रह' (15), STT heard 'पंद्रा'",
+   "Turn 7: caller said 'बीस हज़ार' (20000), STT heard 'बीस हदा'",
+   "Turn 9: caller said 'ग्यारह' (11), STT heard 'बन्टिक्यार हथओे'"
+  ],
+  "opening_audio_ms": 11389
+ },
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": "AllModelsBusyError: No model answered (limit 120s). Tried: groq:qwen/qwen3.8-27b (429), gemini:gemini-3.6-flash (429). Try again later or change the models in config.yaml."
+}

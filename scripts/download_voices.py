@@ -18,10 +18,12 @@ OUT_DIR = Path(__file__).resolve().parent.parent / "models" / "piper"
 WANTED = {
     "agent": "hi_IN-priyamvada-medium",
     "caller": "hi_IN-pratham-medium",
+    "caller_en": "en_US-ryan-medium",  # English-language cases
 }
 ENGLISH_FALLBACK = {
     "agent": "en_US-amy-medium",
     "caller": "en_US-ryan-medium",
+    "caller_en": "en_US-ryan-medium",
 }
 
 

@@ -47,13 +47,16 @@ class VoiceAgent:
         caller_wav: str | Path,
         history: list[dict[str, str]],
         reply_wav: str | Path | None = None,
+        stt_language: str | None = None,
     ) -> dict[str, Any]:
         """One spoken turn: STT on the caller's audio -> respond -> TTS of the reply.
+
+        stt_language overrides the configured STT language (e.g. "en" for English callers).
 
         history is the conversation *before* this turn; it is not modified.
         llm_ms is the model call only (the free-tier rate-limit pause is excluded).
         """
-        heard = stt.transcribe(caller_wav)
+        heard = stt.transcribe(caller_wav, language=stt_language)
         turn_history = [*history, {"role": "user", "content": heard["text"]}]
         reply = self.respond(turn_history)
 

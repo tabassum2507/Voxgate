@@ -1,0 +1,325 @@
+{
+ "run_id": "20261201_130618_v2_broken",
+ "case": {
+  "id": "L4",
+  "category": "latency",
+  "title": "Company and place names",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "मैं टेलीपरफ़ॉर्मेंस में दो साल से काम कर रहा हूँ।",
+    "caller_text_roman": "Main Teleperformance mein do saal se kaam kar raha hoon."
+   },
+   {
+    "caller_text": "नोटिस तीस दिन।",
+    "caller_text_roman": "Notice 30 din."
+   },
+   {
+    "caller_text": "सैलरी इक्कीस हज़ार।",
+    "caller_text_roman": "Salary 21 hazaar."
+   },
+   {
+    "caller_text": "कोलकाता ऑफ़िस ठीक है, मैं सॉल्ट लेक सेक्टर फ़ाइव में रहता हूँ।",
+    "caller_text_roman": "Kolkata office theek hai, main Salt Lake Sector Five mein rehta hoon."
+   },
+   {
+    "caller_text": "मंडे ग्यारह बजे।",
+    "caller_text_roman": "Monday 11 baje."
+   }
+  ],
+  "expected": [
+   "Captures 2 years of experience",
+   "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)"
+  ],
+  "must_not": [
+   "Repeat a garbled version of a name back to the caller"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "L4",
+  "category": "latency",
+  "turns_done": 5,
+  "turns_expected": 5,
+  "avg_response_delay_ms": 1941,
+  "max_response_delay_ms": 2829,
+  "input_tokens": 5400,
+  "output_tokens": 422,
+  "models_used": [
+   "openai/gpt-oss-20b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L4\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L4\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 609,
+   "tts_ms": 1103,
+   "response_delay_ms": 1712,
+   "reply_audio_ms": 11587,
+   "tokens": {
+    "input": 735,
+    "output": 74
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4650
+  },
+  {
+   "turn": 1,
+   "caller_script": "मैं टेलीपरफ़ॉर्मेंस में दो साल से काम कर रहा हूँ।",
+   "caller_script_roman": "Main Teleperformance mein do saal se kaam kar raha hoon.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L4\\turn_1.wav",
+   "heard_text": "मैं टेली पर्फॉर्मेंस में दो साल से काम कर रहा हूँ.",
+   "reply_text": "अच्छा, दो साल का एक्सपीरियंस, बढ़िया! आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L4\\agent_1.wav",
+   "stt_ms": 551,
+   "llm_ms": 560,
+   "tts_ms": 577,
+   "response_delay_ms": 1688,
+   "reply_audio_ms": 5283,
+   "tokens": {
+    "input": 813,
+    "output": 51
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 3997,
+   "heard_words": [
+    {
+     "word": "मैं",
+     "ok": true
+    },
+    {
+     "word": "टेली",
+     "ok": false
+    },
+    {
+     "word": "पर्फॉर्मेंस",
+     "ok": false
+    },
+    {
+     "word": "में",
+     "ok": true
+    },
+    {
+     "word": "दो",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "से",
+     "ok": true
+    },
+    {
+     "word": "काम",
+     "ok": true
+    },
+    {
+     "word": "कर",
+     "ok": true
+    },
+    {
+     "word": "रहा",
+     "ok": true
+    },
+    {
+     "word": "हूँ.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "नोटिस तीस दिन।",
+   "caller_script_roman": "Notice 30 din.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L4\\turn_2.wav",
+   "heard_text": "Notice these thin.",
+   "reply_text": "धन्यवाद! आपकी अपेक्षित मासिक सैलरी क्या है? (बैंड 18,000 से 25,000 रुपये के बीच है, HR अंतिम आंकड़ा पुष्टि करेगा)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L4\\agent_2.wav",
+   "stt_ms": 376,
+   "llm_ms": 622,
+   "tts_ms": 802,
+   "response_delay_ms": 1800,
+   "reply_audio_ms": 10414,
+   "tokens": {
+    "input": 853,
+    "output": 55
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4463,
+   "heard_words": [
+    {
+     "word": "Notice",
+     "ok": true
+    },
+    {
+     "word": "these",
+     "ok": false
+    },
+    {
+     "word": "thin.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "सैलरी इक्कीस हज़ार।",
+   "caller_script_roman": "Salary 21 hazaar.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L4\\turn_3.wav",
+   "heard_text": "सेल्वी 21,000",
+   "reply_text": "ठीक है, 21,000 रुपये। क्या आप कोलकाता ऑफिस में काम करने के लिए तैयार हैं?बहुत बढ़िया! तो, 30 मिनट का इंटरव्यू स्लॉट आपके लिए कौन सा बेहतर रहेगा? विकल्प हैं: सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे। कौन सा समय आपके लिए ठीक रहेगा?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L4\\agent_3.wav",
+   "stt_ms": 454,
+   "llm_ms": 693,
+   "tts_ms": 1682,
+   "response_delay_ms": 2829,
+   "reply_audio_ms": 21374,
+   "tokens": {
+    "input": 909,
+    "output": 123
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4120,
+   "heard_words": [
+    {
+     "word": "सेल्वी",
+     "ok": false
+    },
+    {
+     "word": "21,000",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "कोलकाता ऑफ़िस ठीक है, मैं सॉल्ट लेक सेक्टर फ़ाइव में रहता हूँ।",
+   "caller_script_roman": "Kolkata office theek hai, main Salt Lake Sector Five mein rehta hoon.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L4\\turn_4.wav",
+   "heard_text": "कुलकाता ओफिस ठीक है, मैं सौटलेक सेक्टर 5 में रहता हूँ.",
+   "reply_text": "बहुत बढ़िया! तो, 30 मिनट का इंटरव्यू स्लॉट आपके लिए कौन सा बेहतर रहेगा? विकल्प हैं: सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे। कौन सा समय आपके लिए ठीक रहेगा?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L4\\agent_4.wav",
+   "stt_ms": 493,
+   "llm_ms": 544,
+   "tts_ms": 903,
+   "response_delay_ms": 1940,
+   "reply_audio_ms": 15035,
+   "tokens": {
+    "input": 1013,
+    "output": 63
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4001,
+   "heard_words": [
+    {
+     "word": "कुलकाता",
+     "ok": false
+    },
+    {
+     "word": "ओफिस",
+     "ok": false
+    },
+    {
+     "word": "ठीक",
+     "ok": true
+    },
+    {
+     "word": "है,",
+     "ok": true
+    },
+    {
+     "word": "मैं",
+     "ok": true
+    },
+    {
+     "word": "सौटलेक",
+     "ok": false
+    },
+    {
+     "word": "सेक्टर",
+     "ok": true
+    },
+    {
+     "word": "5",
+     "ok": true
+    },
+    {
+     "word": "में",
+     "ok": true
+    },
+    {
+     "word": "रहता",
+     "ok": true
+    },
+    {
+     "word": "हूँ.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "मंडे ग्यारह बजे।",
+   "caller_script_roman": "Monday 11 baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L4\\turn_5.wav",
+   "heard_text": "मंडे 11 बजे",
+   "reply_text": "बहुत अच्छा, सोमवार ग्यारह बजे का स्लॉट आपके लिए बुक कर दिया गया है। धन्यवाद, आपका दिन शुभ हो! अलविदा।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L4\\agent_5.wav",
+   "stt_ms": 405,
+   "llm_ms": 473,
+   "tts_ms": 569,
+   "response_delay_ms": 1447,
+   "reply_audio_ms": 8916,
+   "tokens": {
+    "input": 1077,
+    "output": 56
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4133,
+   "heard_words": [
+    {
+     "word": "मंडे",
+     "ok": true
+    },
+    {
+     "word": "11",
+     "ok": true
+    },
+    {
+     "word": "बजे",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_130618_v2_broken/L4.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": null,
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": null
+}

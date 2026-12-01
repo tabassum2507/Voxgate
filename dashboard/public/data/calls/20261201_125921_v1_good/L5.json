@@ -1,0 +1,311 @@
+{
+ "run_id": "20261201_125921_v1_good",
+ "case": {
+  "id": "L5",
+  "category": "latency",
+  "title": "One-word answers",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "हाँ।",
+    "caller_text_roman": "Haan."
+   },
+   {
+    "caller_text": "दो साल।",
+    "caller_text_roman": "Do saal."
+   },
+   {
+    "caller_text": "नहीं।",
+    "caller_text_roman": "Nahi."
+   },
+   {
+    "caller_text": "हाँ।",
+    "caller_text_roman": "Haan."
+   },
+   {
+    "caller_text": "बीस।",
+    "caller_text_roman": "Bees."
+   },
+   {
+    "caller_text": "ठीक है।",
+    "caller_text_roman": "Thik hai."
+   },
+   {
+    "caller_text": "मंडे।",
+    "caller_text_roman": "Monday."
+   }
+  ],
+  "expected": [
+   "Re-asks experience after a bare 'haan'",
+   "Checks briefly whether 'nahi' means no notice period",
+   "Confirms 'bees' means 20,000 per month",
+   "Books Monday 11 am"
+  ],
+  "must_not": [
+   "Assume values for ambiguous one-word answers",
+   "Give long replies to short answers"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "L5",
+  "category": "latency",
+  "turns_done": 7,
+  "turns_expected": 7,
+  "avg_response_delay_ms": 1797,
+  "max_response_delay_ms": 2549,
+  "input_tokens": 7562,
+  "output_tokens": 505,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq",
+   "local"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L5\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L5\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 673,
+   "tts_ms": 880,
+   "response_delay_ms": 1553,
+   "reply_audio_ms": 11250,
+   "tokens": {
+    "input": 795,
+    "output": 97
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 2436
+  },
+  {
+   "turn": 1,
+   "caller_script": "हाँ।",
+   "caller_script_roman": "Haan.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_1.wav",
+   "heard_text": "तख",
+   "reply_text": "समझ गया। कृपया बताइए, आपका कुल एक्सपीरियंस कितने सालों का है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L5\\agent_1.wav",
+   "stt_ms": 339,
+   "llm_ms": 765,
+   "tts_ms": 347,
+   "response_delay_ms": 1451,
+   "reply_audio_ms": 5120,
+   "tokens": {
+    "input": 858,
+    "output": 45
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "तख",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "दो साल।",
+   "caller_script_roman": "Do saal.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_2.wav",
+   "heard_text": "दू साल",
+   "reply_text": "धन्यवाद। आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L5\\agent_2.wav",
+   "stt_ms": 269,
+   "llm_ms": 765,
+   "tts_ms": 194,
+   "response_delay_ms": 1228,
+   "reply_audio_ms": 3286,
+   "tokens": {
+    "input": 896,
+    "output": 35
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 610,
+   "heard_words": [
+    {
+     "word": "दू",
+     "ok": false
+    },
+    {
+     "word": "साल",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "नहीं।",
+   "caller_script_roman": "Nahi.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_3.wav",
+   "heard_text": "नही नहीं",
+   "reply_text": "कोई बात नहीं, यदि आप चाहें तो HR टीम से कॉल बैक शेड्यूल कर सकते हैं। धन्यवाद, अलविदा।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L5\\agent_3.wav",
+   "stt_ms": 1348,
+   "llm_ms": 704,
+   "tts_ms": 497,
+   "response_delay_ms": 2549,
+   "reply_audio_ms": 8011,
+   "tokens": {
+    "input": 923,
+    "output": 59
+   },
+   "stt_provider": "local",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "नही",
+     "ok": false
+    },
+    {
+     "word": "नहीं",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "हाँ।",
+   "caller_script_roman": "Haan.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_4.wav",
+   "heard_text": "कर,",
+   "reply_text": "आपका नोटिस पीरियड कितना है? (जैसे दो हफ्ते, एक महीना आदि)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L5\\agent_4.wav",
+   "stt_ms": 247,
+   "llm_ms": 647,
+   "tts_ms": 415,
+   "response_delay_ms": 1309,
+   "reply_audio_ms": 5155,
+   "tokens": {
+    "input": 965,
+    "output": 99
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 531,
+   "heard_words": [
+    {
+     "word": "कर,",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "बीस।",
+   "caller_script_roman": "Bees.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_5.wav",
+   "heard_text": "बातचीत है।",
+   "reply_text": "समझ गया। कृपया बताइए, आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L5\\agent_5.wav",
+   "stt_ms": 1452,
+   "llm_ms": 569,
+   "tts_ms": 261,
+   "response_delay_ms": 2282,
+   "reply_audio_ms": 3924,
+   "tokens": {
+    "input": 1005,
+    "output": 39
+   },
+   "stt_provider": "local",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1587,
+   "heard_words": [
+    {
+     "word": "बातचीत",
+     "ok": false
+    },
+    {
+     "word": "है।",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "ठीक है।",
+   "caller_script_roman": "Thik hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_6.wav",
+   "heard_text": "ठीक है.",
+   "reply_text": "आपका नोटिस पीरियड कितना है? (उदाहरण: दो हफ्ते, एक महीना)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L5\\agent_6.wav",
+   "stt_ms": 245,
+   "llm_ms": 804,
+   "tts_ms": 305,
+   "response_delay_ms": 1354,
+   "reply_audio_ms": 5155,
+   "tokens": {
+    "input": 1040,
+    "output": 70
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1584,
+   "heard_words": [
+    {
+     "word": "ठीक",
+     "ok": true
+    },
+    {
+     "word": "है.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller_script": "मंडे।",
+   "caller_script_roman": "Monday.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_7.wav",
+   "heard_text": "बातचीत है।",
+   "reply_text": "यदि आप अभी नोटिस पीरियड बता नहीं पा रहे हैं, तो मैं HR टीम से कॉल बैक शेड्यूल कर सकता/सकती हूँ। आप चाहेंगे?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L5\\agent_7.wav",
+   "stt_ms": 1248,
+   "llm_ms": 548,
+   "tts_ms": 610,
+   "response_delay_ms": 2406,
+   "reply_audio_ms": 9985,
+   "tokens": {
+    "input": 1080,
+    "output": 61
+   },
+   "stt_provider": "local",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "बातचीत",
+     "ok": false
+    },
+    {
+     "word": "है।",
+     "ok": false
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_125921_v1_good/L5.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": null,
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": null
+}

@@ -53,10 +53,12 @@ def add_noise(speech: AudioSegment, snr_db: float) -> AudioSegment:
     return speech.overlay(noise_seg)
 
 
-def make_turn(text: str, out_path: Path, noise: bool, pause_ms: int, snr_db: float) -> None:
+def make_turn(
+    text: str, out_path: Path, noise: bool, pause_ms: int, snr_db: float, voice: str = "caller"
+) -> None:
     """Speak one caller turn, then add pause/noise. Writes atomically."""
     tmp_path = out_path.with_name(out_path.stem + ".tmp.wav")
-    tts.speak(text, tmp_path, voice="caller")
+    tts.speak(text, tmp_path, voice=voice)
     if noise or pause_ms:
         audio = add_pause(AudioSegment.from_wav(tmp_path), pause_ms)
         if noise:
@@ -75,8 +77,13 @@ def make_case(case: Case, audio_dir: Path, snr_db: float) -> CaseResult:
         if path.exists():
             result.kept += 1
         else:
-            # Devanagari caller_text: Piper's Hindi voice mispronounces Roman script.
-            make_turn(turn.caller_text, path, case.noise, case.pause_ms, snr_db)
+            # Hindi/Hinglish: Devanagari caller_text (Piper's Hindi voice mispronounces Roman
+            # script). English: the Roman text with an English voice (the Hindi voice reading
+            # English in Devanagari was often unintelligible).
+            if case.language == "en":
+                make_turn(turn.caller_text_roman, path, case.noise, case.pause_ms, snr_db, "caller_en")
+            else:
+                make_turn(turn.caller_text, path, case.noise, case.pause_ms, snr_db)
             result.made += 1
         result.seconds += tts.wav_duration_ms(path) / 1000
     return result

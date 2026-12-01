@@ -16,8 +16,10 @@ from agent.config import ROOT, load_config
 
 SAMPLE_RATE = 16_000  # Whisper models expect 16 kHz input
 
-# Whisper often writes Hindi speech in Urdu script even with language="hi"
-# (both share a code path). A short prompt in Devanagari steers the output script.
+# Local faster-whisper (base) often writes Hindi speech in Urdu script even with
+# language="hi"; a short Devanagari prompt steers the script. It is NOT sent to Groq:
+# large-v3-turbo writes Devanagari without it, and with it Whisper sometimes echoed
+# the prompt in place of what the caller said.
 SCRIPT_PROMPTS = {"hi": "नमस्ते, यह हिंदी में बातचीत है।"}
 
 
@@ -25,14 +27,16 @@ class SttBusyError(Exception):
     """The remote STT provider failed in a way worth falling back from."""
 
 
-def transcribe(wav_path: str | Path) -> dict[str, Any]:
-    """Transcribe a wav file.
+def transcribe(wav_path: str | Path, language: str | None = None) -> dict[str, Any]:
+    """Transcribe a wav file. language overrides stt.language from config (e.g. "en").
 
     Returns {'text', 'latency_ms', 'provider_used', 'language'}.
     latency_ms covers the transcription call only, not file loading/encoding,
     model loading, or a failed attempt before a fallback.
     """
-    cfg = load_config()["stt"]
+    cfg = {**load_config()["stt"]}
+    if language:
+        cfg["language"] = language
     audio = _load_segment(wav_path)
 
     if cfg.get("provider", "local") == "groq":
@@ -78,7 +82,6 @@ def _transcribe_groq(audio: Any, cfg: dict[str, Any]) -> dict[str, Any]:
             file=("audio.wav", buf.getvalue()),
             model=cfg["model"],
             language=language,
-            prompt=SCRIPT_PROMPTS.get(language),
             temperature=0.0,
             timeout=cfg.get("timeout_seconds", 10),
         )

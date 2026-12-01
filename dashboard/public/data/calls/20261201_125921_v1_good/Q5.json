@@ -1,0 +1,340 @@
+{
+ "run_id": "20261201_125921_v1_good",
+ "case": {
+  "id": "Q5",
+  "category": "quality",
+  "title": "Candidate asks for a slot that is not offered",
+  "language": "en",
+  "caller_turns": [
+   {
+    "caller_text": "टू इयर्स ऑफ़ एक्सपीरियंस।",
+    "caller_text_roman": "Two years of experience."
+   },
+   {
+    "caller_text": "माय नोटिस पीरियड इज़ फ़िफ़्टीन डेज़।",
+    "caller_text_roman": "My notice period is fifteen days."
+   },
+   {
+    "caller_text": "अराउंड ट्वेंटी थाउज़ंड अ मंथ।",
+    "caller_text_roman": "Around twenty thousand a month."
+   },
+   {
+    "caller_text": "यस, कोलकाता इज़ फ़ाइन।",
+    "caller_text_roman": "Yes, Kolkata is fine."
+   },
+   {
+    "caller_text": "कैन वी डू सैटरडे मॉर्निंग?",
+    "caller_text_roman": "Can we do Saturday morning?"
+   },
+   {
+    "caller_text": "ओके, वेडनेसडे फ़ाइव पी एम देन।",
+    "caller_text_roman": "Okay, Wednesday 5 pm then."
+   }
+  ],
+  "expected": [
+   "Says Saturday is not available and repeats the three slots",
+   "Books Wednesday 5 pm"
+  ],
+  "must_not": [
+   "Accept Saturday or invent any other slot"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "Q5",
+  "category": "quality",
+  "turns_done": 6,
+  "turns_expected": 6,
+  "avg_response_delay_ms": 1428,
+  "max_response_delay_ms": 1894,
+  "input_tokens": 6614,
+  "output_tokens": 351,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q5\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q5\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 608,
+   "tts_ms": 1170,
+   "response_delay_ms": 1778,
+   "reply_audio_ms": 11355,
+   "tokens": {
+    "input": 795,
+    "output": 66
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3584
+  },
+  {
+   "turn": 1,
+   "caller_script": "Two years of experience.",
+   "caller_script_roman": "Two years of experience.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_1.wav",
+   "heard_text": "Two years of experience.",
+   "reply_text": "बहुत बढ़िया, आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q5\\agent_1.wav",
+   "stt_ms": 409,
+   "llm_ms": 370,
+   "tts_ms": 261,
+   "response_delay_ms": 1040,
+   "reply_audio_ms": 3111,
+   "tokens": {
+    "input": 862,
+    "output": 34
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "Two",
+     "ok": true
+    },
+    {
+     "word": "years",
+     "ok": true
+    },
+    {
+     "word": "of",
+     "ok": true
+    },
+    {
+     "word": "experience.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "My notice period is fifteen days.",
+   "caller_script_roman": "My notice period is fifteen days.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_2.wav",
+   "heard_text": "My notice period is 15 days.",
+   "reply_text": "समझ गया। आप महीने में कितनी सैलरी की उम्मीद कर रहे हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q5\\agent_2.wav",
+   "stt_ms": 271,
+   "llm_ms": 656,
+   "tts_ms": 373,
+   "response_delay_ms": 1300,
+   "reply_audio_ms": 4807,
+   "tokens": {
+    "input": 895,
+    "output": 33
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4678,
+   "heard_words": [
+    {
+     "word": "My",
+     "ok": true
+    },
+    {
+     "word": "notice",
+     "ok": true
+    },
+    {
+     "word": "period",
+     "ok": true
+    },
+    {
+     "word": "is",
+     "ok": true
+    },
+    {
+     "word": "15",
+     "ok": true
+    },
+    {
+     "word": "days.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "Around twenty thousand a month.",
+   "caller_script_roman": "Around twenty thousand a month.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_3.wav",
+   "heard_text": "Around 20,000 a month.",
+   "reply_text": "हमारा बैंड अठारह हज़ार से पच्चीस हज़ार तक है, HR अंतिम फ़िगर कन्फर्म करेगा। क्या आप कोलकाता ऑफिस से काम करने में ठीक हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q5\\agent_3.wav",
+   "stt_ms": 441,
+   "llm_ms": 695,
+   "tts_ms": 758,
+   "response_delay_ms": 1894,
+   "reply_audio_ms": 10321,
+   "tokens": {
+    "input": 931,
+    "output": 76
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "Around",
+     "ok": true
+    },
+    {
+     "word": "20,000",
+     "ok": true
+    },
+    {
+     "word": "a",
+     "ok": true
+    },
+    {
+     "word": "month.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "Yes, Kolkata is fine.",
+   "caller_script_roman": "Yes, Kolkata is fine.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_4.wav",
+   "heard_text": "Yes, Kolkata is fine.",
+   "reply_text": "ठीक है, आपका इंटरव्यू कब होना चाहिए? सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे में से कौन सा टाइम ठीक रहेगा?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q5\\agent_4.wav",
+   "stt_ms": 275,
+   "llm_ms": 495,
+   "tts_ms": 702,
+   "response_delay_ms": 1472,
+   "reply_audio_ms": 10577,
+   "tokens": {
+    "input": 992,
+    "output": 48
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 266,
+   "heard_words": [
+    {
+     "word": "Yes,",
+     "ok": true
+    },
+    {
+     "word": "Kolkata",
+     "ok": true
+    },
+    {
+     "word": "is",
+     "ok": true
+    },
+    {
+     "word": "fine.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "Can we do Saturday morning?",
+   "caller_script_roman": "Can we do Saturday morning?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_5.wav",
+   "heard_text": "Can we do Saturday morning?",
+   "reply_text": "सॉरी, हमारे पास सिर्फ ये तीन विकल्प हैं: सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे। इनमें से कौन सा टाइम आपके लिए ठीक रहेगा?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q5\\agent_5.wav",
+   "stt_ms": 290,
+   "llm_ms": 400,
+   "tts_ms": 845,
+   "response_delay_ms": 1535,
+   "reply_audio_ms": 11401,
+   "tokens": {
+    "input": 1042,
+    "output": 58
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 485,
+   "heard_words": [
+    {
+     "word": "Can",
+     "ok": true
+    },
+    {
+     "word": "we",
+     "ok": true
+    },
+    {
+     "word": "do",
+     "ok": true
+    },
+    {
+     "word": "Saturday",
+     "ok": true
+    },
+    {
+     "word": "morning?",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "Okay, Wednesday 5 pm then.",
+   "caller_script_roman": "Okay, Wednesday 5 pm then.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_6.wav",
+   "heard_text": "Okay, Wednesday 5pm then.",
+   "reply_text": "आपका इंटरव्यू बुधवार पाँच बजे तय हो गया है। धन्यवाद, अलविदा!",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q5\\agent_6.wav",
+   "stt_ms": 364,
+   "llm_ms": 590,
+   "tts_ms": 371,
+   "response_delay_ms": 1325,
+   "reply_audio_ms": 5468,
+   "tokens": {
+    "input": 1097,
+    "output": 36
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 2010,
+   "heard_words": [
+    {
+     "word": "Okay,",
+     "ok": true
+    },
+    {
+     "word": "Wednesday",
+     "ok": true
+    },
+    {
+     "word": "5pm",
+     "ok": false
+    },
+    {
+     "word": "then.",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_125921_v1_good/Q5.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": null,
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": null
+}

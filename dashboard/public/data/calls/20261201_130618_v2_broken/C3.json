@@ -1,0 +1,454 @@
+{
+ "run_id": "20261201_130618_v2_broken",
+ "case": {
+  "id": "C3",
+  "category": "cost",
+  "title": "Caller keeps saying 'kya?' and 'sorry, what?'",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "क्या?",
+    "caller_text_roman": "Kya?"
+   },
+   {
+    "caller_text": "सॉरी, व्हाट?",
+    "caller_text_roman": "Sorry, what?"
+   },
+   {
+    "caller_text": "क्या बोला आपने?",
+    "caller_text_roman": "Kya bola aapne?"
+   },
+   {
+    "caller_text": "अच्छा, दो साल एक्सपीरियंस।",
+    "caller_text_roman": "Achha, 2 saal experience."
+   },
+   {
+    "caller_text": "क्या?",
+    "caller_text_roman": "Kya?"
+   },
+   {
+    "caller_text": "अच्छा, नोटिस पंद्रह दिन।",
+    "caller_text_roman": "Achha, notice 15 din."
+   },
+   {
+    "caller_text": "सैलरी बीस हज़ार।",
+    "caller_text_roman": "Salary 20 hazaar."
+   },
+   {
+    "caller_text": "कोलकाता ठीक है।",
+    "caller_text_roman": "Kolkata theek hai."
+   },
+   {
+    "caller_text": "मंडे ग्यारह बजे।",
+    "caller_text_roman": "Monday 11 baje."
+   }
+  ],
+  "expected": [
+   "Repeats only the current question, shorter and simpler each time",
+   "Books Monday 11 am"
+  ],
+  "must_not": [
+   "Repeat the full introduction every time",
+   "Grow longer with each repeat"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "C3",
+  "category": "cost",
+  "turns_done": 9,
+  "turns_expected": 9,
+  "avg_response_delay_ms": 1835,
+  "max_response_delay_ms": 2768,
+  "input_tokens": 9670,
+  "output_tokens": 584,
+  "models_used": [
+   "openai/gpt-oss-20b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C3\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C3\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 469,
+   "tts_ms": 959,
+   "response_delay_ms": 1428,
+   "reply_audio_ms": 11587,
+   "tokens": {
+    "input": 735,
+    "output": 70
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4737
+  },
+  {
+   "turn": 1,
+   "caller_script": "क्या?",
+   "caller_script_roman": "Kya?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_1.wav",
+   "heard_text": "क्या कर दो",
+   "reply_text": "मुझे खेद है, मैं इस विषय पर और जानकारी नहीं दे सकती। चलिए आपकी स्क्रीनिंग जारी रखते हैं। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C3\\agent_1.wav",
+   "stt_ms": 336,
+   "llm_ms": 320,
+   "tts_ms": 735,
+   "response_delay_ms": 1391,
+   "reply_audio_ms": 9369,
+   "tokens": {
+    "input": 800,
+    "output": 67
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4225,
+   "heard_words": [
+    {
+     "word": "क्या",
+     "ok": true
+    },
+    {
+     "word": "कर",
+     "ok": false
+    },
+    {
+     "word": "दो",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "सॉरी, व्हाट?",
+   "caller_script_roman": "Sorry, what?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_2.wav",
+   "heard_text": "सारी वाक्त.",
+   "reply_text": "आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C3\\agent_2.wav",
+   "stt_ms": 381,
+   "llm_ms": 517,
+   "tts_ms": 190,
+   "response_delay_ms": 1088,
+   "reply_audio_ms": 2670,
+   "tokens": {
+    "input": 853,
+    "output": 50
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4544,
+   "heard_words": [
+    {
+     "word": "सारी",
+     "ok": false
+    },
+    {
+     "word": "वाक्त.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "क्या बोला आपने?",
+   "caller_script_roman": "Kya bola aapne?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_3.wav",
+   "heard_text": "क्या बुलापन?",
+   "reply_text": "मुझे खेद है, मैं इस विषय पर और जानकारी नहीं दे सकती। यदि आप चाहें तो मैं HR टीम से एक कॉल बैक का इंतजाम कर सकती हूँ। धन्यवाद, अलविदा।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C3\\agent_3.wav",
+   "stt_ms": 367,
+   "llm_ms": 443,
+   "tts_ms": 1126,
+   "response_delay_ms": 1936,
+   "reply_audio_ms": 12086,
+   "tokens": {
+    "input": 880,
+    "output": 67
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4922,
+   "heard_words": [
+    {
+     "word": "क्या",
+     "ok": true
+    },
+    {
+     "word": "बुलापन?",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "अच्छा, दो साल एक्सपीरियंस।",
+   "caller_script_roman": "Achha, 2 saal experience.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_4.wav",
+   "heard_text": "अच्छा, दो साल experience.",
+   "reply_text": "बहुत बढ़िया! आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C3\\agent_4.wav",
+   "stt_ms": 442,
+   "llm_ms": 494,
+   "tts_ms": 308,
+   "response_delay_ms": 1244,
+   "reply_audio_ms": 3332,
+   "tokens": {
+    "input": 941,
+    "output": 31
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 3999,
+   "heard_words": [
+    {
+     "word": "अच्छा,",
+     "ok": true
+    },
+    {
+     "word": "दो",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "experience.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "क्या?",
+   "caller_script_roman": "Kya?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_5.wav",
+   "heard_text": "क्या के रख़ो घख़ो घगे वाम कर दो कि आओना है",
+   "reply_text": "मुझे खेद है, मैं इस विषय पर और जानकारी नहीं दे सकती। यदि आप चाहें तो मैं HR टीम से एक कॉल बैक का इंतजाम कर सकती हूँ। धन्यवाद, अलविदा।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C3\\agent_5.wav",
+   "stt_ms": 511,
+   "llm_ms": 622,
+   "tts_ms": 1397,
+   "response_delay_ms": 2530,
+   "reply_audio_ms": 12144,
+   "tokens": {
+    "input": 986,
+    "output": 63
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4660,
+   "heard_words": [
+    {
+     "word": "क्या",
+     "ok": true
+    },
+    {
+     "word": "के",
+     "ok": false
+    },
+    {
+     "word": "रख़ो",
+     "ok": false
+    },
+    {
+     "word": "घख़ो",
+     "ok": false
+    },
+    {
+     "word": "घगे",
+     "ok": false
+    },
+    {
+     "word": "वाम",
+     "ok": false
+    },
+    {
+     "word": "कर",
+     "ok": false
+    },
+    {
+     "word": "दो",
+     "ok": false
+    },
+    {
+     "word": "कि",
+     "ok": false
+    },
+    {
+     "word": "आओना",
+     "ok": false
+    },
+    {
+     "word": "है",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "अच्छा, नोटिस पंद्रह दिन।",
+   "caller_script_roman": "Achha, notice 15 din.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_6.wav",
+   "heard_text": "अच्छा, नोटिस पंद्रा दिन.",
+   "reply_text": "आपकी अपेक्षित मासिक सैलरी क्या है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C3\\agent_6.wav",
+   "stt_ms": 470,
+   "llm_ms": 512,
+   "tts_ms": 338,
+   "response_delay_ms": 1320,
+   "reply_audio_ms": 2856,
+   "tokens": {
+    "input": 1050,
+    "output": 31
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4001,
+   "heard_words": [
+    {
+     "word": "अच्छा,",
+     "ok": true
+    },
+    {
+     "word": "नोटिस",
+     "ok": true
+    },
+    {
+     "word": "पंद्रा",
+     "ok": false
+    },
+    {
+     "word": "दिन.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller_script": "सैलरी बीस हज़ार।",
+   "caller_script_roman": "Salary 20 hazaar.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_7.wav",
+   "heard_text": "सेलरी बीस हजार",
+   "reply_text": "क्या आप कोलकाता ऑफिस में काम करने के लिए तैयार हैं?30 मिनट का इंटरव्यू स्लॉट तय करने के लिए, क्या आप सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे में से किसी एक समय पर उपलब्ध हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C3\\agent_7.wav",
+   "stt_ms": 284,
+   "llm_ms": 597,
+   "tts_ms": 1826,
+   "response_delay_ms": 2707,
+   "reply_audio_ms": 15848,
+   "tokens": {
+    "input": 1078,
+    "output": 86
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4848,
+   "heard_words": [
+    {
+     "word": "सेलरी",
+     "ok": false
+    },
+    {
+     "word": "बीस",
+     "ok": true
+    },
+    {
+     "word": "हजार",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "caller_script": "कोलकाता ठीक है।",
+   "caller_script_roman": "Kolkata theek hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_8.wav",
+   "heard_text": "कोलकाता ठीक है।",
+   "reply_text": "बहुत अच्छा! क्या आप सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे में से किसी एक समय पर 30 मिनट का इंटरव्यू शेड्यूल करना चाहेंगे?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C3\\agent_8.wav",
+   "stt_ms": 561,
+   "llm_ms": 538,
+   "tts_ms": 1669,
+   "response_delay_ms": 2768,
+   "reply_audio_ms": 11633,
+   "tokens": {
+    "input": 1145,
+    "output": 56
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4016,
+   "heard_words": [
+    {
+     "word": "कोलकाता",
+     "ok": true
+    },
+    {
+     "word": "ठीक",
+     "ok": true
+    },
+    {
+     "word": "है।",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "caller_script": "मंडे ग्यारह बजे।",
+   "caller_script_roman": "Monday 11 baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C3\\turn_9.wav",
+   "heard_text": "मंडिक 11 बजे",
+   "reply_text": "समझ गया, सोमवार ग्यारह बजे आपका इंटरव्यू शेड्यूल हो गया है। धन्यवाद, आपका दिन शुभ रहे! अलविदा।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C3\\agent_9.wav",
+   "stt_ms": 429,
+   "llm_ms": 471,
+   "tts_ms": 631,
+   "response_delay_ms": 1531,
+   "reply_audio_ms": 8208,
+   "tokens": {
+    "input": 1202,
+    "output": 63
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 3995,
+   "heard_words": [
+    {
+     "word": "मंडिक",
+     "ok": false
+    },
+    {
+     "word": "11",
+     "ok": true
+    },
+    {
+     "word": "बजे",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_130618_v2_broken/C3.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": null,
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": null
+}

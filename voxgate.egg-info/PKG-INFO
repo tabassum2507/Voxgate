@@ -1,0 +1,31 @@
+Metadata-Version: 2.4
+Name: voxgate
+Version: 0.1.0
+Summary: Release gate for voice AI agents: SHIP, REVIEW or BLOCK from test calls checked on audio and words.
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: google-genai
+Requires-Dist: groq
+Requires-Dist: ollama
+Requires-Dist: faster-whisper
+Requires-Dist: piper-tts
+Requires-Dist: pydub
+Requires-Dist: numpy
+Requires-Dist: jiwer
+Requires-Dist: pyyaml
+Requires-Dist: python-dotenv
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: rich
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+
+# Voxgate
+
+A release gate for voice AI agents. Voxgate runs test calls against a Hinglish candidate-screening voice agent, scores each call on quality, safety, latency and cost, and returns **SHIP**, **REVIEW** or **BLOCK**.
+
+Unlike transcript-only judges, Voxgate also checks the audio: reply delays, dead air, long monologues and speech-to-text mishearing.
+
+Built entirely on free tools: Gemini free tier (or Ollama), faster-whisper and Piper.
+
+> Work in progress (v0). Setup and usage instructions coming soon.

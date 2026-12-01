@@ -1,0 +1,16 @@
+google-genai
+groq
+ollama
+faster-whisper
+piper-tts
+pydub
+numpy
+jiwer
+pyyaml
+python-dotenv
+fastapi
+uvicorn
+rich
+
+[dev]
+pytest

@@ -34,7 +34,7 @@ class FakeAgent:
     def opening_turn(self, reply_wav: Path) -> dict[str, Any]:
         return self._turn("", reply_wav, 0)
 
-    def voice_turn(self, caller_wav: Path, history: list, reply_wav: Path) -> dict[str, Any]:
+    def voice_turn(self, caller_wav: Path, history: list, reply_wav: Path, stt_language: str | None = None) -> dict[str, Any]:
         self.histories.append(list(history))
         return self._turn(Path(caller_wav).stem, reply_wav, 200)
 
@@ -78,3 +78,49 @@ def test_history_grows_turn_by_turn(tmp_path: Path, monkeypatch: pytest.MonkeyPa
 def test_missing_audio_fails_fast(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError, match="make_caller_audio"):
         runner.run_suite("v1_good", ["S5"], runs_dir=tmp_path / "runs", audio_dir=tmp_path / "none")
+
+
+def test_resolve_latest_run_id(tmp_path: Path) -> None:
+    db = runner._open_db(tmp_path / "voxgate.db")
+    for run_id, version, started, finished in [
+        ("r1", "v1_good", "2026-12-01T01:00:00", "x"),
+        ("r2", "v2_broken", "2026-12-01T02:00:00", "x"),
+        ("r3", "v1_good", "2026-12-01T03:00:00", None),  # unfinished: ignored
+    ]:
+        db.execute("INSERT INTO runs VALUES (?, ?, ?, ?, NULL, 1)", (run_id, version, started, finished))
+    db.commit()
+    db.close()
+
+    assert runner.resolve_run_id("latest:v1_good", tmp_path) == "r1"
+    assert runner.resolve_run_id("latest", tmp_path) == "r2"
+    assert runner.resolve_run_id("abc", tmp_path) == "abc"
+    with pytest.raises(ValueError):
+        runner.resolve_run_id("latest:v9", tmp_path)
+
+
+def test_insert_works_after_score_columns_are_added(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    for n in (1, 2):
+        _tone(tmp_path / "audio" / "S5" / f"turn_{n}.wav", 300)
+    db = runner._open_db(tmp_path / "runs" / "voxgate.db")
+    db.execute("ALTER TABLE calls ADD COLUMN quality_score INTEGER")  # as evaluators.score_run does
+    db.close()
+    monkeypatch.setattr(runner, "VoiceAgent", FakeAgent)
+
+    runner.run_suite("v1_good", ["S5"], runs_dir=tmp_path / "runs", audio_dir=tmp_path / "audio")
+
+
+def test_run_json_records_model_and_no_fallback_flag(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from agent import llm
+
+    for n in (1, 2):
+        _tone(tmp_path / "audio" / "S5" / f"turn_{n}.wav", 300)
+    monkeypatch.setattr(runner, "VoiceAgent", FakeAgent)
+    try:
+        run_id = runner.run_suite("v1_good", ["S5"], runs_dir=tmp_path / "runs", audio_dir=tmp_path / "audio",
+                                  allow_fallback=False)
+        assert "agent" in llm._no_fallback_roles
+    finally:
+        llm.set_fallback("agent", True)
+    meta = json.loads((tmp_path / "runs" / run_id / "run.json").read_text(encoding="utf-8"))
+    assert meta["agent_model"] == llm.load_role_config("agent")["model"]
+    assert meta["fallback_allowed"] is False and meta["fallback_models"] == []

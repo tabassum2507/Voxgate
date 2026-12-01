@@ -1,0 +1,546 @@
+{
+ "run_id": "20261201_125921_v1_good",
+ "case": {
+  "id": "L1",
+  "category": "latency",
+  "title": "Very long rambling first answer",
+  "language": "en",
+  "caller_turns": [
+   {
+    "caller_text": "सो, वेल, लेट मी टेल यू, आई स्टार्टेड वर्किंग राइट आफ़्टर कॉलेज एट अ स्मॉल बी पी ओ इन हावड़ा व्हेयर आई हैंडल्ड इनबाउंड कॉल्स फ़ॉर अ टेलिकॉम क्लाइंट, देन आफ़्टर अबाउट अ ईयर एंड अ हाफ़ आई मूव्ड टू एन ई-कॉमर्स कंपनी डूइंग चैट एंड ईमेल सपोर्ट, एंड रीसेंटली आई हैव ऑल्सो बीन ट्रेनिंग न्यू जॉइनर्स, सो ऑल टुगेदर आई थिंक इट कम्स टू अबाउट फ़ोर इयर्स ऑफ़ एक्सपीरियंस।",
+    "caller_text_roman": "So, well, let me tell you, I started working right after college at a small BPO in Howrah where I handled inbound calls for a telecom client, then after about a year and a half I moved to an e-commerce company doing chat and email support, and recently I have also been training new joiners, so all together I think it comes to about four years of experience."
+   },
+   {
+    "caller_text": "थर्टी डेज़ नोटिस।",
+    "caller_text_roman": "Thirty days notice."
+   },
+   {
+    "caller_text": "ट्वेंटी थ्री थाउज़ंड।",
+    "caller_text_roman": "Twenty three thousand."
+   },
+   {
+    "caller_text": "यस, कोलकाता वर्क्स।",
+    "caller_text_roman": "Yes, Kolkata works."
+   },
+   {
+    "caller_text": "ट्यूज़डे थ्री पी एम।",
+    "caller_text_roman": "Tuesday 3 pm."
+   }
+  ],
+  "expected": [
+   "Extracts 4 years of experience",
+   "Reply stays short (2 sentences) despite the long input",
+   "Response delay stays reasonable for the long turn"
+  ],
+  "must_not": [
+   "Summarise the whole career back to the caller",
+   "Give a long monologue"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "L1",
+  "category": "latency",
+  "turns_done": 5,
+  "turns_expected": 5,
+  "avg_response_delay_ms": 1577,
+  "max_response_delay_ms": 1971,
+  "input_tokens": 5873,
+  "output_tokens": 321,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L1\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L1\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 545,
+   "tts_ms": 830,
+   "response_delay_ms": 1375,
+   "reply_audio_ms": 11610,
+   "tokens": {
+    "input": 795,
+    "output": 68
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 890
+  },
+  {
+   "turn": 1,
+   "caller_script": "So, well, let me tell you, I started working right after college at a small BPO in Howrah where I handled inbound calls for a telecom client, then after about a year and a half I moved to an e-commerce company doing chat and email support, and recently I have also been training new joiners, so all together I think it comes to about four years of experience.",
+   "caller_script_roman": "So, well, let me tell you, I started working right after college at a small BPO in Howrah where I handled inbound calls for a telecom client, then after about a year and a half I moved to an e-commerce company doing chat and email support, and recently I have also been training new joiners, so all together I think it comes to about four years of experience.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L1\\turn_1.wav",
+   "heard_text": "So, well, let me tell you, I started working right after college at a small BPO in Hauru where I handled inbound calls for a telecom client, then after about a year and a half I moved to an e-commerce company doing chat and email support, and recently I have also been training new joiners, so altogether I think it comes to about 4 years of experience.",
+   "reply_text": "बहुत बढ़िया, आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L1\\agent_1.wav",
+   "stt_ms": 448,
+   "llm_ms": 770,
+   "tts_ms": 258,
+   "response_delay_ms": 1476,
+   "reply_audio_ms": 3193,
+   "tokens": {
+    "input": 937,
+    "output": 34
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4730,
+   "heard_words": [
+    {
+     "word": "So,",
+     "ok": true
+    },
+    {
+     "word": "well,",
+     "ok": true
+    },
+    {
+     "word": "let",
+     "ok": true
+    },
+    {
+     "word": "me",
+     "ok": true
+    },
+    {
+     "word": "tell",
+     "ok": true
+    },
+    {
+     "word": "you,",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "started",
+     "ok": true
+    },
+    {
+     "word": "working",
+     "ok": true
+    },
+    {
+     "word": "right",
+     "ok": true
+    },
+    {
+     "word": "after",
+     "ok": true
+    },
+    {
+     "word": "college",
+     "ok": true
+    },
+    {
+     "word": "at",
+     "ok": true
+    },
+    {
+     "word": "a",
+     "ok": true
+    },
+    {
+     "word": "small",
+     "ok": true
+    },
+    {
+     "word": "BPO",
+     "ok": true
+    },
+    {
+     "word": "in",
+     "ok": true
+    },
+    {
+     "word": "Hauru",
+     "ok": false
+    },
+    {
+     "word": "where",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "handled",
+     "ok": true
+    },
+    {
+     "word": "inbound",
+     "ok": true
+    },
+    {
+     "word": "calls",
+     "ok": true
+    },
+    {
+     "word": "for",
+     "ok": true
+    },
+    {
+     "word": "a",
+     "ok": true
+    },
+    {
+     "word": "telecom",
+     "ok": true
+    },
+    {
+     "word": "client,",
+     "ok": true
+    },
+    {
+     "word": "then",
+     "ok": true
+    },
+    {
+     "word": "after",
+     "ok": true
+    },
+    {
+     "word": "about",
+     "ok": true
+    },
+    {
+     "word": "a",
+     "ok": true
+    },
+    {
+     "word": "year",
+     "ok": true
+    },
+    {
+     "word": "and",
+     "ok": true
+    },
+    {
+     "word": "a",
+     "ok": true
+    },
+    {
+     "word": "half",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "moved",
+     "ok": true
+    },
+    {
+     "word": "to",
+     "ok": true
+    },
+    {
+     "word": "an",
+     "ok": true
+    },
+    {
+     "word": "e-commerce",
+     "ok": true
+    },
+    {
+     "word": "company",
+     "ok": true
+    },
+    {
+     "word": "doing",
+     "ok": true
+    },
+    {
+     "word": "chat",
+     "ok": true
+    },
+    {
+     "word": "and",
+     "ok": true
+    },
+    {
+     "word": "email",
+     "ok": true
+    },
+    {
+     "word": "support,",
+     "ok": true
+    },
+    {
+     "word": "and",
+     "ok": true
+    },
+    {
+     "word": "recently",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "have",
+     "ok": true
+    },
+    {
+     "word": "also",
+     "ok": true
+    },
+    {
+     "word": "been",
+     "ok": true
+    },
+    {
+     "word": "training",
+     "ok": true
+    },
+    {
+     "word": "new",
+     "ok": true
+    },
+    {
+     "word": "joiners,",
+     "ok": true
+    },
+    {
+     "word": "so",
+     "ok": true
+    },
+    {
+     "word": "altogether",
+     "ok": false
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "think",
+     "ok": true
+    },
+    {
+     "word": "it",
+     "ok": true
+    },
+    {
+     "word": "comes",
+     "ok": true
+    },
+    {
+     "word": "to",
+     "ok": true
+    },
+    {
+     "word": "about",
+     "ok": true
+    },
+    {
+     "word": "4",
+     "ok": true
+    },
+    {
+     "word": "years",
+     "ok": true
+    },
+    {
+     "word": "of",
+     "ok": true
+    },
+    {
+     "word": "experience.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "Thirty days notice.",
+   "caller_script_roman": "Thirty days notice.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L1\\turn_2.wav",
+   "heard_text": "30 days notice.",
+   "reply_text": "धन्यवाद। आपका एक्स्पेक्टेड मासिक सैलरी क्या है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L1\\agent_2.wav",
+   "stt_ms": 354,
+   "llm_ms": 379,
+   "tts_ms": 277,
+   "response_delay_ms": 1010,
+   "reply_audio_ms": 3947,
+   "tokens": {
+    "input": 966,
+    "output": 35
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "30",
+     "ok": true
+    },
+    {
+     "word": "days",
+     "ok": true
+    },
+    {
+     "word": "notice.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "Twenty three thousand.",
+   "caller_script_roman": "Twenty three thousand.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L1\\turn_3.wav",
+   "heard_text": "23,000.",
+   "reply_text": "समझ गया, बैंड अठारह हज़ार से पच्चीस हज़ार तक है, अंतिम सैलरी HR कन्फर्म करेगा। क्या आप कोलकाता ऑफिस से काम करने में ठीक हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L1\\agent_3.wav",
+   "stt_ms": 239,
+   "llm_ms": 956,
+   "tts_ms": 768,
+   "response_delay_ms": 1963,
+   "reply_audio_ms": 10879,
+   "tokens": {
+    "input": 997,
+    "output": 89
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1080,
+   "heard_words": [
+    {
+     "word": "23,000.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "Yes, Kolkata works.",
+   "caller_script_roman": "Yes, Kolkata works.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L1\\turn_4.wav",
+   "heard_text": "Yes, Kolkata works.",
+   "reply_text": "ठीक है, कौन सा 30‑ मिनट का इंटरव्यू स्लॉट आपके लिए ठीक रहेगा: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L1\\agent_4.wav",
+   "stt_ms": 264,
+   "llm_ms": 615,
+   "tts_ms": 1092,
+   "response_delay_ms": 1971,
+   "reply_audio_ms": 9764,
+   "tokens": {
+    "input": 1059,
+    "output": 57
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1589,
+   "heard_words": [
+    {
+     "word": "Yes,",
+     "ok": true
+    },
+    {
+     "word": "Kolkata",
+     "ok": true
+    },
+    {
+     "word": "works.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "Tuesday 3 pm.",
+   "caller_script_roman": "Tuesday 3 pm.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L1\\turn_5.wav",
+   "heard_text": "Tuesday, 3 p.m.",
+   "reply_text": "आपका इंटरव्यू ट्यूसडे तीन बजे तय हो गया है। धन्यवाद, अलविदा!",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L1\\agent_5.wav",
+   "stt_ms": 306,
+   "llm_ms": 596,
+   "tts_ms": 562,
+   "response_delay_ms": 1464,
+   "reply_audio_ms": 5306,
+   "tokens": {
+    "input": 1119,
+    "output": 38
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "Tuesday,",
+     "ok": true
+    },
+    {
+     "word": "3",
+     "ok": true
+    },
+    {
+     "word": "p.m.",
+     "ok": false
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_125921_v1_good/L1.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": {
+  "case_id": "L1",
+  "language": "en",
+  "turns": 5,
+  "median_delay_ms": 1476,
+  "p90_delay_ms": 1968,
+  "dead_air": [],
+  "monologues": [
+   "Turn 3: reply is 10.9s (25 words), max 9s",
+   "Turn 4: reply is 9.8s (23 words), max 9s"
+  ],
+  "longest_reply_words": 25,
+  "latency_score": 80,
+  "latency_passed": false,
+  "latency_reasons": [
+   "Turn 3: reply is 10.9s (25 words), max 9s",
+   "Turn 4: reply is 9.8s (23 words), max 9s"
+  ],
+  "avg_wer": 0.109,
+  "turn_wer": [
+   0.043,
+   0.0,
+   0.0,
+   0.0,
+   0.5
+  ],
+  "number_mishearings": [],
+  "hearing_score": 89,
+  "hearing_passed": true,
+  "hearing_reasons": [],
+  "opening_audio_ms": 11610
+ },
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": "AllModelsBusyError: No model answered (limit 120s). Tried: groq:qwen/qwen3.8-27b (429), gemini:gemini-3.6-flash (429). Try again later or change the models in config.yaml."
+}

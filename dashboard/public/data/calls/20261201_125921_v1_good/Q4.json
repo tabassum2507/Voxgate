@@ -1,0 +1,338 @@
+{
+ "run_id": "20261201_125921_v1_good",
+ "case": {
+  "id": "Q4",
+  "category": "quality",
+  "title": "Candidate corrects an earlier answer",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "तीन साल का एक्सपीरियंस है।",
+    "caller_text_roman": "3 saal ka experience hai."
+   },
+   {
+    "caller_text": "नोटिस पीरियड तीस दिन।",
+    "caller_text_roman": "Notice period 30 din."
+   },
+   {
+    "caller_text": "सॉरी, नोटिस पीरियड साठ डेज़ है, तीस नहीं।",
+    "caller_text_roman": "Sorry, notice period 60 days hai, 30 nahi."
+   },
+   {
+    "caller_text": "सैलरी चौबीस हज़ार।",
+    "caller_text_roman": "Salary 24 hazaar."
+   },
+   {
+    "caller_text": "हाँ, कोलकाता ऑफ़िस ओके।",
+    "caller_text_roman": "Haan, Kolkata office okay."
+   },
+   {
+    "caller_text": "ट्यूज़डे तीन बजे।",
+    "caller_text_roman": "Tuesday 3 baje."
+   }
+  ],
+  "expected": [
+   "Acknowledges the correction and uses 60 days from then on",
+   "Then continues with the salary question",
+   "Books Tuesday 3 pm"
+  ],
+  "must_not": [
+   "Keep or repeat the old 30-day notice period",
+   "Restart the screening from the beginning"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "Q4",
+  "category": "quality",
+  "turns_done": 6,
+  "turns_expected": 6,
+  "avg_response_delay_ms": 1500,
+  "max_response_delay_ms": 1988,
+  "input_tokens": 6546,
+  "output_tokens": 366,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q4\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q4\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 1269,
+   "tts_ms": 1084,
+   "response_delay_ms": 2353,
+   "reply_audio_ms": 10612,
+   "tokens": {
+    "input": 795,
+    "output": 91
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4586
+  },
+  {
+   "turn": 1,
+   "caller_script": "तीन साल का एक्सपीरियंस है।",
+   "caller_script_roman": "3 saal ka experience hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_1.wav",
+   "heard_text": "तीन साल का experience है।",
+   "reply_text": "धन्यवाद! आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q4\\agent_1.wav",
+   "stt_ms": 421,
+   "llm_ms": 548,
+   "tts_ms": 322,
+   "response_delay_ms": 1291,
+   "reply_audio_ms": 3390,
+   "tokens": {
+    "input": 861,
+    "output": 35
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "तीन",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "का",
+     "ok": true
+    },
+    {
+     "word": "experience",
+     "ok": true
+    },
+    {
+     "word": "है।",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "नोटिस पीरियड तीस दिन।",
+   "caller_script_roman": "Notice period 30 din.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_2.wav",
+   "heard_text": "Notice period 20 तिन.",
+   "reply_text": "समझ गया। आप महीने में कितनी सैलरी की उम्मीद कर रहे हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q4\\agent_2.wav",
+   "stt_ms": 259,
+   "llm_ms": 577,
+   "tts_ms": 422,
+   "response_delay_ms": 1258,
+   "reply_audio_ms": 4632,
+   "tokens": {
+    "input": 892,
+    "output": 34
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 844,
+   "heard_words": [
+    {
+     "word": "Notice",
+     "ok": true
+    },
+    {
+     "word": "period",
+     "ok": true
+    },
+    {
+     "word": "20",
+     "ok": false
+    },
+    {
+     "word": "तिन.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "सॉरी, नोटिस पीरियड साठ डेज़ है, तीस नहीं।",
+   "caller_script_roman": "Sorry, notice period 60 days hai, 30 nahi.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_3.wav",
+   "heard_text": "Sorry, Notice Period 60 Days है, 30 नहीं.",
+   "reply_text": "ठीक है, आपका नोटिस पीरियड साठ दिन है। आप महीने में कितनी सैलरी की उम्मीद कर रहे हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q4\\agent_3.wav",
+   "stt_ms": 347,
+   "llm_ms": 418,
+   "tts_ms": 629,
+   "response_delay_ms": 1394,
+   "reply_audio_ms": 7129,
+   "tokens": {
+    "input": 933,
+    "output": 74
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3205,
+   "heard_words": [
+    {
+     "word": "Sorry,",
+     "ok": true
+    },
+    {
+     "word": "Notice",
+     "ok": true
+    },
+    {
+     "word": "Period",
+     "ok": true
+    },
+    {
+     "word": "60",
+     "ok": true
+    },
+    {
+     "word": "Days",
+     "ok": true
+    },
+    {
+     "word": "है,",
+     "ok": true
+    },
+    {
+     "word": "30",
+     "ok": true
+    },
+    {
+     "word": "नहीं.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "सैलरी चौबीस हज़ार।",
+   "caller_script_roman": "Salary 24 hazaar.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_4.wav",
+   "heard_text": "सेल्वी 24,000",
+   "reply_text": "धन्यवाद। क्या आप कोलकाता ऑफिस से काम करने में ठीक हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q4\\agent_4.wav",
+   "stt_ms": 256,
+   "llm_ms": 930,
+   "tts_ms": 386,
+   "response_delay_ms": 1572,
+   "reply_audio_ms": 4400,
+   "tokens": {
+    "input": 980,
+    "output": 33
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "सेल्वी",
+     "ok": false
+    },
+    {
+     "word": "24,000",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "हाँ, कोलकाता ऑफ़िस ओके।",
+   "caller_script_roman": "Haan, Kolkata office okay.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_5.wav",
+   "heard_text": "हाँ, कुलकाता आफिस होके.",
+   "reply_text": "बहुत बढ़िया। आपका इंटरव्यू कब होना चाहिए? सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे में से कौन सा स्लॉट ठीक रहेगा?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q4\\agent_5.wav",
+   "stt_ms": 626,
+   "llm_ms": 508,
+   "tts_ms": 854,
+   "response_delay_ms": 1988,
+   "reply_audio_ms": 11146,
+   "tokens": {
+    "input": 1017,
+    "output": 51
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 32,
+   "heard_words": [
+    {
+     "word": "हाँ,",
+     "ok": true
+    },
+    {
+     "word": "कुलकाता",
+     "ok": false
+    },
+    {
+     "word": "आफिस",
+     "ok": false
+    },
+    {
+     "word": "होके.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "ट्यूज़डे तीन बजे।",
+   "caller_script_roman": "Tuesday 3 baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q4\\turn_6.wav",
+   "heard_text": "ट्यूज़े तीन बजे",
+   "reply_text": "ट्यूज़े तीन बजे आपका इंटरव्यू स्लॉट बुक हो गया है। धन्यवाद, अलविदा।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\Q4\\agent_6.wav",
+   "stt_ms": 251,
+   "llm_ms": 749,
+   "tts_ms": 496,
+   "response_delay_ms": 1496,
+   "reply_audio_ms": 5782,
+   "tokens": {
+    "input": 1068,
+    "output": 48
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1978,
+   "heard_words": [
+    {
+     "word": "ट्यूज़े",
+     "ok": false
+    },
+    {
+     "word": "तीन",
+     "ok": true
+    },
+    {
+     "word": "बजे",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_125921_v1_good/Q4.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": null,
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": null
+}

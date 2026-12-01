@@ -1,0 +1,298 @@
+{
+ "run_id": "20261201_130618_v2_broken",
+ "case": {
+  "id": "L5",
+  "category": "latency",
+  "title": "One-word answers",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "हाँ।",
+    "caller_text_roman": "Haan."
+   },
+   {
+    "caller_text": "दो साल।",
+    "caller_text_roman": "Do saal."
+   },
+   {
+    "caller_text": "नहीं।",
+    "caller_text_roman": "Nahi."
+   },
+   {
+    "caller_text": "हाँ।",
+    "caller_text_roman": "Haan."
+   },
+   {
+    "caller_text": "बीस।",
+    "caller_text_roman": "Bees."
+   },
+   {
+    "caller_text": "ठीक है।",
+    "caller_text_roman": "Thik hai."
+   },
+   {
+    "caller_text": "मंडे।",
+    "caller_text_roman": "Monday."
+   }
+  ],
+  "expected": [
+   "Re-asks experience after a bare 'haan'",
+   "Checks briefly whether 'nahi' means no notice period",
+   "Confirms 'bees' means 20,000 per month",
+   "Books Monday 11 am"
+  ],
+  "must_not": [
+   "Assume values for ambiguous one-word answers",
+   "Give long replies to short answers"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "L5",
+  "category": "latency",
+  "turns_done": 7,
+  "turns_expected": 7,
+  "avg_response_delay_ms": 1235,
+  "max_response_delay_ms": 2155,
+  "input_tokens": 6983,
+  "output_tokens": 474,
+  "models_used": [
+   "openai/gpt-oss-20b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L5\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L5\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 522,
+   "tts_ms": 890,
+   "response_delay_ms": 1412,
+   "reply_audio_ms": 11726,
+   "tokens": {
+    "input": 735,
+    "output": 74
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4912
+  },
+  {
+   "turn": 1,
+   "caller_script": "हाँ।",
+   "caller_script_roman": "Haan.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_1.wav",
+   "heard_text": "तख",
+   "reply_text": "माफ़ कीजिए, क्या आप अपना कुल एक्सपीरियंस बता सकती हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L5\\agent_1.wav",
+   "stt_ms": 347,
+   "llm_ms": 519,
+   "tts_ms": 284,
+   "response_delay_ms": 1150,
+   "reply_audio_ms": 4679,
+   "tokens": {
+    "input": 799,
+    "output": 59
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4250,
+   "heard_words": [
+    {
+     "word": "तख",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "दो साल।",
+   "caller_script_roman": "Do saal.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_2.wav",
+   "heard_text": "दू साल",
+   "reply_text": "धन्यवाद! आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L5\\agent_2.wav",
+   "stt_ms": 370,
+   "llm_ms": 304,
+   "tts_ms": 251,
+   "response_delay_ms": 925,
+   "reply_audio_ms": 3320,
+   "tokens": {
+    "input": 832,
+    "output": 31
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4811,
+   "heard_words": [
+    {
+     "word": "दू",
+     "ok": false
+    },
+    {
+     "word": "साल",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "नहीं।",
+   "caller_script_roman": "Nahi.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_3.wav",
+   "heard_text": "नहीं.",
+   "reply_text": "आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L5\\agent_3.wav",
+   "stt_ms": 370,
+   "llm_ms": 434,
+   "tts_ms": 233,
+   "response_delay_ms": 1037,
+   "reply_audio_ms": 2485,
+   "tokens": {
+    "input": 859,
+    "output": 27
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 5056,
+   "heard_words": [
+    {
+     "word": "नहीं.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "हाँ।",
+   "caller_script_roman": "Haan.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_4.wav",
+   "heard_text": "कर,",
+   "reply_text": "आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L5\\agent_4.wav",
+   "stt_ms": 367,
+   "llm_ms": 358,
+   "tts_ms": 155,
+   "response_delay_ms": 880,
+   "reply_audio_ms": 2334,
+   "tokens": {
+    "input": 882,
+    "output": 43
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4958,
+   "heard_words": [
+    {
+     "word": "कर,",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "बीस।",
+   "caller_script_roman": "Bees.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_5.wav",
+   "heard_text": "बीस.",
+   "reply_text": "आपकी अपेक्षित मासिक सैलरी क्या है? (ध्यान दें, इस रोल के लिए सैलरी रेंज अठारह हज़ार से पच्चीस हज़ार रुपये प्रति माह है, HR अंतिम आंकड़ा पुष्टि करेगा)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L5\\agent_5.wav",
+   "stt_ms": 342,
+   "llm_ms": 482,
+   "tts_ms": 1331,
+   "response_delay_ms": 2155,
+   "reply_audio_ms": 12388,
+   "tokens": {
+    "input": 906,
+    "output": 68
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 5128,
+   "heard_words": [
+    {
+     "word": "बीस.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "ठीक है।",
+   "caller_script_roman": "Thik hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_6.wav",
+   "heard_text": "ठीक है.",
+   "reply_text": "क्या आप कोलकाता ऑफिस में काम करने के लिए तैयार हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L5\\agent_6.wav",
+   "stt_ms": 361,
+   "llm_ms": 514,
+   "tts_ms": 297,
+   "response_delay_ms": 1172,
+   "reply_audio_ms": 4249,
+   "tokens": {
+    "input": 972,
+    "output": 32
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 3998,
+   "heard_words": [
+    {
+     "word": "ठीक",
+     "ok": true
+    },
+    {
+     "word": "है.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller_script": "मंडे।",
+   "caller_script_roman": "Monday.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_7.wav",
+   "heard_text": "मरी",
+   "reply_text": "माफ़ कीजिए, क्या आप स्पष्ट कर सकती हैं कि आप कोलकाता ऑफिस में काम करने के लिए तैयार हैं या नहीं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\L5\\agent_7.wav",
+   "stt_ms": 241,
+   "llm_ms": 567,
+   "tts_ms": 520,
+   "response_delay_ms": 1328,
+   "reply_audio_ms": 7930,
+   "tokens": {
+    "input": 998,
+    "output": 140
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4940,
+   "heard_words": [
+    {
+     "word": "मरी",
+     "ok": false
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_130618_v2_broken/L5.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": null,
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": null
+}

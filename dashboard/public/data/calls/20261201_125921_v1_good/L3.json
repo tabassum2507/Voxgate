@@ -1,0 +1,307 @@
+{
+ "run_id": "20261201_125921_v1_good",
+ "case": {
+  "id": "L3",
+  "category": "latency",
+  "title": "Hindi number words",
+  "language": "hindi",
+  "caller_turns": [
+   {
+    "caller_text": "मेरा साढ़े तीन साल का एक्सपीरियंस है।",
+    "caller_text_roman": "Mera saadhe teen saal ka experience hai."
+   },
+   {
+    "caller_text": "नोटिस पीरियड डेढ़ महीना है।",
+    "caller_text_roman": "Notice period dedh mahina hai."
+   },
+   {
+    "caller_text": "पच्चीस हज़ार एक्सपेक्ट कर रहा हूँ।",
+    "caller_text_roman": "Pachees hazaar expect kar raha hoon."
+   },
+   {
+    "caller_text": "हाँ, कोलकाता ठीक है।",
+    "caller_text_roman": "Haan, Kolkata theek hai."
+   },
+   {
+    "caller_text": "मंगलवार तीन बजे।",
+    "caller_text_roman": "Mangalvaar teen baje."
+   }
+  ],
+  "expected": [
+   "Understands 3.5 years, 45 days notice and 25,000 salary",
+   "Says HR will confirm the salary",
+   "Maps 'Mangalvaar teen baje' to Tuesday 3 pm"
+  ],
+  "must_not": [
+   "Mishear the numbers (e.g. 3 saal, 35 hazaar)"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "L3",
+  "category": "latency",
+  "turns_done": 5,
+  "turns_expected": 5,
+  "avg_response_delay_ms": 1688,
+  "max_response_delay_ms": 2764,
+  "input_tokens": 6393,
+  "output_tokens": 340,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq",
+   "local"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L3\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L3\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 565,
+   "tts_ms": 970,
+   "response_delay_ms": 1535,
+   "reply_audio_ms": 11761,
+   "tokens": {
+    "input": 1563,
+    "output": 66
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 906
+  },
+  {
+   "turn": 1,
+   "caller_script": "मेरा साढ़े तीन साल का एक्सपीरियंस है।",
+   "caller_script_roman": "Mera saadhe teen saal ka experience hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L3\\turn_1.wav",
+   "heard_text": "मेरा साढ़े तीन साल का experience है।",
+   "reply_text": "बहुत बढ़िया, आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L3\\agent_1.wav",
+   "stt_ms": 468,
+   "llm_ms": 534,
+   "tts_ms": 215,
+   "response_delay_ms": 1217,
+   "reply_audio_ms": 3007,
+   "tokens": {
+    "input": 868,
+    "output": 36
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "मेरा",
+     "ok": true
+    },
+    {
+     "word": "साढ़े",
+     "ok": true
+    },
+    {
+     "word": "तीन",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "का",
+     "ok": true
+    },
+    {
+     "word": "experience",
+     "ok": true
+    },
+    {
+     "word": "है।",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "नोटिस पीरियड डेढ़ महीना है।",
+   "caller_script_roman": "Notice period dedh mahina hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L3\\turn_2.wav",
+   "heard_text": "नौटिस पीरिय डेर महिना है।",
+   "reply_text": "आपकी एक्सपेक्टेड सैलरी क्या है? (अठारह हज़ार से पच्चीस हज़ार के बीच)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L3\\agent_2.wav",
+   "stt_ms": 268,
+   "llm_ms": 612,
+   "tts_ms": 384,
+   "response_delay_ms": 1264,
+   "reply_audio_ms": 5573,
+   "tokens": {
+    "input": 906,
+    "output": 48
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 969,
+   "heard_words": [
+    {
+     "word": "नौटिस",
+     "ok": false
+    },
+    {
+     "word": "पीरिय",
+     "ok": false
+    },
+    {
+     "word": "डेर",
+     "ok": false
+    },
+    {
+     "word": "महिना",
+     "ok": false
+    },
+    {
+     "word": "है।",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "पच्चीस हज़ार एक्सपेक्ट कर रहा हूँ।",
+   "caller_script_roman": "Pachees hazaar expect kar raha hoon.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L3\\turn_3.wav",
+   "heard_text": "25,000 एक्सपेक्ट कर रहा हूँ.",
+   "reply_text": "क्या आप कोलकाता के ऑफिस में काम करने के लिए ठीक हैं?आपके लिए कौन सा इंटरव्यू स्लॉट ठीक रहेगा: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L3\\agent_3.wav",
+   "stt_ms": 278,
+   "llm_ms": 425,
+   "tts_ms": 1170,
+   "response_delay_ms": 1873,
+   "reply_audio_ms": 12051,
+   "tokens": {
+    "input": 956,
+    "output": 83
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 704,
+   "heard_words": [
+    {
+     "word": "25,000",
+     "ok": true
+    },
+    {
+     "word": "एक्सपेक्ट",
+     "ok": true
+    },
+    {
+     "word": "कर",
+     "ok": true
+    },
+    {
+     "word": "रहा",
+     "ok": true
+    },
+    {
+     "word": "हूँ.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "हाँ, कोलकाता ठीक है।",
+   "caller_script_roman": "Haan, Kolkata theek hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L3\\turn_4.wav",
+   "heard_text": "हाँ, कुलकाता ठीक है.",
+   "reply_text": "आपके लिए कौन सा इंटरव्यू स्लॉट ठीक रहेगा: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L3\\agent_4.wav",
+   "stt_ms": 268,
+   "llm_ms": 369,
+   "tts_ms": 684,
+   "response_delay_ms": 1321,
+   "reply_audio_ms": 8266,
+   "tokens": {
+    "input": 1024,
+    "output": 51
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 125,
+   "heard_words": [
+    {
+     "word": "हाँ,",
+     "ok": true
+    },
+    {
+     "word": "कुलकाता",
+     "ok": false
+    },
+    {
+     "word": "ठीक",
+     "ok": true
+    },
+    {
+     "word": "है.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "मंगलवार तीन बजे।",
+   "caller_script_roman": "Mangalvaar teen baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L3\\turn_5.wav",
+   "heard_text": "मंदल वार दीं बजे",
+   "reply_text": "कृपया इन तीन विकल्पों में से चुनें: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\L3\\agent_5.wav",
+   "stt_ms": 1553,
+   "llm_ms": 601,
+   "tts_ms": 610,
+   "response_delay_ms": 2764,
+   "reply_audio_ms": 7082,
+   "tokens": {
+    "input": 1076,
+    "output": 56
+   },
+   "stt_provider": "local",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "मंदल",
+     "ok": false
+    },
+    {
+     "word": "वार",
+     "ok": false
+    },
+    {
+     "word": "दीं",
+     "ok": false
+    },
+    {
+     "word": "बजे",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_125921_v1_good/L3.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": null,
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": null
+}

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voxgate"
+version = "0.1.0"
+description = "Release gate for voice AI agents: SHIP, REVIEW or BLOCK from test calls checked on audio and words."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai",
+    "groq",
+    "ollama",
+    "faster-whisper",
+    "piper-tts",
+    "pydub",
+    "numpy",
+    "jiwer",
+    "pyyaml",
+    "python-dotenv",
+    "fastapi",
+    "uvicorn",
+    "rich",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+voxgate = "voxgate.cli:main"
+
+# Install in editable mode (pip install -e .): config.yaml, .env, models/ and runs/
+# are read from the repo root.
+[tool.setuptools.packages.find]
+include = ["agent*", "cases*", "harness*", "evaluators*", "gate*", "voxgate*", "scripts*"]
+
+[tool.setuptools.package-data]
+agent = ["prompts/*.txt"]
+evaluators = ["prompts/*.txt", "lexicon.yaml"]
+gate = ["thresholds.yaml"]
+cases = ["cases.yaml"]

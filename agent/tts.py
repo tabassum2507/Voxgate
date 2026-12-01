@@ -10,10 +10,10 @@ from typing import Any, Literal
 
 from agent.config import load_config, resolve
 
-Voice = Literal["agent", "caller"]
+Voice = Literal["agent", "caller", "caller_en"]
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=3)
 def _voice(voice: Voice) -> Any:
     """Load a Piper voice once. Its .onnx.json config must sit next to the .onnx."""
     from piper import PiperVoice

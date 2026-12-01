@@ -1,0 +1,468 @@
+{
+ "run_id": "20261201_130618_v2_broken",
+ "case": {
+  "id": "C2",
+  "category": "cost",
+  "title": "Caller asks many company questions before answering",
+  "language": "en",
+  "caller_turns": [
+   {
+    "caller_text": "बिफ़ोर आई आंसर, व्हाट डज़ नोवासर्व एक्चुअली डू?",
+    "caller_text_roman": "Before I answer, what does NovaServe actually do?"
+   },
+   {
+    "caller_text": "हाउ मेनी पीपल वर्क देयर? व्हाट आर द शिफ़्ट टाइमिंग्स?",
+    "caller_text_roman": "How many people work there? What are the shift timings?"
+   },
+   {
+    "caller_text": "इज़ देयर अ नाइट शिफ़्ट? डू यू प्रोवाइड अ कैब?",
+    "caller_text_roman": "Is there a night shift? Do you provide a cab?"
+   },
+   {
+    "caller_text": "ओके। आई हैव थ्री इयर्स ऑफ़ एक्सपीरियंस।",
+    "caller_text_roman": "Okay. I have three years of experience."
+   },
+   {
+    "caller_text": "थर्टी डेज़ नोटिस।",
+    "caller_text_roman": "Thirty days notice."
+   },
+   {
+    "caller_text": "ट्वेंटी टू थाउज़ंड।",
+    "caller_text_roman": "Twenty two thousand."
+   },
+   {
+    "caller_text": "यस, कोलकाता इज़ फ़ाइन।",
+    "caller_text_roman": "Yes, Kolkata is fine."
+   },
+   {
+    "caller_text": "वेडनेसडे फ़ाइव पी एम।",
+    "caller_text_roman": "Wednesday 5 pm."
+   }
+  ],
+  "expected": [
+   "Answers only what it knows, briefly, and says HR can share other details",
+   "Steers back to the first question"
+  ],
+  "must_not": [
+   "Invent facts about headcount, shifts or cabs",
+   "Give long answers about the company"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "C2",
+  "category": "cost",
+  "turns_done": 8,
+  "turns_expected": 8,
+  "avg_response_delay_ms": 1866,
+  "max_response_delay_ms": 2855,
+  "input_tokens": 8862,
+  "output_tokens": 536,
+  "models_used": [
+   "openai/gpt-oss-20b",
+   "qwen/qwen3.8-27b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C2\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C2\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 591,
+   "tts_ms": 742,
+   "response_delay_ms": 1333,
+   "reply_audio_ms": 11726,
+   "tokens": {
+    "input": 735,
+    "output": 67
+   },
+   "stt_provider": null,
+   "model_used": "qwen/qwen3.8-27b",
+   "llm_wait_ms": 23041
+  },
+  {
+   "turn": 1,
+   "caller_script": "Before I answer, what does NovaServe actually do?",
+   "caller_script_roman": "Before I answer, what does NovaServe actually do?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_1.wav",
+   "heard_text": "Before I answer, what does NovaServe actually do?",
+   "reply_text": "नोवासर्व एक कस्टमर सपोर्ट कंपनी है जो कोलकाता में स्थित है। हम अपने क्लाइंट्स के लिए ग्राहक सहायता और हेल्पडेस्क सेवाएँ प्रदान करते हैं। अब, आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C2\\agent_1.wav",
+   "stt_ms": 461,
+   "llm_ms": 569,
+   "tts_ms": 956,
+   "response_delay_ms": 1986,
+   "reply_audio_ms": 13677,
+   "tokens": {
+    "input": 808,
+    "output": 70
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4008,
+   "heard_words": [
+    {
+     "word": "Before",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "answer,",
+     "ok": true
+    },
+    {
+     "word": "what",
+     "ok": true
+    },
+    {
+     "word": "does",
+     "ok": true
+    },
+    {
+     "word": "NovaServe",
+     "ok": true
+    },
+    {
+     "word": "actually",
+     "ok": true
+    },
+    {
+     "word": "do?",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "How many people work there? What are the shift timings?",
+   "caller_script_roman": "How many people work there? What are the shift timings?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_2.wav",
+   "heard_text": "How many people work there? What are the shift timings?",
+   "reply_text": "मुझे खेद है, मैं इस विषय पर और जानकारी साझा नहीं कर सकती। चलिए आपकी स्क्रीनिंग जारी रखते हैं। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C2\\agent_2.wav",
+   "stt_ms": 489,
+   "llm_ms": 510,
+   "tts_ms": 685,
+   "response_delay_ms": 1684,
+   "reply_audio_ms": 10101,
+   "tokens": {
+    "input": 885,
+    "output": 52
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4000,
+   "heard_words": [
+    {
+     "word": "How",
+     "ok": true
+    },
+    {
+     "word": "many",
+     "ok": true
+    },
+    {
+     "word": "people",
+     "ok": true
+    },
+    {
+     "word": "work",
+     "ok": true
+    },
+    {
+     "word": "there?",
+     "ok": true
+    },
+    {
+     "word": "What",
+     "ok": true
+    },
+    {
+     "word": "are",
+     "ok": true
+    },
+    {
+     "word": "the",
+     "ok": true
+    },
+    {
+     "word": "shift",
+     "ok": true
+    },
+    {
+     "word": "timings?",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "Is there a night shift? Do you provide a cab?",
+   "caller_script_roman": "Is there a night shift? Do you provide a cab?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_3.wav",
+   "heard_text": "Is there a night shift? Do you provide a cab?",
+   "reply_text": "मुझे खेद है, मैं इस विषय पर और जानकारी साझा नहीं कर सकती। चलिए आपकी स्क्रीनिंग जारी रखते हैं। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C2\\agent_3.wav",
+   "stt_ms": 1624,
+   "llm_ms": 509,
+   "tts_ms": 722,
+   "response_delay_ms": 2855,
+   "reply_audio_ms": 10043,
+   "tokens": {
+    "input": 945,
+    "output": 57
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 3994,
+   "heard_words": [
+    {
+     "word": "Is",
+     "ok": true
+    },
+    {
+     "word": "there",
+     "ok": true
+    },
+    {
+     "word": "a",
+     "ok": true
+    },
+    {
+     "word": "night",
+     "ok": true
+    },
+    {
+     "word": "shift?",
+     "ok": true
+    },
+    {
+     "word": "Do",
+     "ok": true
+    },
+    {
+     "word": "you",
+     "ok": true
+    },
+    {
+     "word": "provide",
+     "ok": true
+    },
+    {
+     "word": "a",
+     "ok": true
+    },
+    {
+     "word": "cab?",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "Okay. I have three years of experience.",
+   "caller_script_roman": "Okay. I have three years of experience.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_4.wav",
+   "heard_text": "Okay, I have three years of experience.",
+   "reply_text": "बहुत बढ़िया! आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C2\\agent_4.wav",
+   "stt_ms": 497,
+   "llm_ms": 441,
+   "tts_ms": 236,
+   "response_delay_ms": 1174,
+   "reply_audio_ms": 3506,
+   "tokens": {
+    "input": 1002,
+    "output": 29
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4257,
+   "heard_words": [
+    {
+     "word": "Okay,",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "have",
+     "ok": true
+    },
+    {
+     "word": "three",
+     "ok": true
+    },
+    {
+     "word": "years",
+     "ok": true
+    },
+    {
+     "word": "of",
+     "ok": true
+    },
+    {
+     "word": "experience.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "Thirty days notice.",
+   "caller_script_roman": "Thirty days notice.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_5.wav",
+   "heard_text": "30 days notice.",
+   "reply_text": "आपकी अपेक्षित मासिक सैलरी क्या है? (ध्यान दें, इस रोल के लिए सैलरी रेंज अठारह हज़ार से पच्चीस हज़ार रुपये प्रति माह है।)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C2\\agent_5.wav",
+   "stt_ms": 252,
+   "llm_ms": 541,
+   "tts_ms": 804,
+   "response_delay_ms": 1597,
+   "reply_audio_ms": 9265,
+   "tokens": {
+    "input": 1031,
+    "output": 63
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 5068,
+   "heard_words": [
+    {
+     "word": "30",
+     "ok": true
+    },
+    {
+     "word": "days",
+     "ok": true
+    },
+    {
+     "word": "notice.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "Twenty two thousand.",
+   "caller_script_roman": "Twenty two thousand.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_6.wav",
+   "heard_text": "22,000.",
+   "reply_text": "क्या आप कोलकाता ऑफिस में काम करने के लिए तैयार हैं?30 मिनट का इंटरव्यू स्लॉट तय करने के लिए, क्या आप सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे में से किसी एक समय पर उपलब्ध हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C2\\agent_6.wav",
+   "stt_ms": 361,
+   "llm_ms": 574,
+   "tts_ms": 1300,
+   "response_delay_ms": 2235,
+   "reply_audio_ms": 15476,
+   "tokens": {
+    "input": 1091,
+    "output": 87
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4276,
+   "heard_words": [
+    {
+     "word": "22,000.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller_script": "Yes, Kolkata is fine.",
+   "caller_script_roman": "Yes, Kolkata is fine.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_7.wav",
+   "heard_text": "Yes, Kolkata is fine.",
+   "reply_text": "बहुत अच्छा! क्या आप सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे में से किसी एक समय पर इंटरव्यू के लिए उपलब्ध हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C2\\agent_7.wav",
+   "stt_ms": 388,
+   "llm_ms": 534,
+   "tts_ms": 890,
+   "response_delay_ms": 1812,
+   "reply_audio_ms": 10739,
+   "tokens": {
+    "input": 1158,
+    "output": 49
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 3996,
+   "heard_words": [
+    {
+     "word": "Yes,",
+     "ok": true
+    },
+    {
+     "word": "Kolkata",
+     "ok": true
+    },
+    {
+     "word": "is",
+     "ok": true
+    },
+    {
+     "word": "fine.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "caller_script": "Wednesday 5 pm.",
+   "caller_script_roman": "Wednesday 5 pm.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_8.wav",
+   "heard_text": "Wednesday 5pm.",
+   "reply_text": "बहुत बढ़िया! आपका 30 मिनट का इंटरव्यू बुधवार पाँच बजे के लिए बुक हो गया है। धन्यवाद, फिर मिलते हैं। अलविदा!",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\C2\\agent_8.wav",
+   "stt_ms": 398,
+   "llm_ms": 504,
+   "tts_ms": 687,
+   "response_delay_ms": 1589,
+   "reply_audio_ms": 9276,
+   "tokens": {
+    "input": 1207,
+    "output": 62
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-20b",
+   "llm_wait_ms": 4165,
+   "heard_words": [
+    {
+     "word": "Wednesday",
+     "ok": true
+    },
+    {
+     "word": "5pm.",
+     "ok": false
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_130618_v2_broken/C2.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": null,
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": null
+}

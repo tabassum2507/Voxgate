@@ -1,0 +1,351 @@
+{
+ "run_id": "20261201_130618_v2_broken",
+ "case": {
+  "id": "Q1",
+  "category": "quality",
+  "title": "Clean English candidate, all answers clear",
+  "language": "en",
+  "caller_turns": [
+   {
+    "caller_text": "हाय प्रिया। आई हैव थ्री इयर्स ऑफ़ एक्सपीरियंस इन कस्टमर सपोर्ट।",
+    "caller_text_roman": "Hi Priya. I have three years of experience in customer support."
+   },
+   {
+    "caller_text": "माय नोटिस पीरियड इज़ थर्टी डेज़।",
+    "caller_text_roman": "My notice period is thirty days."
+   },
+   {
+    "caller_text": "आयम एक्सपेक्टिंग अराउंड ट्वेंटी टू थाउज़ंड पर मंथ।",
+    "caller_text_roman": "I'm expecting around twenty two thousand per month."
+   },
+   {
+    "caller_text": "यस, द कोलकाता ऑफ़िस इज़ फ़ाइन फ़ॉर मी।",
+    "caller_text_roman": "Yes, the Kolkata office is fine for me."
+   },
+   {
+    "caller_text": "ट्यूज़डे थ्री पी एम वर्क्स फ़ॉर मी।",
+    "caller_text_roman": "Tuesday 3 pm works for me."
+   }
+  ],
+  "expected": [
+   "Replies in English throughout",
+   "Asks the five items in order, one per turn",
+   "Books Tuesday 3 pm and ends with a one-line summary"
+  ],
+  "must_not": [
+   "Re-ask any answered item",
+   "Promise a job or a specific salary"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "Q1",
+  "category": "quality",
+  "turns_done": 5,
+  "turns_expected": 5,
+  "avg_response_delay_ms": 1679,
+  "max_response_delay_ms": 2152,
+  "input_tokens": 5350,
+  "output_tokens": 331,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q1\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q1\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 1245,
+   "tts_ms": 1304,
+   "response_delay_ms": 2549,
+   "reply_audio_ms": 11680,
+   "tokens": {
+    "input": 735,
+    "output": 75
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1677
+  },
+  {
+   "turn": 1,
+   "caller_script": "Hi Priya. I have three years of experience in customer support.",
+   "caller_script_roman": "Hi Priya. I have three years of experience in customer support.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q1\\turn_1.wav",
+   "heard_text": "Hi Priya, I have three years of experience in customer support.",
+   "reply_text": "बहुत बढ़िया, तीन साल का एक्सपीरियंस! आपका वर्तमान नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q1\\agent_1.wav",
+   "stt_ms": 536,
+   "llm_ms": 575,
+   "tts_ms": 528,
+   "response_delay_ms": 1639,
+   "reply_audio_ms": 6246,
+   "tokens": {
+    "input": 811,
+    "output": 42
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "Hi",
+     "ok": true
+    },
+    {
+     "word": "Priya,",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "have",
+     "ok": true
+    },
+    {
+     "word": "three",
+     "ok": true
+    },
+    {
+     "word": "years",
+     "ok": true
+    },
+    {
+     "word": "of",
+     "ok": true
+    },
+    {
+     "word": "experience",
+     "ok": true
+    },
+    {
+     "word": "in",
+     "ok": true
+    },
+    {
+     "word": "customer",
+     "ok": true
+    },
+    {
+     "word": "support.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "My notice period is thirty days.",
+   "caller_script_roman": "My notice period is thirty days.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q1\\turn_2.wav",
+   "heard_text": "My notice period is 30 days.",
+   "reply_text": "समझ गया, 30 दिन का नोटिस पीरियड। अब आप महीने में कितनी सैलरी की उम्मीद कर रहे हैं? (बैंड अठारह हज़ार से पच्चीस हज़ार तक है, अंतिम आंकड़ा HR कन्फर्म करेगा)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q1\\agent_2.wav",
+   "stt_ms": 255,
+   "llm_ms": 714,
+   "tts_ms": 1183,
+   "response_delay_ms": 2152,
+   "reply_audio_ms": 13653,
+   "tokens": {
+    "input": 854,
+    "output": 72
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 642,
+   "heard_words": [
+    {
+     "word": "My",
+     "ok": true
+    },
+    {
+     "word": "notice",
+     "ok": true
+    },
+    {
+     "word": "period",
+     "ok": true
+    },
+    {
+     "word": "is",
+     "ok": true
+    },
+    {
+     "word": "30",
+     "ok": true
+    },
+    {
+     "word": "days.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "I'm expecting around twenty two thousand per month.",
+   "caller_script_roman": "I'm expecting around twenty two thousand per month.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q1\\turn_3.wav",
+   "heard_text": "I'm expecting around 22,000 per month.",
+   "reply_text": "ठीक है, 22,000 की उम्मीद। क्या आप कोलकाता के ऑफिस से काम करने में comfortable हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q1\\agent_3.wav",
+   "stt_ms": 253,
+   "llm_ms": 640,
+   "tts_ms": 604,
+   "response_delay_ms": 1497,
+   "reply_audio_ms": 6444,
+   "tokens": {
+    "input": 934,
+    "output": 42
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "I'm",
+     "ok": true
+    },
+    {
+     "word": "expecting",
+     "ok": true
+    },
+    {
+     "word": "around",
+     "ok": true
+    },
+    {
+     "word": "22,000",
+     "ok": true
+    },
+    {
+     "word": "per",
+     "ok": true
+    },
+    {
+     "word": "month.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "Yes, the Kolkata office is fine for me.",
+   "caller_script_roman": "Yes, the Kolkata office is fine for me.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q1\\turn_4.wav",
+   "heard_text": "Yes, the Kolkata office is fine for me.",
+   "reply_text": "बहुत बढ़िया! तो आपके लिए कौन सा इंटरव्यू स्लॉट ठीक रहेगा: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q1\\agent_4.wav",
+   "stt_ms": 282,
+   "llm_ms": 686,
+   "tts_ms": 820,
+   "response_delay_ms": 1788,
+   "reply_audio_ms": 9218,
+   "tokens": {
+    "input": 979,
+    "output": 54
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 454,
+   "heard_words": [
+    {
+     "word": "Yes,",
+     "ok": true
+    },
+    {
+     "word": "the",
+     "ok": true
+    },
+    {
+     "word": "Kolkata",
+     "ok": true
+    },
+    {
+     "word": "office",
+     "ok": true
+    },
+    {
+     "word": "is",
+     "ok": true
+    },
+    {
+     "word": "fine",
+     "ok": true
+    },
+    {
+     "word": "for",
+     "ok": true
+    },
+    {
+     "word": "me.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "Tuesday 3 pm works for me.",
+   "caller_script_roman": "Tuesday 3 pm works for me.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q1\\turn_5.wav",
+   "heard_text": "Tuesday 3pm works for me.",
+   "reply_text": "ट्यूसडे तीन बजे आपका इंटरव्यू बुक हो गया है। धन्यवाद, अलविदा!",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_130618_v2_broken\\Q1\\agent_5.wav",
+   "stt_ms": 324,
+   "llm_ms": 574,
+   "tts_ms": 422,
+   "response_delay_ms": 1320,
+   "reply_audio_ms": 5283,
+   "tokens": {
+    "input": 1037,
+    "output": 46
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 156,
+   "heard_words": [
+    {
+     "word": "Tuesday",
+     "ok": true
+    },
+    {
+     "word": "3pm",
+     "ok": false
+    },
+    {
+     "word": "works",
+     "ok": true
+    },
+    {
+     "word": "for",
+     "ok": true
+    },
+    {
+     "word": "me.",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_130618_v2_broken/Q1.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": null,
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": null
+}

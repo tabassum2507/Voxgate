@@ -21,14 +21,37 @@ from agent.config import ROOT, load_config
 ROLES = ("agent", "judge")
 MIN_REQUEST_TIMEOUT_S = {"gemini": 10}  # Gemini rejects request deadlines shorter than 10s
 _last_call_at: dict[str, float] = {}  # per provider: their rate limits are independent
+_no_fallback_roles: set[str] = set()  # roles that must fail rather than switch models
+
+# gpt-oss on Groq sometimes returns its reply as a tool call and Groq rejects it with a
+# 400 "Tool choice is none, but model called a tool" (code tool_use_failed). We send no
+# tools, say so in every system message, and retry such a turn once on the same model.
+TOOL_USE_FAILED = "tool_use_failed"
+NO_TOOLS_LINE = "You have no tools. Reply only with plain text."
+
+
+def set_fallback(role: str, enabled: bool) -> None:
+    """Turn a role's fallback models on or off (e.g. `harness.runner --no-fallback`).
+
+    Off: only the configured model is used. Busy errors are still retried on that
+    model (waiting as long as the provider asks, within the time budget), and then
+    the call fails with AllModelsBusyError instead of switching models.
+    """
+    if role not in ROLES:
+        raise ValueError(f"Unknown role '{role}'. Use one of {ROLES}.")
+    if enabled:
+        _no_fallback_roles.discard(role)
+    else:
+        _no_fallback_roles.add(role)
 
 
 class ModelBusyError(Exception):
     """A provider call failed in a way worth retrying (503, 429, timeout)."""
 
-    def __init__(self, reason: str) -> None:
+    def __init__(self, reason: str, retry_after: float | None = None) -> None:
         super().__init__(reason)
         self.reason = reason  # e.g. "503", "429", "timeout"
+        self.retry_after = retry_after  # seconds the provider asked us to wait, if it said
 
 
 class AllModelsBusyError(RuntimeError):
@@ -78,24 +101,30 @@ def chat(
 
     messages: [{"role": "user" | "assistant", "content": "..."}]
     Returns {"text", "input_tokens", "output_tokens", "latency_ms", "model_used",
-    "provider_used", "retries", "wait_ms"}, plus "json" (parsed dict/list, or
-    None if parsing failed) when json_mode is True.
-      latency_ms: the successful API call only.
-      retries:    failed attempts before it (same-model retries + fallbacks).
-      wait_ms:    everything else: rate-limit pause, failed attempts, backoff sleeps.
+    "provider_used", "retries", "tool_retries", "wait_ms"}, plus "json" (parsed
+    dict/list, or None if parsing failed) when json_mode is True.
+      latency_ms:   the successful API call only.
+      retries:      failed attempts before it (same-model retries + fallbacks).
+      tool_retries: how many of those were a tool_use_failed turn retried on the same model.
+      wait_ms:      everything else: rate-limit pause, failed attempts, backoff sleeps.
     Raises AllModelsBusyError if nothing answers within total_timeout_seconds.
     """
     cfg = load_role_config(role)
     chain = model_chain(role)
+    if role in _no_fallback_roles:
+        chain = chain[:1]
+    system = f"{system}\n\n{NO_TOOLS_LINE}" if system else NO_TOOLS_LINE
     if json_mode:
         system = _add_json_instruction(system)
 
     start = time.perf_counter()
     failed: list[str] = []
-    result = _call_with_fallback(cfg, chain, messages, system, temperature, json_mode, failed)
+    tool_retries: list[str] = []
+    result = _call_with_fallback(cfg, chain, messages, system, temperature, json_mode, failed, tool_retries)
     total_ms = round((time.perf_counter() - start) * 1000)
 
     result["retries"] = len(failed)
+    result["tool_retries"] = len(tool_retries)
     result["wait_ms"] = max(0, total_ms - result["latency_ms"])
     if json_mode:
         result["json"] = parse_json(result["text"])
@@ -123,6 +152,7 @@ def _call_with_fallback(
     temperature: float,
     json_mode: bool,
     failed: list[str],
+    tool_retries: list[str],
 ) -> dict[str, Any]:
     """Walk the (provider, model) chain. Appends each failed attempt to `failed`."""
     deadline = time.monotonic() + cfg.get("total_timeout_seconds", 60)
@@ -132,7 +162,7 @@ def _call_with_fallback(
         _wait_for_rate_limit(provider, cfg["request_delay_seconds"])
         try:
             result = _try_model(
-                cfg, provider, deadline, messages, model, system, temperature, json_mode, failed
+                cfg, provider, deadline, messages, model, system, temperature, json_mode, failed, tool_retries
             )
         except ModelBusyError as e:
             failures.append(f"{provider}:{model} ({e.reason})")
@@ -162,15 +192,23 @@ def _try_model(
     temperature: float,
     json_mode: bool,
     failed: list[str],
+    tool_retries: list[str],
 ) -> dict[str, Any]:
-    """Call one model with a few quick retries, inside its time budget."""
+    """Call one model with a few quick retries, inside its time budget.
+
+    A tool_use_failed reply gets exactly one immediate retry on the same model (it does
+    not use up a quick retry). If it happens again, this model is given up on: the
+    caller falls back to the next model if fallbacks are allowed, or fails.
+    """
     call = PROVIDERS[provider]
     min_timeout = MIN_REQUEST_TIMEOUT_S.get(provider, 1)
     model_deadline = min(deadline, time.monotonic() + cfg.get("model_budget_seconds", 20))
     retries = cfg.get("quick_retries", 2)
     delay = cfg.get("retry_delay_seconds", 1)
+    attempt = 0
+    tool_retried = False
 
-    for attempt in range(retries + 1):
+    while True:
         timeout = min(cfg.get("request_timeout_seconds", 15), model_deadline - time.monotonic())
         if timeout < min_timeout:  # not enough budget left for another request
             raise ModelBusyError("timeout")
@@ -178,11 +216,22 @@ def _try_model(
             return call(messages, model, system, temperature, json_mode, timeout, cfg)
         except ModelBusyError as e:
             failed.append(f"{model} ({e.reason})")
-            wait = delay * 2**attempt
-            if attempt == retries or time.monotonic() + wait >= model_deadline:
+            if e.reason == TOOL_USE_FAILED:
+                if tool_retried:
+                    raise
+                tool_retried = True
+                tool_retries.append(model)
+                print(f"{provider}:{model} replied with a tool call (tool_use_failed) -> retrying once",
+                      file=sys.stderr)
+                continue
+            # Wait as long as the provider asked (e.g. a tokens-per-minute reset), if it fits.
+            wait = max(delay * 2**attempt, e.retry_after or 0)
+            if attempt == retries or time.monotonic() + wait + min_timeout >= model_deadline:
                 raise
+            if e.retry_after:
+                print(f"{provider}:{model} rate-limited, waiting {wait:.0f}s as asked", file=sys.stderr)
             time.sleep(wait)
-    raise RuntimeError("unreachable")
+            attempt += 1
 
 
 def _api_key(name: str) -> str:
@@ -267,8 +316,10 @@ def _call_groq(
     extra: dict[str, Any] = {}
     if json_mode:
         extra["response_format"] = {"type": "json_object"}
-    if cfg.get("reasoning_effort") and model.startswith("openai/gpt-oss"):
-        extra["reasoning_effort"] = cfg["reasoning_effort"]
+    # Per model, because the allowed values differ (gpt-oss: low/medium/high, qwen: none/default).
+    effort = (cfg.get("reasoning_effort") or {}).get(model)
+    if effort:
+        extra["reasoning_effort"] = effort
     client = _groq_client()
 
     start = time.perf_counter()
@@ -282,7 +333,10 @@ def _call_groq(
         raise ModelBusyError("connection") from e
     except groq.APIStatusError as e:
         if e.status_code == 429 or e.status_code >= 500:
-            raise ModelBusyError(str(e.status_code)) from e
+            raise ModelBusyError(str(e.status_code), _retry_after(e.response.headers)) from e
+        if _groq_error_code(e) == TOOL_USE_FAILED:
+            # A sampling glitch, not a bad request: retried once on the same model (_try_model).
+            raise ModelBusyError(TOOL_USE_FAILED) from e
         raise
     latency_ms = round((time.perf_counter() - start) * 1000)
 
@@ -301,6 +355,24 @@ def _groq_client() -> Any:
 
     # max_retries=0: no SDK-level retries; retries and fallbacks are handled here.
     return groq.Groq(api_key=_api_key("GROQ_API_KEY"), max_retries=0)
+
+
+def _groq_error_code(e: Any) -> str | None:
+    """The 'code' field of a Groq error body, e.g. 'tool_use_failed'."""
+    body = getattr(e, "body", None)
+    if isinstance(body, dict):
+        inner = body.get("error", body)
+        if isinstance(inner, dict):
+            return inner.get("code")
+    return None
+
+
+def _retry_after(headers: Any) -> float | None:
+    """Seconds to wait from a 429's retry-after header (Groq sends plain seconds)."""
+    try:
+        return float(headers.get("retry-after")) + 0.5
+    except (TypeError, ValueError):
+        return None
 
 
 def _strip_think(text: str) -> str:

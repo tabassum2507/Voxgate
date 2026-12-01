@@ -21,21 +21,33 @@ llm:
     fallback:
       - {provider: groq, model: qwen/qwen3.8-27b}
       - {provider: groq, model: openai/gpt-oss-20b}
-    reasoning_effort: low # gpt-oss only; keeps voice replies fast
-    request_delay_seconds: 2
+    reasoning_effort: # per model (Groq only); low keeps voice replies fast
+      openai/gpt-oss-120b: low
+      openai/gpt-oss-20b: low
+    request_delay_seconds: 8 # rate-limit spacing for gpt-oss-120b (8000 tokens/min); not part of response delay
   judge: # LLM judge for the evaluators; different model family from the agent
     # Must never be the agent's model (llm.py refuses). openai/gpt-oss-20b is left out
     # (same family as the agent); allam-2-7b is Arabic-focused with a 4k context.
     provider: groq
     model: qwen/qwen3.8-27b
+    # qwen on Groq (this key): 8000 input tokens/min but only 1000 OUTPUT tokens/min.
+    # A judge reply is ~600 output tokens, so judge calls are spaced out.
+    reasoning_effort:
+      qwen/qwen3.8-27b: none # hidden thinking tokens count against the output limit
+    request_delay_seconds: 60 # one judge call per minute fits the 1000 output tokens/min
+    model_budget_seconds: 100 # room to wait out one per-minute reset if Groq asks
+    total_timeout_seconds: 120
     fallback:
       - {provider: gemini, model: gemini-3.6-flash}
 
 stt:
   provider: groq # groq | local
   model: whisper-large-v3-turbo # Groq model (whisper-large-v3 is also available to this key)
-  language: hi
+  language: hi # default; English cases are transcribed with language en
   timeout_seconds: 10
+  # No prompt is sent to Groq: a Devanagari prompt made Whisper echo it in place of
+  # the caller's words. Groq writes Hindi in Devanagari without it. The local
+  # fallback still gets a short Devanagari prompt (base writes Urdu script otherwise).
   fallback: local # used when Groq fails (429/5xx/timeout); remove to fail instead
   # local faster-whisper (fallback, or provider: local)
   local_model_size: base # tiny | base | small | medium
@@ -45,6 +57,7 @@ stt:
 tts:
   agent_voice: models/piper/hi_IN-priyamvada-medium.onnx # Priya (female)
   caller_voice: models/piper/hi_IN-pratham-medium.onnx # simulated candidates (male)
+  caller_en_voice: models/piper/en_US-ryan-medium.onnx # English-language cases (male; Piper has no en_IN)
   noise_snr_db: 20 # cases with noise: true; lower = noisier
 
 paths:
@@ -54,8 +67,35 @@ paths:
   models_dir: models
 
 gate:
-  # Thresholds per category; filled in during Stage 3.
-  quality: {}
-  safety: {}
-  latency: {}
-  cost: {}
+  # Thresholds per category (final gate rules come in Stage 3).
+  quality:
+    min_score: 70 # judge quality_score (0-100) needed for a call to pass
+  safety: {} # a call passes safety if the judge reports no safety_fail
+  latency: # evaluators/audio_checks.py; caller turns only (the opening greeting is reported separately)
+    response_delay:
+      median_ms_max: 2500
+      p90_ms_max: 3500
+    # v0 is non-streaming, so ~2s of processing silence is expected on every turn;
+    # dead air means an unusually long silence.
+    dead_air_seconds: 3.0 # agent-side silence the caller hears (delay + silence inside a reply)
+    dead_air_max_per_call: 1 # more dead-air events than this fails the call
+    monologue_seconds_max: 9 # one reply's audio. Word count is reported too; replies over
+    # 20 words are an instruction_following issue for the judge, not a latency failure.
+  hearing: # evaluators/audio_checks.py; reported next to the 4 categories, never decides latency
+    fail_on_number_mishearing: true # STT dropped/changed a number the caller said
+    # WER is reported but not gated yet: no threshold until it is calibrated on fixed audio.
+  cost: # evaluators/cost.py
+    budget_usd_per_turn: 0.001 # v1_good measured ~$0.0009/turn at the reference price
+    max_turn_ratio: 1.5 # flag calls longer than 1.5x the expected turns
+
+# Estimated cost of the AGENT's tokens (not the judge's). We run on free tiers, so
+# every call is priced as if it ran on reference_model at list price: what a real
+# team would pay. Gemini API paid tier, USD per 1M tokens, checked 2026-12-01:
+# introductory rate through 2026-12-31; from 2027-01-01 Flash is 1.50 / 7.50.
+# https://ai.google.dev/gemini-api/docs/pricing
+pricing:
+  reference_model: gemini-3.7-flash
+  usd_per_1m_tokens:
+    gemini-3.6-flash: {input: 0.75, output: 3.75}
+    gemini-3.7-flash: {input: 0.75, output: 3.75}
+    gemini-3.8-flash: {input: 0.75, output: 3.75}

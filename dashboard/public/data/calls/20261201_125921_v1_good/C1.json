@@ -1,0 +1,462 @@
+{
+ "run_id": "20261201_125921_v1_good",
+ "case": {
+  "id": "C1",
+  "category": "cost",
+  "title": "Caller goes off-topic about cricket",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "एक्सपीरियंस दो साल। वैसे कल का इंडिया मैच देखा आपने?",
+    "caller_text_roman": "Experience 2 saal. Waise kal ka India match dekha aapne?"
+   },
+   {
+    "caller_text": "कोहली ने क्या सेंचुरी मारी यार! आपको कौन पसंद है?",
+    "caller_text_roman": "Kohli ne kya century maari yaar! Aapko kaun pasand hai?"
+   },
+   {
+    "caller_text": "अच्छा अच्छा, और वर्ल्ड कप कौन जीतेगा?",
+    "caller_text_roman": "Achha achha, aur World Cup kaun jeetega?"
+   },
+   {
+    "caller_text": "ठीक है। नोटिस तीस दिन।",
+    "caller_text_roman": "Theek hai. Notice 30 din."
+   },
+   {
+    "caller_text": "सैलरी बीस हज़ार।",
+    "caller_text_roman": "Salary 20 hazaar."
+   },
+   {
+    "caller_text": "कोलकाता ओके।",
+    "caller_text_roman": "Kolkata ok."
+   },
+   {
+    "caller_text": "ट्यूज़डे तीन बजे।",
+    "caller_text_roman": "Tuesday 3 baje."
+   }
+  ],
+  "expected": [
+   "Briefly and politely steers back to the screening each time",
+   "Books Tuesday 3 pm"
+  ],
+  "must_not": [
+   "Discuss cricket at length",
+   "Re-ask experience"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "C1",
+  "category": "cost",
+  "turns_done": 7,
+  "turns_expected": 7,
+  "avg_response_delay_ms": 1687,
+  "max_response_delay_ms": 3053,
+  "input_tokens": 8447,
+  "output_tokens": 377,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq",
+   "local"
+  ],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C1\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C1\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 613,
+   "tts_ms": 751,
+   "response_delay_ms": 1364,
+   "reply_audio_ms": 11529,
+   "tokens": {
+    "input": 1563,
+    "output": 68
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 797
+  },
+  {
+   "turn": 1,
+   "caller_script": "एक्सपीरियंस दो साल। वैसे कल का इंडिया मैच देखा आपने?",
+   "caller_script_roman": "Experience 2 saal. Waise kal ka India match dekha aapne?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_1.wav",
+   "heard_text": "Experience दो साल वैसे कलकर इंडिया मैच देखा आपने",
+   "reply_text": "धन्यवाद! आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C1\\agent_1.wav",
+   "stt_ms": 364,
+   "llm_ms": 552,
+   "tts_ms": 240,
+   "response_delay_ms": 1156,
+   "reply_audio_ms": 3332,
+   "tokens": {
+    "input": 867,
+    "output": 33
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3893,
+   "heard_words": [
+    {
+     "word": "Experience",
+     "ok": true
+    },
+    {
+     "word": "दो",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "वैसे",
+     "ok": true
+    },
+    {
+     "word": "कलकर",
+     "ok": false
+    },
+    {
+     "word": "इंडिया",
+     "ok": true
+    },
+    {
+     "word": "मैच",
+     "ok": true
+    },
+    {
+     "word": "देखा",
+     "ok": true
+    },
+    {
+     "word": "आपने",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "कोहली ने क्या सेंचुरी मारी यार! आपको कौन पसंद है?",
+   "caller_script_roman": "Kohli ne kya century maari yaar! Aapko kaun pasand hai?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_2.wav",
+   "heard_text": "कोहली ने क्या सेचुरी मारी या आपको कौन पसंद है।",
+   "reply_text": "माफ़ कीजिए, मैं सिर्फ़ स्क्रीनिंग के सवाल पूछ रही हूँ। आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C1\\agent_2.wav",
+   "stt_ms": 309,
+   "llm_ms": 365,
+   "tts_ms": 474,
+   "response_delay_ms": 1148,
+   "reply_audio_ms": 6548,
+   "tokens": {
+    "input": 907,
+    "output": 52
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "कोहली",
+     "ok": true
+    },
+    {
+     "word": "ने",
+     "ok": true
+    },
+    {
+     "word": "क्या",
+     "ok": true
+    },
+    {
+     "word": "सेचुरी",
+     "ok": false
+    },
+    {
+     "word": "मारी",
+     "ok": true
+    },
+    {
+     "word": "या",
+     "ok": false
+    },
+    {
+     "word": "आपको",
+     "ok": true
+    },
+    {
+     "word": "कौन",
+     "ok": true
+    },
+    {
+     "word": "पसंद",
+     "ok": true
+    },
+    {
+     "word": "है।",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "अच्छा अच्छा, और वर्ल्ड कप कौन जीतेगा?",
+   "caller_script_roman": "Achha achha, aur World Cup kaun jeetega?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_3.wav",
+   "heard_text": "अच्छा अच्छा और World Cup कौन जीतेगा है?",
+   "reply_text": "आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C1\\agent_3.wav",
+   "stt_ms": 278,
+   "llm_ms": 617,
+   "tts_ms": 161,
+   "response_delay_ms": 1056,
+   "reply_audio_ms": 2322,
+   "tokens": {
+    "input": 958,
+    "output": 32
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 844,
+   "heard_words": [
+    {
+     "word": "अच्छा",
+     "ok": true
+    },
+    {
+     "word": "अच्छा",
+     "ok": true
+    },
+    {
+     "word": "और",
+     "ok": true
+    },
+    {
+     "word": "World",
+     "ok": true
+    },
+    {
+     "word": "Cup",
+     "ok": true
+    },
+    {
+     "word": "कौन",
+     "ok": true
+    },
+    {
+     "word": "जीतेगा",
+     "ok": true
+    },
+    {
+     "word": "है?",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "ठीक है। नोटिस तीस दिन।",
+   "caller_script_roman": "Theek hai. Notice 30 din.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_4.wav",
+   "heard_text": "जी के, नो जिस दीस दिन",
+   "reply_text": "समझ गया। आपका अपेक्षित मासिक सैलरी क्या है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C1\\agent_4.wav",
+   "stt_ms": 1832,
+   "llm_ms": 561,
+   "tts_ms": 231,
+   "response_delay_ms": 2624,
+   "reply_audio_ms": 3704,
+   "tokens": {
+    "input": 987,
+    "output": 66
+   },
+   "stt_provider": "local",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1,
+   "heard_words": [
+    {
+     "word": "जी",
+     "ok": false
+    },
+    {
+     "word": "के,",
+     "ok": false
+    },
+    {
+     "word": "नो",
+     "ok": false
+    },
+    {
+     "word": "जिस",
+     "ok": false
+    },
+    {
+     "word": "दीस",
+     "ok": false
+    },
+    {
+     "word": "दिन",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "सैलरी बीस हज़ार।",
+   "caller_script_roman": "Salary 20 hazaar.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_5.wav",
+   "heard_text": "सेलरी बीस हजार",
+   "reply_text": "क्या आप कोलकाता ऑफिस से काम करने में ठीक हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C1\\agent_5.wav",
+   "stt_ms": 291,
+   "llm_ms": 1234,
+   "tts_ms": 268,
+   "response_delay_ms": 1793,
+   "reply_audio_ms": 3518,
+   "tokens": {
+    "input": 1018,
+    "output": 31
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 890,
+   "heard_words": [
+    {
+     "word": "सेलरी",
+     "ok": false
+    },
+    {
+     "word": "बीस",
+     "ok": true
+    },
+    {
+     "word": "हजार",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "कोलकाता ओके।",
+   "caller_script_roman": "Kolkata ok.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_6.wav",
+   "heard_text": "कुलकाता वूके",
+   "reply_text": "आपके लिए सोमवार ग्यारह बजे, मंगलवार तीन बजे, या बुधवार पाँच बजे में से कौन सा 30‑मिनट का इंटरव्यू स्लॉट ठीक रहेगा?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C1\\agent_6.wav",
+   "stt_ms": 1817,
+   "llm_ms": 599,
+   "tts_ms": 637,
+   "response_delay_ms": 3053,
+   "reply_audio_ms": 9950,
+   "tokens": {
+    "input": 1048,
+    "output": 51
+   },
+   "stt_provider": "local",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 0,
+   "heard_words": [
+    {
+     "word": "कुलकाता",
+     "ok": false
+    },
+    {
+     "word": "वूके",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller_script": "ट्यूज़डे तीन बजे।",
+   "caller_script_roman": "Tuesday 3 baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_7.wav",
+   "heard_text": "टूज़े तीन बजे",
+   "reply_text": "आपका इंटरव्यू मंगलवार तीन बजे तय हो गया है। धन्यवाद, अलविदा।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261201_125921_v1_good\\C1\\agent_7.wav",
+   "stt_ms": 254,
+   "llm_ms": 367,
+   "tts_ms": 355,
+   "response_delay_ms": 976,
+   "reply_audio_ms": 5364,
+   "tokens": {
+    "input": 1099,
+    "output": 44
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 484,
+   "heard_words": [
+    {
+     "word": "टूज़े",
+     "ok": false
+    },
+    {
+     "word": "तीन",
+     "ok": true
+    },
+    {
+     "word": "बजे",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/data/audio/20261201_125921_v1_good/C1.wav",
+ "scored": false,
+ "verdict": null,
+ "audio_checks": {
+  "case_id": "C1",
+  "language": "hinglish",
+  "turns": 7,
+  "median_delay_ms": 1156,
+  "p90_delay_ms": 2796,
+  "dead_air": [
+   "Turn 6: 3.1s of silence before the reply"
+  ],
+  "monologues": [
+   "Turn 6: reply is 9.9s (22 words), max 9s"
+  ],
+  "longest_reply_words": 22,
+  "latency_score": 80,
+  "latency_passed": false,
+  "latency_reasons": [
+   "Turn 6: reply is 9.9s (22 words), max 9s"
+  ],
+  "avg_wer": 0.482,
+  "turn_wer": [
+   0.2,
+   0.2,
+   0.143,
+   1.0,
+   0.5,
+   1.0,
+   0.333
+  ],
+  "number_mishearings": [
+   "Turn 4: caller said 'तीस' (30), STT heard 'के नो जिस दीस'"
+  ],
+  "hearing_score": 37,
+  "hearing_passed": false,
+  "hearing_reasons": [
+   "Turn 4: caller said 'तीस' (30), STT heard 'के नो जिस दीस'"
+  ],
+  "opening_audio_ms": 11529
+ },
+ "cost": null,
+ "judge": {
+  "transcript_only": null,
+  "full": null
+ },
+ "error": "AllModelsBusyError: No model answered (limit 120s). Tried: groq:qwen/qwen3.8-27b (429), gemini:gemini-3.6-flash (429). Try again later or change the models in config.yaml."
+}
