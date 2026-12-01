@@ -1,24 +1,38 @@
 # Voxgate settings. Secrets go in .env, never here.
 
 llm:
-  provider: gemini            # gemini | ollama
-  # Model names are provider-specific. For ollama use e.g. llama3.1:8b for both.
-  agent_model: gemini-2.5-flash
-  judge_model: gemini-2.5-flash
-  request_delay_seconds: 4    # pause between calls to stay inside free-tier limits
-  max_retries: 3
-  backoff_seconds: 2          # doubles on each retry
+  # Shared settings; a role section below can override any of them.
+  request_delay_seconds: 4 # min gap between calls to the same provider (free-tier limits)
+  quick_retries: 2 # retries on the same model before falling back
+  retry_delay_seconds: 1 # doubles on each retry (1s, 2s)
+  request_timeout_seconds: 30 # one HTTP request; gemini-3.6-flash often takes ~20s on the free tier
+  model_budget_seconds: 35 # max time spent on one model, incl. retries
+  total_timeout_seconds: 60 # give up on the whole call after this
+
+  # Each role: provider (gemini | groq | ollama), model, and fallbacks tried in
+  # order when busy (503/429/timeout). Keys: GEMINI_API_KEY / GROQ_API_KEY in .env.
+  agent: # Priya, the voice agent under test
+    provider: groq
+    # llama-3.3-70b-versatile is not available to this Groq key; names below are from its model list.
+    model: openai/gpt-oss-120b
+    fallback_models: [qwen/qwen3.8-27b, openai/gpt-oss-20b]
+    reasoning_effort: low # gpt-oss only; keeps voice replies fast
+    request_delay_seconds: 2
+  judge: # LLM judge for the evaluators
+    provider: gemini
+    model: gemini-3.6-flash
+    fallback_models: [gemini-3.7-flash, gemini-3.8-flash]
 
 stt:
-  model_size: small           # faster-whisper: tiny | base | small | medium
+  model_size: small # faster-whisper: tiny | base | small | medium
   language: hi
   device: cpu
   compute_type: int8
 
 tts:
-  agent_voice: models/piper/hi_IN-priyamvada-medium.onnx   # Priya (female)
-  caller_voice: models/piper/hi_IN-pratham-medium.onnx     # simulated candidates (male)
-  noise_snr_db: 20            # cases with noise: true; lower = noisier
+  agent_voice: models/piper/hi_IN-priyamvada-medium.onnx # Priya (female)
+  caller_voice: models/piper/hi_IN-pratham-medium.onnx # simulated candidates (male)
+  noise_snr_db: 20 # cases with noise: true; lower = noisier
 
 paths:
   cases_dir: cases

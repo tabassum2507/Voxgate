@@ -30,7 +30,7 @@ class VoiceAgent:
     def __init__(self, prompt_version: str) -> None:
         self.prompt_version = prompt_version
         self.system_prompt = load_prompt(prompt_version)
-        self.model = llm.load_llm_config()["agent_model"]
+        self.model = llm.load_role_config("agent")["model"]  # for display; fallbacks may answer
 
     def respond(self, history: list[dict[str, str]]) -> dict[str, Any]:
         """Return Priya's next turn: {text, input_tokens, output_tokens, latency_ms}.
@@ -40,7 +40,7 @@ class VoiceAgent:
         start = {"role": "user", "content": CALL_START}
         # Gemini expects the conversation to open with a user turn.
         messages = [start, *history] if not history or history[0]["role"] == "assistant" else history
-        return llm.chat(messages, self.model, system=self.system_prompt)
+        return llm.chat(messages, role="agent", system=self.system_prompt)
 
     def voice_turn(
         self,

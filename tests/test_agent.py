@@ -20,7 +20,7 @@ def test_unknown_version_raises() -> None:
 def test_respond_passes_prompt_and_starts_call(monkeypatch: pytest.MonkeyPatch) -> None:
     calls: list[dict[str, Any]] = []
 
-    def fake_chat(messages, model, system=None, **kwargs):  # type: ignore[no-untyped-def]
+    def fake_chat(messages, role="agent", system=None, **kwargs):  # type: ignore[no-untyped-def]
         calls.append({"messages": messages, "system": system})
         return {"text": "Namaste!", "input_tokens": 10, "output_tokens": 2, "latency_ms": 5}
 
@@ -40,7 +40,7 @@ def test_respond_passes_prompt_and_starts_call(monkeypatch: pytest.MonkeyPatch) 
 def test_voice_turn_times_each_step(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:  # type: ignore[no-untyped-def]
     seen: dict[str, Any] = {}
 
-    def fake_chat(messages, model, system=None, **kwargs):  # type: ignore[no-untyped-def]
+    def fake_chat(messages, role="agent", system=None, **kwargs):  # type: ignore[no-untyped-def]
         seen["messages"] = messages
         return {"text": "Kitne saal ka experience hai?", "input_tokens": 50, "output_tokens": 8, "latency_ms": 700}
 

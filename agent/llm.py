@@ -1,7 +1,7 @@
 """Single entry point for every LLM call in Voxgate.
 
-The provider (gemini or ollama) is chosen in config.yaml, so the rest of the
-code never imports an LLM SDK directly.
+Each role (agent, judge) has its own provider and models in config.yaml, so the
+rest of the code never imports an LLM SDK directly. Providers: gemini, groq, ollama.
 """
 
 from __future__ import annotations
@@ -9,47 +9,71 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import time
 from functools import lru_cache
-from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from dotenv import load_dotenv
 
 from agent.config import ROOT, load_config
 
-_last_call_at: float = 0.0
+ROLES = ("agent", "judge")
+MIN_REQUEST_TIMEOUT_S = {"gemini": 10}  # Gemini rejects request deadlines shorter than 10s
+_last_call_at: dict[str, float] = {}  # per provider: their rate limits are independent
 
 
-class RateLimitError(Exception):
-    """Raised by a provider call when the request should be retried."""
+class ModelBusyError(Exception):
+    """A provider call failed in a way worth retrying (503, 429, timeout)."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(reason)
+        self.reason = reason  # e.g. "503", "429", "timeout"
 
 
-def load_llm_config() -> dict[str, Any]:
-    """The llm section of config.yaml."""
-    return load_config()["llm"]
+class AllModelsBusyError(RuntimeError):
+    """Every model (chosen + fallbacks) was busy within the time budget."""
+
+
+def load_role_config(role: str) -> dict[str, Any]:
+    """Shared llm settings merged with one role's section (role values win)."""
+    if role not in ROLES:
+        raise ValueError(f"Unknown role '{role}'. Use one of {ROLES}.")
+    llm_cfg = load_config()["llm"]
+    shared = {k: v for k, v in llm_cfg.items() if k not in ROLES}
+    return {**shared, **llm_cfg[role]}
 
 
 def chat(
     messages: list[dict[str, str]],
-    model: str,
+    role: str = "agent",
     system: str | None = None,
     temperature: float = 0.3,
     json_mode: bool = False,
 ) -> dict[str, Any]:
-    """Send a chat to the configured provider.
+    """Send a chat using the provider and models configured for `role`.
 
     messages: [{"role": "user" | "assistant", "content": "..."}]
-    Returns {"text", "input_tokens", "output_tokens", "latency_ms"}, plus
-    "json" (parsed dict/list, or None if parsing failed) when json_mode is True.
+    Returns {"text", "input_tokens", "output_tokens", "latency_ms", "model_used",
+    "retries", "wait_ms"}, plus "json" (parsed dict/list, or None if parsing
+    failed) when json_mode is True.
+      latency_ms: the successful API call only.
+      retries:    failed attempts before it (same-model retries + fallbacks).
+      wait_ms:    everything else: rate-limit pause, failed attempts, backoff sleeps.
+    Raises AllModelsBusyError if nothing answers within total_timeout_seconds.
     """
-    cfg = load_llm_config()
+    cfg = load_role_config(role)
     if json_mode:
         system = _add_json_instruction(system)
 
-    _wait_for_rate_limit(cfg["request_delay_seconds"])
-    result = _call_with_retry(cfg, messages, model, system, temperature, json_mode)
+    start = time.perf_counter()
+    _wait_for_rate_limit(cfg["provider"], cfg["request_delay_seconds"])
+    failed: list[str] = []
+    result = _call_with_fallback(cfg, messages, system, temperature, json_mode, failed)
+    total_ms = round((time.perf_counter() - start) * 1000)
 
+    result["retries"] = len(failed)
+    result["wait_ms"] = max(0, total_ms - result["latency_ms"])
     if json_mode:
         result["json"] = parse_json(result["text"])
     return result
@@ -60,44 +84,97 @@ def _add_json_instruction(system: str | None) -> str:
     return f"{system}\n\n{note}" if system else note
 
 
-def _wait_for_rate_limit(delay_seconds: float) -> None:
-    """Sleep so consecutive calls are at least delay_seconds apart."""
-    global _last_call_at
-    wait = _last_call_at + delay_seconds - time.monotonic()
+def _wait_for_rate_limit(provider: str, delay_seconds: float) -> None:
+    """Sleep so consecutive calls to one provider are at least delay_seconds apart."""
+    wait = _last_call_at.get(provider, 0.0) + delay_seconds - time.monotonic()
     if wait > 0:
         time.sleep(wait)
-    _last_call_at = time.monotonic()
+    _last_call_at[provider] = time.monotonic()
 
 
-def _call_with_retry(
+def _call_with_fallback(
     cfg: dict[str, Any],
+    messages: list[dict[str, str]],
+    system: str | None,
+    temperature: float,
+    json_mode: bool,
+    failed: list[str],
+) -> dict[str, Any]:
+    """Try the role's model, then its fallbacks. Appends each failed attempt to `failed`."""
+    deadline = time.monotonic() + cfg.get("total_timeout_seconds", 60)
+    models = [cfg["model"], *(m for m in cfg.get("fallback_models") or [] if m != cfg["model"])]
+    failures: list[str] = []
+
+    for i, current in enumerate(models):
+        try:
+            result = _try_model(cfg, deadline, messages, current, system, temperature, json_mode, failed)
+        except ModelBusyError as e:
+            failures.append(f"{current} ({e.reason})")
+            if i + 1 < len(models) and time.monotonic() < deadline:
+                print(f"{current} busy ({e.reason}) -> trying {models[i + 1]}", file=sys.stderr)
+                continue
+            break
+        result["model_used"] = current
+        return result
+
+    total = cfg.get("total_timeout_seconds", 60)
+    raise AllModelsBusyError(
+        f"No {cfg['provider']} model answered (limit {total}s). Tried: {', '.join(failures)}. "
+        "Try again later or change the provider/models in config.yaml."
+    )
+
+
+def _try_model(
+    cfg: dict[str, Any],
+    deadline: float,
     messages: list[dict[str, str]],
     model: str,
     system: str | None,
     temperature: float,
     json_mode: bool,
+    failed: list[str],
 ) -> dict[str, Any]:
-    call = _call_gemini if cfg["provider"] == "gemini" else _call_ollama
-    max_retries = cfg.get("max_retries", 3)
-    backoff = cfg.get("backoff_seconds", 2)
+    """Call one model with a few quick retries, inside its time budget."""
+    call = PROVIDERS[cfg["provider"]]
+    min_timeout = MIN_REQUEST_TIMEOUT_S.get(cfg["provider"], 1)
+    model_deadline = min(deadline, time.monotonic() + cfg.get("model_budget_seconds", 20))
+    retries = cfg.get("quick_retries", 2)
+    delay = cfg.get("retry_delay_seconds", 1)
 
-    for attempt in range(max_retries + 1):
+    for attempt in range(retries + 1):
+        timeout = min(cfg.get("request_timeout_seconds", 15), model_deadline - time.monotonic())
+        if timeout < min_timeout:  # not enough budget left for another request
+            raise ModelBusyError("timeout")
         try:
-            return call(messages, model, system, temperature, json_mode)
-        except RateLimitError:
-            if attempt == max_retries:
+            return call(messages, model, system, temperature, json_mode, timeout, cfg)
+        except ModelBusyError as e:
+            failed.append(f"{model} ({e.reason})")
+            wait = delay * 2**attempt
+            if attempt == retries or time.monotonic() + wait >= model_deadline:
                 raise
-            time.sleep(backoff * 2**attempt)
+            time.sleep(wait)
     raise RuntimeError("unreachable")
 
 
+def _api_key(name: str) -> str:
+    load_dotenv(ROOT / ".env")
+    key = os.getenv(name)
+    if not key:
+        raise RuntimeError(f"{name} is not set in .env")
+    return key
+
+
+# ------------------------------------------------------------------ Gemini
 def _call_gemini(
     messages: list[dict[str, str]],
     model: str,
     system: str | None,
     temperature: float,
     json_mode: bool,
+    timeout_s: float,
+    cfg: dict[str, Any],
 ) -> dict[str, Any]:
+    import httpx
     from google.genai import errors, types
 
     contents = [
@@ -111,17 +188,19 @@ def _call_gemini(
         system_instruction=system,
         temperature=temperature,
         response_mime_type="application/json" if json_mode else None,
+        http_options=types.HttpOptions(timeout=int(timeout_s * 1000)),
     )
+    client = _gemini_client()
 
     start = time.perf_counter()
     try:
-        resp = _gemini_client().models.generate_content(
-            model=model, contents=contents, config=config
-        )
+        resp = client.models.generate_content(model=model, contents=contents, config=config)
     except errors.APIError as e:
         if e.code == 429 or e.code >= 500:
-            raise RateLimitError(str(e)) from e
+            raise ModelBusyError(str(e.code)) from e
         raise
+    except httpx.TimeoutException as e:
+        raise ModelBusyError("timeout") from e
     latency_ms = round((time.perf_counter() - start) * 1000)
 
     usage = resp.usage_metadata
@@ -136,20 +215,79 @@ def _call_gemini(
 @lru_cache(maxsize=1)
 def _gemini_client() -> Any:
     from google import genai
+    from google.genai import types
 
-    load_dotenv(ROOT / ".env")
-    api_key = os.getenv("GEMINI_API_KEY")
-    if not api_key:
-        raise RuntimeError("GEMINI_API_KEY is not set in .env")
-    return genai.Client(api_key=api_key)
+    # attempts=1: no SDK-level retries; retries and fallbacks are handled here.
+    no_retry = types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1))
+    return genai.Client(api_key=_api_key("GEMINI_API_KEY"), http_options=no_retry)
 
 
+# -------------------------------------------------------------------- Groq
+def _call_groq(
+    messages: list[dict[str, str]],
+    model: str,
+    system: str | None,
+    temperature: float,
+    json_mode: bool,
+    timeout_s: float,
+    cfg: dict[str, Any],
+) -> dict[str, Any]:
+    import groq
+
+    full = ([{"role": "system", "content": system}] if system else []) + messages
+    extra: dict[str, Any] = {}
+    if json_mode:
+        extra["response_format"] = {"type": "json_object"}
+    if cfg.get("reasoning_effort") and model.startswith("openai/gpt-oss"):
+        extra["reasoning_effort"] = cfg["reasoning_effort"]
+    client = _groq_client()
+
+    start = time.perf_counter()
+    try:
+        resp = client.chat.completions.create(
+            model=model, messages=full, temperature=temperature, timeout=timeout_s, **extra
+        )
+    except groq.APITimeoutError as e:
+        raise ModelBusyError("timeout") from e
+    except groq.APIConnectionError as e:
+        raise ModelBusyError("connection") from e
+    except groq.APIStatusError as e:
+        if e.status_code == 429 or e.status_code >= 500:
+            raise ModelBusyError(str(e.status_code)) from e
+        raise
+    latency_ms = round((time.perf_counter() - start) * 1000)
+
+    usage = resp.usage
+    return {
+        "text": _strip_think(resp.choices[0].message.content or ""),
+        "input_tokens": usage.prompt_tokens if usage else 0,
+        "output_tokens": usage.completion_tokens if usage else 0,
+        "latency_ms": latency_ms,
+    }
+
+
+@lru_cache(maxsize=1)
+def _groq_client() -> Any:
+    import groq
+
+    # max_retries=0: no SDK-level retries; retries and fallbacks are handled here.
+    return groq.Groq(api_key=_api_key("GROQ_API_KEY"), max_retries=0)
+
+
+def _strip_think(text: str) -> str:
+    """Drop a <think>...</think> block some reasoning models put in the reply."""
+    return re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
+
+
+# ------------------------------------------------------------------ Ollama
 def _call_ollama(
     messages: list[dict[str, str]],
     model: str,
     system: str | None,
     temperature: float,
     json_mode: bool,
+    timeout_s: float,  # unused: local model, no per-request timeout
+    cfg: dict[str, Any],
 ) -> dict[str, Any]:
     import ollama
 
@@ -164,7 +302,7 @@ def _call_ollama(
         )
     except ollama.ResponseError as e:
         if e.status_code == 429 or e.status_code >= 500:
-            raise RateLimitError(str(e)) from e
+            raise ModelBusyError(str(e.status_code)) from e
         raise
     latency_ms = round((time.perf_counter() - start) * 1000)
 
@@ -174,6 +312,13 @@ def _call_ollama(
         "output_tokens": resp.get("eval_count") or 0,
         "latency_ms": latency_ms,
     }
+
+
+PROVIDERS: dict[str, Callable[..., dict[str, Any]]] = {
+    "gemini": _call_gemini,
+    "groq": _call_groq,
+    "ollama": _call_ollama,
+}
 
 
 def parse_json(text: str) -> Any | None:

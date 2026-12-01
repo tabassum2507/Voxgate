@@ -1,4 +1,5 @@
 google-genai
+groq
 ollama
 faster-whisper
 piper-tts
