@@ -70,6 +70,32 @@ class VoiceAgent:
             "response_delay_ms": heard["latency_ms"] + reply["latency_ms"] + spoken["latency_ms"],
             "reply_audio_ms": spoken["duration_ms"],
             "tokens": {"input": reply["input_tokens"], "output": reply["output_tokens"]},
+            # Which services actually answered (fallbacks change latency and quality).
+            "stt_provider": heard.get("provider_used"),
+            "model_used": reply.get("model_used"),
+            "llm_wait_ms": reply.get("wait_ms", 0),
+        }
+
+    def opening_turn(self, reply_wav: str | Path) -> dict[str, Any]:
+        """Priya's greeting, spoken before the caller says anything.
+
+        Same keys as voice_turn; heard_text is empty and stt_ms is 0.
+        """
+        reply = self.respond([])
+        spoken = tts.speak(reply["text"], reply_wav, voice="agent")
+        return {
+            "heard_text": "",
+            "reply_text": reply["text"],
+            "reply_wav": str(reply_wav),
+            "stt_ms": 0,
+            "llm_ms": reply["latency_ms"],
+            "tts_ms": spoken["latency_ms"],
+            "response_delay_ms": reply["latency_ms"] + spoken["latency_ms"],
+            "reply_audio_ms": spoken["duration_ms"],
+            "tokens": {"input": reply["input_tokens"], "output": reply["output_tokens"]},
+            "stt_provider": None,
+            "model_used": reply.get("model_used"),
+            "llm_wait_ms": reply.get("wait_ms", 0),
         }
 
 
