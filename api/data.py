@@ -10,11 +10,18 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Callable
 
+import yaml
+
+from agent.config import ROOT
+from cases.schema import CATEGORIES as CASE_CATEGORIES
+from cases.schema import LANGUAGES, SCENARIOS, SEVERITIES, load_cases, load_personas
+from evaluators.dimensions import dimension_scores, load_dimensions
 from evaluators.hindi_text import canonical_tokens, find_numbers, mostly_roman, normalize_tokens
-from gate.gate import CATEGORIES, decide
+from gate.gate import CATEGORIES, decide, load_thresholds, report_markdown
 from voxgate.run_ids import active_runs, is_active_run
 
 CASE_ID = re.compile(r"^[A-Z]\d{1,3}$")
@@ -41,8 +48,9 @@ def run_detail(runs_dir: Path, run_id: str, audio_url: AudioUrl) -> dict[str, An
     run_dir = _run_dir(runs_dir, run_id)
     meta = _run_meta(runs_dir, run_id)
     result = _decide(runs_dir, run_id)
-    calls = [_call_summary(p.parent, run_id, audio_url) for p in sorted(run_dir.glob("*/call.json"))]
-    return {**meta, **(result or {"decision": "UNKNOWN"}), "calls": calls}
+    calls = [_call_summary(p.parent, run_id, audio_url, result) for p in sorted(run_dir.glob("*/call.json"))]
+    extra = {"dimensions": _dimension_means(calls), "report_markdown": report_markdown(result)} if result else {}
+    return {**meta, **(result or {"decision": "UNKNOWN"}), **extra, "calls": calls}
 
 
 def call_detail(runs_dir: Path, run_id: str, case_id: str, audio_url: AudioUrl) -> dict[str, Any]:
@@ -74,10 +82,14 @@ def call_detail(runs_dir: Path, run_id: str, case_id: str, audio_url: AudioUrl) 
                 "must_not": j["must_not"],
                 "reasons": j["reasons"],
                 "judge_model": j.get("judge_model"),
+                "expected_items": j.get("expected"),
             }
             for mode, j in judges.items()
         },
         "error": (scores or {}).get("error"),
+        "dimensions": dimension_scores(scores) if scores and scores.get("verdict") else None,
+        "diagnosis": (scores or {}).get("diagnosis") or ((scores or {}).get("judge_full") or {}).get("diagnosis"),
+        "case_meta": _case_meta().get(case_id),
     }
 
 
@@ -161,6 +173,73 @@ def _lcs_matches(ref: list[str], hyp: list[str]) -> set[int]:
     return matched
 
 
+# --------------------------------------------------------------- catalog
+def catalog(edits_allowed: bool) -> dict[str, Any]:
+    """Everything the dashboard needs besides runs: test cases, personas, evaluation
+    dimensions, gate thresholds and prompt versions. All read from files in the repo."""
+    dims = load_dimensions()
+    audio_dir = ROOT / "cases" / "audio"
+    cases = []
+    for c in load_cases():
+        audio = [audio_dir / c.id / f"turn_{n}.wav" for n in range(1, len(c.caller_turns) + 1)]
+        cases.append({**asdict(c), "audio_ready": all(p.exists() for p in audio)})
+    return {
+        "edits_allowed": edits_allowed,
+        "cases": cases,
+        "personas": load_personas(),
+        "options": {"category": list(CASE_CATEGORIES), "language": list(LANGUAGES),
+                    "scenario": list(SCENARIOS), "severity": list(SEVERITIES)},
+        "dimensions": json.loads(json.dumps(dims["dimensions"], default=str)),
+        "dimension_pass_score": dims["pass_score"],
+        "changelog": [{**c, "date": str(c["date"])} for c in dims.get("changelog", [])],
+        "thresholds": json.loads(json.dumps(load_thresholds(), default=str)),
+        "versions": prompt_versions(),
+    }
+
+
+def prompt_versions() -> list[dict[str, Any]]:
+    """agent/prompts/versions.yaml with each prompt's full text."""
+    folder = ROOT / "agent" / "prompts"
+    raw = yaml.safe_load((folder / "versions.yaml").read_text(encoding="utf-8"))["versions"]
+    out = []
+    for v in raw:
+        path = folder / f"{v['id']}.txt"
+        text = path.read_text(encoding="utf-8").replace("\r\n", "\n") if path.exists() else None
+        out.append({**v, "date": str(v.get("date") or ""), "prompt": text})
+    return out
+
+
+_CASE_META: dict[str, Any] = {"mtime": None, "meta": {}}
+
+
+def _case_meta() -> dict[str, dict[str, Any]]:
+    """Current metadata (persona, scenario, severity, ...) per case id, cached until cases.yaml changes."""
+    path = ROOT / "cases" / "cases.yaml"
+    mtime = path.stat().st_mtime
+    if _CASE_META["mtime"] != mtime:
+        try:
+            _CASE_META["meta"] = {c.id: {"persona": c.persona, "scenario": c.scenario, "severity": c.severity,
+                                         "seed": c.seed, "language": c.language} for c in load_cases()}
+        except Exception:  # noqa: BLE001 - invalid while being edited: keep the last good copy
+            pass
+        _CASE_META["mtime"] = mtime
+    return _CASE_META["meta"]
+
+
+def _dimension_means(calls: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Per dimension over the scored calls of a run: mean score, passed and measured counts."""
+    out: dict[str, dict[str, Any]] = {}
+    for d in load_dimensions()["dimensions"]:
+        vals = [c["dimensions"][d["id"]] for c in calls if c.get("dimensions")]
+        measured = [v for v in vals if v["score"] is not None]
+        out[d["id"]] = {
+            "mean": round(sum(v["score"] for v in measured) / len(measured), 1) if measured else None,
+            "passed": sum(1 for v in measured if v["passed"]),
+            "measured": len(measured),
+        }
+    return out
+
+
 # --------------------------------------------------------------- helpers
 def _decide(runs_dir: Path, run_id: str) -> dict[str, Any] | None:
     _run_dir(runs_dir, run_id)
@@ -179,15 +258,34 @@ def _decision_summary(runs_dir: Path, run_id: str) -> dict[str, Any]:
         return {"decision": "UNKNOWN", "category_scores": None, "scored_calls": 0}
     return {"decision": r["decision"], "decision_label": r["decision_label"],
             "comparable": r["integrity"]["comparable"], "category_scores": r["category_scores"],
-            "scored_calls": r["metrics"]["scored_calls"], "baseline_run_id": r["baseline_run_id"]}
+            "scored_calls": r["metrics"]["scored_calls"], "baseline_run_id": r["baseline_run_id"],
+            "pass_rate": r["metrics"].get("pass_rate"), "passed_calls": r["metrics"].get("passed_calls"),
+            "critical_failures": len(r.get("critical_failures") or {}),
+            "median_delay_ms": r["metrics"].get("median_delay_ms")}
 
 
-def _call_summary(case_dir: Path, run_id: str, audio_url: AudioUrl) -> dict[str, Any]:
+def _call_summary(case_dir: Path, run_id: str, audio_url: AudioUrl, result: dict[str, Any] | None = None) -> dict[str, Any]:
     call = _read_json(case_dir / "call.json")
     s = _read_json(case_dir / "scores.json") or {}
     full, audio = s.get("judge_full") or {}, s.get("audio_checks") or {}
+    case_id = case_dir.name
+    meta = _case_meta().get(case_id) or {}
+    failed = sorted(cat for cat, ids in ((result or {}).get("failing_cases") or {}).items() if case_id in ids)
+    critical = case_id in ((result or {}).get("critical_failures") or {})
+    severity = meta.get("severity") or call["case"].get("severity") or "major"
+    did_not_pass = bool(s.get("verdict")) and not s["verdict"].get("full_pass")
     return {
         "case_id": case_dir.name,
+        "language": call["case"].get("language"),
+        "persona": meta.get("persona"),
+        "scenario": meta.get("scenario"),
+        "severity": severity,
+        "failed_checks": failed,
+        # A failed call: any failing check, or not passed by the full judge. Critical if it BLOCKs.
+        "failure_severity": ("critical" if critical else severity) if failed or did_not_pass else None,
+        "dimensions": dimension_scores(s) if s.get("verdict") else None,
+        "diagnosis": s.get("diagnosis") or full.get("diagnosis"),
+        "reasons": full.get("reasons") or [],
         "category": call["case"]["category"],
         "title": call["case"]["title"],
         "turns": len(call["turns"]),

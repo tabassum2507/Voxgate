@@ -124,3 +124,131 @@ export interface Finding {
   run_id: string;
   markdown: string | null;
 }
+
+// ------------------------------------------------- evaluation upgrade (2026-12-09)
+export type Severity = "critical" | "major" | "minor";
+
+export interface DimensionScore {
+  score: number | null;
+  passed: boolean | null;
+  sources: Record<string, number | null>;
+}
+export type Dimensions = Record<string, DimensionScore>;
+
+/** The judge's note on the main problem in a call, written at eval time. */
+export interface Diagnosis {
+  failing_turn: number | null;
+  category: string;
+  expected_response: string;
+  root_cause: string;
+  suggested_fix: string;
+}
+
+export interface CallSummaryX extends CallSummary {
+  language?: string;
+  persona?: string | null;
+  scenario?: string | null;
+  severity?: Severity;
+  failed_checks?: string[];
+  failure_severity?: Severity | null;
+  dimensions?: Dimensions | null;
+  diagnosis?: Diagnosis | null;
+  reasons?: string[];
+}
+
+export interface ThresholdCheck {
+  name: string;
+  label: string;
+  actual: number | null;
+  limit: number;
+  passed: boolean;
+}
+
+export interface RunListItemX extends RunListItem {
+  pass_rate?: number | null;
+  passed_calls?: number | null;
+  critical_failures?: number;
+  median_delay_ms?: number | null;
+}
+
+export interface RunDetailX extends Omit<RunDetail, "calls" | "metrics"> {
+  metrics: RunDetail["metrics"] & { pass_rate?: number | null; passed_calls?: number };
+  calls: CallSummaryX[];
+  critical_failures?: Record<string, string[]>;
+  case_severity?: Record<string, Severity>;
+  thresholds?: ThresholdCheck[];
+  dimensions?: Record<string, { mean: number | null; passed: number; measured: number }>;
+  report_markdown?: string;
+}
+
+export interface CallDetailX extends CallDetail {
+  dimensions?: Dimensions | null;
+  diagnosis?: Diagnosis | null;
+  case_meta?: { persona: string; scenario: string; severity: Severity; seed: number | null } | null;
+}
+
+export interface CaseDef {
+  id: string;
+  category: Category;
+  title: string;
+  language: "en" | "hindi" | "hinglish";
+  persona: string;
+  scenario: string;
+  severity: Severity;
+  seed: number | null;
+  noise: boolean;
+  pause_ms: number;
+  caller_turns: { caller_text: string; caller_text_roman: string }[];
+  expected: string[];
+  must_not: string[];
+  audio_ready?: boolean;
+}
+
+export interface Persona {
+  id: string;
+  name: string;
+  description: string;
+}
+
+export interface DimensionDef {
+  id: string;
+  name: string;
+  definition: string;
+  method: "judge" | "rule" | "both";
+  sources: string[];
+  combine: "mean" | "min";
+  criteria: string[];
+  added?: string;
+}
+
+export interface PromptVersion {
+  id: string;
+  name: string;
+  date: string;
+  note: string;
+  prompt: string | null;
+}
+
+export interface Catalog {
+  edits_allowed: boolean;
+  cases: CaseDef[];
+  personas: Persona[];
+  options: { category: string[]; language: string[]; scenario: string[]; severity: Severity[] };
+  dimensions: DimensionDef[];
+  dimension_pass_score: number;
+  changelog: { date: string; changes: string[] }[];
+  thresholds: {
+    critical: { categories: string[]; severities: string[] };
+    thresholds: {
+      min_pass_rate: number;
+      min_scores: Record<string, number>;
+      max_median_delay_ms: number;
+      max_latency_failure_cases: number;
+      count_hearing_failures: boolean;
+      regression_pct: number;
+    };
+    incomplete: { max_unscored_share: number };
+    integrity: { max_fallback_turn_share: number; runner_error_not_comparable: boolean };
+  };
+  versions: PromptVersion[];
+}

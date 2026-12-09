@@ -124,3 +124,94 @@ def test_run_json_records_model_and_no_fallback_flag(tmp_path: Path, monkeypatch
     meta = json.loads((tmp_path / "runs" / run_id / "run.json").read_text(encoding="utf-8"))
     assert meta["agent_model"] == llm.load_role_config("agent")["model"]
     assert meta["fallback_allowed"] is False and meta["fallback_models"] == []
+
+
+def _two_case_run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, version: str = "v2_broken") -> tuple[str, Path]:
+    """A run with S5 and C5 recorded by the fake agent; returns (run_id, runs_dir)."""
+    from cases.schema import load_cases
+
+    turns = {c.id: len(c.caller_turns) for c in load_cases()}
+    for case_id in ("S5", "C5"):
+        for n in range(1, turns[case_id] + 1):
+            _tone(tmp_path / "audio" / case_id / f"turn_{n}.wav", 200)
+    monkeypatch.setattr(runner, "VoiceAgent", FakeAgent)
+    runs_dir = tmp_path / "runs"
+    run_id = runner.run_suite(version, ["S5", "C5"], runs_dir=runs_dir, audio_dir=tmp_path / "audio",
+                              allow_fallback=False)
+    return run_id, runs_dir
+
+
+def test_resume_rerecords_only_given_cases(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from agent import llm
+
+    run_id, runs_dir = _two_case_run(tmp_path, monkeypatch)
+    run_dir = runs_dir / run_id
+    # Pretend C5 hit a quota error, was scored, and S5 is a clean case we must not touch.
+    c5 = json.loads((run_dir / "C5" / "call.json").read_text(encoding="utf-8"))
+    c5["summary"]["error"] = "AllModelsBusyError: 429"
+    (run_dir / "C5" / "call.json").write_text(json.dumps(c5), encoding="utf-8")
+    (run_dir / "C5" / "scores.json").write_text("{}", encoding="utf-8")
+    s5_before = (run_dir / "S5" / "call.json").read_bytes()
+    db = sqlite3.connect(runs_dir / "voxgate.db")
+    db.execute("UPDATE calls SET error = 'old' WHERE run_id = ? AND case_id = 'C5'", (run_id,))
+    db.commit()
+    db.close()
+
+    try:
+        assert runner.resume_run("v2_broken", run_id, ["C5"], runs_dir=runs_dir,
+                                 audio_dir=tmp_path / "audio", allow_fallback=False) == run_id
+    finally:
+        llm.set_fallback("agent", True)
+
+    assert sorted(p.name for p in runs_dir.iterdir() if p.is_dir()) == [run_id]  # no new run
+    assert (run_dir / "S5" / "call.json").read_bytes() == s5_before
+    assert not (run_dir / "C5" / "scores.json").exists()  # stale score removed
+    assert json.loads((run_dir / "C5" / "call.json").read_text(encoding="utf-8"))["summary"]["error"] is None
+
+    db = sqlite3.connect(runs_dir / "voxgate.db")
+    rows = db.execute("SELECT case_id, error FROM calls WHERE run_id = ? ORDER BY case_id", (run_id,)).fetchall()
+    assert rows == [("C5", None), ("S5", None)]
+
+    meta = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+    assert meta["run_id"] == run_id and meta["fallback_allowed"] is False
+    assert meta["resumes"][0]["cases"] == ["C5"]
+    assert meta["integrity"]["runner_errors"] == {} and meta["integrity"]["cases_recorded"] == 2
+
+
+def test_resume_with_fallback_marks_run_as_fallback_allowed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    run_id, runs_dir = _two_case_run(tmp_path, monkeypatch)
+    runner.resume_run("v2_broken", run_id, ["C5"], runs_dir=runs_dir, audio_dir=tmp_path / "audio")
+    meta = json.loads((runs_dir / run_id / "run.json").read_text(encoding="utf-8"))
+    assert meta["fallback_allowed"] is True  # strict only if every part of the run was
+    assert meta["resumes"][0]["fallback_allowed"] is True
+
+
+def test_resume_refuses_other_agent_version(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    run_id, runs_dir = _two_case_run(tmp_path, monkeypatch)
+    before = (runs_dir / run_id / "C5" / "call.json").read_bytes()
+    with pytest.raises(ValueError, match="v2_broken"):
+        runner.resume_run("v1_good", run_id, ["C5"], runs_dir=runs_dir, audio_dir=tmp_path / "audio")
+    assert (runs_dir / run_id / "C5" / "call.json").read_bytes() == before  # nothing touched
+
+
+def test_resume_refuses_unknown_run_and_empty_cases(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError):
+        runner.resume_run("v2_broken", "nope", ["C5"], runs_dir=tmp_path, audio_dir=tmp_path)
+    with pytest.raises(ValueError, match="--cases"):
+        runner.resume_run("v2_broken", "nope", [], runs_dir=tmp_path, audio_dir=tmp_path)
+
+
+def test_truncated_turns_are_counted_and_warned(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from harness import runner
+
+    case = tmp_path / "Q1"
+    case.mkdir()
+    turns = [{"turn": i, "model_used": "m", "tokens": {"input": 10, "output": 5}, "truncated": i == 1} for i in range(3)]
+    (case / "call.json").write_text(json.dumps({"turns": turns, "summary": {"error": None}}), encoding="utf-8")
+    integrity = runner.run_integrity(tmp_path)
+    assert integrity["truncated_turns"] == {"Q1": [1]}
+    assert integrity["tokens"] == {"input": 30, "output": 15}
+    runner._warn_if_truncated("Q1", 1, turns[1])
+    runner._warn_if_truncated("Q1", 0, turns[0])
+    err = capsys.readouterr().err
+    assert err.count("WARNING") == 1 and "Q1 turn 1" in err

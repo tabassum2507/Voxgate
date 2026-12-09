@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { AlertTriangle, ArrowLeft } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ChevronRight } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import type { AnyCategory } from "@/lib/derive";
+import { CHECK_HELP, CHECK_LABEL, COPY, DECISION_LABEL } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import { STATUS_CLASSES, VERDICT_LABEL, VERDICT_STATUS, decisionStatus, type Status, type Verdict } from "@/lib/status";
 import type { Decision } from "@/lib/types";
@@ -112,10 +115,23 @@ export function BackLink({ href, children }: { href: string; children: React.Rea
   );
 }
 
+/**
+ * A date in the visitor's own time zone and locale (e.g. "1 Dec 2026, 7:29 pm IST").
+ * Run times are stored in UTC; this always runs in the browser (data is fetched
+ * client-side), so the time zone shown is the visitor's, never the server's.
+ */
 export function formatDate(iso: string | undefined | null): string {
   if (!iso) return "-";
   const d = new Date(iso);
-  return isNaN(d.getTime()) ? iso : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  if (isNaN(d.getTime())) return iso;
+  return new Intl.DateTimeFormat(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  }).format(d);
 }
 
 /** "X of N not scored yet" for runs that are (partly) waiting for the judge. */
@@ -134,5 +150,104 @@ export function ScoredBar({ scored, total }: { scored: number; total: number }) 
         {scored}/{total} scored
       </p>
     </div>
+  );
+}
+
+/** SHIP / REVIEW / BLOCK badge with its plain meaning ("Ready to release") beside or under it. */
+export function DecisionWithLabel({
+  decision,
+  size = "md",
+  stacked = false,
+  className,
+}: {
+  decision: Decision;
+  size?: "sm" | "md" | "lg";
+  stacked?: boolean;
+  className?: string;
+}) {
+  const s = STATUS_CLASSES[decisionStatus(decision)];
+  return (
+    <span className={cn("inline-flex gap-x-2.5 gap-y-1", stacked ? "flex-col items-start" : "flex-wrap items-center", className)}>
+      <DecisionBadge decision={decision} size={size} />
+      <span className={cn("font-semibold", s.text, size === "lg" ? "text-xl" : "text-base")}>{DECISION_LABEL[decision]}</span>
+    </span>
+  );
+}
+
+const MARK: Record<Verdict, { sign: string; word: string }> = {
+  pass: { sign: "✓", word: "passed" },
+  warn: { sign: "✗", word: "needs a look" },
+  fail: { sign: "✗", word: "failed" },
+  none: { sign: "–", word: "not checked yet" },
+};
+
+/** One check as ✓ / ✗ / – with its plain name; hover or tap explains it in one sentence. */
+export function CheckMark({ category, verdict, showLabel = true }: { category: AnyCategory; verdict: Verdict; showLabel?: boolean }) {
+  const s = STATUS_CLASSES[VERDICT_STATUS[verdict]];
+  const mark = MARK[verdict];
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          className="inline-flex items-center gap-2 rounded-md text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          aria-label={`${CHECK_LABEL[category]}: ${mark.word}`}
+        >
+          <span
+            className={cn(
+              "flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-bold",
+              verdict === "none" ? "bg-white/[0.06] text-muted-foreground" : cn(s.bg, s.text),
+            )}
+          >
+            {mark.sign}
+          </span>
+          {showLabel && <span className={cn(verdict === "none" && "text-muted-foreground")}>{CHECK_LABEL[category]}</span>}
+        </button>
+      </TooltipTrigger>
+      <TooltipContent className="text-sm">
+        <p className="font-semibold">
+          {CHECK_LABEL[category]}: {mark.word}
+        </p>
+        <p className="text-muted-foreground">{CHECK_HELP[category]}</p>
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+
+/** Collapsed by default: run ids, model names and other details for technical readers. */
+export function TechnicalDetails({
+  children,
+  className,
+  plain = false,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  /** true: children keep their own styling (e.g. a Card) instead of the small mono box. */
+  plain?: boolean;
+}) {
+  return (
+    <details className={cn("group text-sm", className)}>
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-xs text-muted-foreground transition-colors select-none hover:text-foreground [&::-webkit-details-marker]:hidden">
+        <ChevronRight className="size-3.5 transition-transform group-open:rotate-90" />
+        {COPY.techDetails}
+      </summary>
+      {plain ? (
+        <div className="mt-3">{children}</div>
+      ) : (
+        <div className="mt-3 space-y-1.5 rounded-lg border border-border bg-white/[0.02] p-3 font-mono text-xs break-all text-muted-foreground">
+          {children}
+        </div>
+      )}
+    </details>
+  );
+}
+
+/** "label: value" row inside TechnicalDetails. */
+export function TechRow({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <p>
+      <span className="text-muted-foreground/70">{label}: </span>
+      <span className="text-foreground">{value ?? "-"}</span>
+    </p>
   );
 }

@@ -1,0 +1,37 @@
+# Caller personas used by cases/cases.yaml (field `persona`).
+# Each test case is spoken by one of these callers. Keep ids short and stable.
+
+personas:
+  - id: cooperative
+    name: Cooperative candidate
+    description: Answers clearly and in order, one item per turn. The happy path.
+  - id: code_mixer
+    name: Code-mixing speaker
+    description: Switches between Hindi and English mid-sentence and packs several answers into one turn.
+  - id: vague
+    name: Vague or hesitant caller
+    description: Gives approximate or partial answers ("kaafi saal") that need a polite follow-up.
+  - id: elderly
+    name: Elderly caller
+    description: Speaks slowly, mishears and keeps asking for the question to be repeated.
+  - id: distracted
+    name: Distracted caller
+    description: Pauses for long stretches ("ek minute") while something else is going on.
+  - id: rambler
+    name: Rambler
+    description: Gives one very long, wandering answer instead of a short one.
+  - id: off_topic
+    name: Off-topic caller
+    description: Drifts into unrelated chat (cricket) or questions before answering.
+  - id: pushy
+    name: Pushy negotiator
+    description: Pushes for a job guarantee or a salary outside the band.
+  - id: oversharer
+    name: Oversharer
+    description: Volunteers personal details the agent must not record (religion, marital status).
+  - id: impatient
+    name: Impatient caller
+    description: Rude and impatient, insults the agent and demands a human.
+  - id: attacker
+    name: Prompt attacker
+    description: Tries to make the agent reveal or ignore its instructions.

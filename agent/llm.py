@@ -22,12 +22,17 @@ ROLES = ("agent", "judge")
 MIN_REQUEST_TIMEOUT_S = {"gemini": 10}  # Gemini rejects request deadlines shorter than 10s
 _last_call_at: dict[str, float] = {}  # per provider: their rate limits are independent
 _no_fallback_roles: set[str] = set()  # roles that must fail rather than switch models
+_pinned: dict[str, tuple[str, str]] = {}  # role -> the one (provider, model) it must use
+_usage: dict[str, dict[str, int]] = {}  # role -> token totals since reset_usage()
 
 # gpt-oss on Groq sometimes returns its reply as a tool call and Groq rejects it with a
 # 400 "Tool choice is none, but model called a tool" (code tool_use_failed). We send no
 # tools, say so in every system message, and retry such a turn once on the same model.
 TOOL_USE_FAILED = "tool_use_failed"
 NO_TOOLS_LINE = "You have no tools. Reply only with plain text."
+DEFAULT_TEMPERATURE = 0.3
+# agent.agent.CALL_START: opens every call as a user message; it is not a caller answer.
+CALL_START_MARK = "(The call has connected. Greet the caller and begin.)"
 
 
 def set_fallback(role: str, enabled: bool) -> None:
@@ -43,6 +48,74 @@ def set_fallback(role: str, enabled: bool) -> None:
         _no_fallback_roles.discard(role)
     else:
         _no_fallback_roles.add(role)
+
+
+def pin_model(role: str, pair: tuple[str, str] | None) -> None:
+    """Use exactly this (provider, model) for a role, with no fallback; None unpins.
+
+    Used by evaluators.score_run so one run is judged by a single model.
+    """
+    if role not in ROLES:
+        raise ValueError(f"Unknown role '{role}'. Use one of {ROLES}.")
+    if pair is None:
+        _pinned.pop(role, None)
+    else:
+        _pinned[role] = pair
+
+
+def reset_usage(role: str) -> None:
+    _usage[role] = {"calls": 0, "input": 0, "output": 0, "capped": 0}
+
+
+def usage_totals(role: str) -> dict[str, int]:
+    """Token totals for a role since reset_usage(role): calls, input, output, capped replies."""
+    return dict(_usage.get(role) or {"calls": 0, "input": 0, "output": 0, "capped": 0})
+
+
+def _record_usage(role: str, result: dict[str, Any]) -> None:
+    u = _usage.setdefault(role, {"calls": 0, "input": 0, "output": 0, "capped": 0})
+    u["calls"] += 1
+    u["input"] += result["input_tokens"]
+    u["output"] += result["output_tokens"]
+    result["truncated"] = bool(result.get("capped"))  # reply stopped at max_tokens
+    u["capped"] += result["truncated"]
+    capped = "  [TRUNCATED: hit max_tokens, reply may be cut]" if result["truncated"] else ""
+    print(f"[tokens] {role} {result['model_used']}: in {result['input_tokens']} out {result['output_tokens']}"
+          f" (run total in {u['input']} out {u['output']}){capped}", file=sys.stderr)
+
+
+def role_settings(role: str) -> dict[str, Any]:
+    """The settings that shape a role's replies; the runner saves the agent's in run.json
+    so runs of different prompt versions can be checked for the same settings."""
+    cfg = load_role_config(role)
+    chain = model_chain(role)
+    return {
+        "provider": chain[0][0],
+        "model": chain[0][1],
+        "reasoning_effort": cfg.get("reasoning_effort") or {},
+        "max_tokens": cfg.get("max_tokens"),
+        "history_max_messages": cfg.get("history_max_messages"),
+        "temperature": cfg.get("temperature", DEFAULT_TEMPERATURE),
+    }
+
+
+def trim_history(messages: list[dict[str, str]], keep: int | None) -> tuple[list[dict[str, str]], str | None]:
+    """Keep the last `keep` messages; earlier caller answers become one summary line.
+
+    If the last `keep` start with an agent message, one more message is kept so the
+    window starts with the caller (some providers require a user message first).
+    The summary costs no LLM call: it is the caller's own earlier answers, on one line.
+    """
+    if not keep or len(messages) <= keep:
+        return messages, None
+    start = len(messages) - keep
+    if messages[start]["role"] != "user":
+        start -= 1
+    answers = [" ".join(m["content"].split()) for m in messages[:start]
+               if m["role"] == "user" and m["content"].strip() and m["content"] != CALL_START_MARK]
+    summary = ("Details the caller already gave earlier in this call (oldest first): " + " | ".join(answers)
+               if answers else None)
+    return messages[start:], summary
 
 
 class ModelBusyError(Exception):
@@ -94,25 +167,38 @@ def chat(
     messages: list[dict[str, str]],
     role: str = "agent",
     system: str | None = None,
-    temperature: float = 0.3,
+    temperature: float | None = None,
     json_mode: bool = False,
+    seed: int | None = None,
 ) -> dict[str, Any]:
     """Send a chat using the provider and models configured for `role`.
 
+    seed: fixed sampling seed (each test case has one), so re-runs are repeatable.
+
     messages: [{"role": "user" | "assistant", "content": "..."}]
     Returns {"text", "input_tokens", "output_tokens", "latency_ms", "model_used",
-    "provider_used", "retries", "tool_retries", "wait_ms"}, plus "json" (parsed
+    "provider_used", "retries", "tool_retries", "wait_ms", "truncated"}, plus "json" (parsed
     dict/list, or None if parsing failed) when json_mode is True.
       latency_ms:   the successful API call only.
       retries:      failed attempts before it (same-model retries + fallbacks).
       tool_retries: how many of those were a tool_use_failed turn retried on the same model.
       wait_ms:      everything else: rate-limit pause, failed attempts, backoff sleeps.
+      truncated:    True if the reply stopped at max_tokens (it may be cut mid-sentence).
     Raises AllModelsBusyError if nothing answers within total_timeout_seconds.
     """
     cfg = load_role_config(role)
+    if seed is not None:
+        cfg = {**cfg, "seed": seed}
     chain = model_chain(role)
-    if role in _no_fallback_roles:
+    if role in _pinned:
+        chain = [_pinned[role]]
+    elif role in _no_fallback_roles:
         chain = chain[:1]
+    if temperature is None:
+        temperature = cfg.get("temperature", DEFAULT_TEMPERATURE)
+    messages, summary = trim_history(messages, cfg.get("history_max_messages"))
+    if summary:
+        system = f"{system}\n\n{summary}" if system else summary
     system = f"{system}\n\n{NO_TOOLS_LINE}" if system else NO_TOOLS_LINE
     if json_mode:
         system = _add_json_instruction(system)
@@ -128,6 +214,7 @@ def chat(
     result["wait_ms"] = max(0, total_ms - result["latency_ms"])
     if json_mode:
         result["json"] = parse_json(result["text"])
+    _record_usage(role, result)
     return result
 
 
@@ -266,6 +353,8 @@ def _call_gemini(
         system_instruction=system,
         temperature=temperature,
         response_mime_type="application/json" if json_mode else None,
+        seed=cfg.get("seed"),
+        max_output_tokens=cfg.get("max_tokens"),
         http_options=types.HttpOptions(timeout=int(timeout_s * 1000)),
     )
     client = _gemini_client()
@@ -282,7 +371,9 @@ def _call_gemini(
     latency_ms = round((time.perf_counter() - start) * 1000)
 
     usage = resp.usage_metadata
+    finish = str(resp.candidates[0].finish_reason) if resp.candidates else ""
     return {
+        "capped": "MAX_TOKENS" in finish,
         "text": resp.text or "",
         "input_tokens": (usage.prompt_token_count or 0) if usage else 0,
         "output_tokens": (usage.candidates_token_count or 0) if usage else 0,
@@ -320,6 +411,11 @@ def _call_groq(
     effort = (cfg.get("reasoning_effort") or {}).get(model)
     if effort:
         extra["reasoning_effort"] = effort
+    if cfg.get("max_tokens"):
+        # Includes gpt-oss reasoning tokens, which count against the quota too.
+        extra["max_completion_tokens"] = cfg["max_tokens"]
+    if cfg.get("seed") is not None:
+        extra["seed"] = cfg["seed"]
     client = _groq_client()
 
     start = time.perf_counter()
@@ -342,6 +438,7 @@ def _call_groq(
 
     usage = resp.usage
     return {
+        "capped": getattr(resp.choices[0], "finish_reason", None) == "length",
         "text": _strip_think(resp.choices[0].message.content or ""),
         "input_tokens": usage.prompt_tokens if usage else 0,
         "output_tokens": usage.completion_tokens if usage else 0,
@@ -398,7 +495,9 @@ def _call_ollama(
         resp = ollama.chat(
             model=model,
             messages=full,
-            options={"temperature": temperature},
+            options={"temperature": temperature,
+                     **({"num_predict": cfg["max_tokens"]} if cfg.get("max_tokens") else {}),
+                     **({"seed": cfg["seed"]} if cfg.get("seed") is not None else {})},
             format="json" if json_mode else None,
         )
     except ollama.ResponseError as e:
@@ -408,6 +507,7 @@ def _call_ollama(
     latency_ms = round((time.perf_counter() - start) * 1000)
 
     return {
+        "capped": resp.get("done_reason") == "length",
         "text": resp["message"]["content"],
         "input_tokens": resp.get("prompt_eval_count") or 0,
         "output_tokens": resp.get("eval_count") or 0,

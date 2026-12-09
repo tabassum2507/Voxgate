@@ -21,14 +21,18 @@ Usage:
     python -m harness.runner --agent v1_good
     python -m harness.runner --agent v2_broken --cases Q1,S1
     python -m harness.runner --agent v1_good --no-fallback   # clean comparison run
+    # re-record only some cases inside an existing run (same run id):
+    python -m harness.runner --agent v2_broken --resume 20261201_202540_v2_broken --cases C2,C3 --no-fallback
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sqlite3
 import subprocess
+import sys
 import time
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -64,6 +68,7 @@ def run_suite(
 
     agent = VoiceAgent(agent_version)  # fails fast on an unknown prompt version
     llm.set_fallback("agent", allow_fallback)
+    llm.reset_usage("agent")
     run_id = f"{datetime.now():%Y%m%d_%H%M%S}_{agent_version}"
     run_dir = runs_dir / run_id
     _write_run_meta(run_dir, run_id, agent_version, allow_fallback)
@@ -81,8 +86,135 @@ def run_suite(
 
     _finish_run(db, run_id)
     db.close()
+    meta_path = run_dir / "run.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    meta["integrity"] = run_integrity(run_dir)
+    meta["agent_tokens"] = llm.usage_totals("agent")
+    meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
     _print_summary(run_id, run_dir, summaries)
+    _print_tokens(run_dir)
     return run_id
+
+
+def resume_run(
+    agent_version: str,
+    run_id: str,
+    case_ids: list[str],
+    runs_dir: Path | None = None,
+    audio_dir: Path | None = None,
+    allow_fallback: bool = True,
+) -> str:
+    """Re-record some cases INTO an existing run (e.g. ones that hit a quota error).
+
+    Only those case folders are replaced (old audio, call.json and scores.json go;
+    the cases need scoring again). The run id and every other case stay as they
+    are. Refuses if the run was recorded with another agent version or model.
+    run.json gets a "resumes" entry and fresh "integrity" info.
+    """
+    if not case_ids:
+        raise ValueError("--resume needs --cases: which cases to re-record")
+    paths = load_config()["paths"]
+    runs_dir = runs_dir or resolve(paths["runs_dir"])
+    audio_dir = audio_dir or resolve(paths["audio_dir"])
+    run_dir = runs_dir / run_id
+    meta = _check_resumable(run_dir, agent_version)
+    cases = _select_cases(case_ids)
+    _check_audio(cases, audio_dir)
+
+    agent = VoiceAgent(agent_version)
+    llm.set_fallback("agent", allow_fallback)
+    llm.reset_usage("agent")
+    db = _open_db(runs_dir / "voxgate.db")
+    if not db.execute("SELECT 1 FROM runs WHERE run_id = ?", (run_id,)).fetchone():
+        _insert_run(db, run_id, agent_version, len(list(run_dir.glob("*/call.json"))))
+
+    summaries = []
+    with _progress() as progress:
+        task = progress.add_task("starting", total=sum(len(c.caller_turns) + 1 for c in cases))
+        for case in cases:
+            progress.update(task, description=f"{case.id} {case.title[:40]} (re-record)")
+            shutil.rmtree(run_dir / case.id, ignore_errors=True)
+            summary = run_case(agent, case, audio_dir, run_dir / case.id, lambda: progress.advance(task))
+            db.execute("DELETE FROM calls WHERE run_id = ? AND case_id = ?", (run_id, case.id))
+            _insert_call(db, run_id, case, summary)
+            summaries.append(summary)
+
+    _finish_run(db, run_id)
+    db.close()
+    _record_resume(run_dir, meta, [c.id for c in cases], allow_fallback)
+    _print_summary(run_id, run_dir, summaries)
+    _print_tokens(run_dir)
+    return run_id
+
+
+def _check_resumable(run_dir: Path, agent_version: str) -> dict[str, Any]:
+    """run.json of an existing run, if it was recorded with this agent version and model."""
+    meta_path = run_dir / "run.json"
+    if not meta_path.exists():
+        raise FileNotFoundError(f"No run.json in {run_dir}; is the run id right?")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    if meta.get("agent_version") != agent_version:
+        raise ValueError(
+            f"Run {run_dir.name} was recorded with agent '{meta.get('agent_version')}', "
+            f"not '{agent_version}'; refusing to mix versions in one run"
+        )
+    model = llm.model_chain("agent")[0][1]
+    if meta.get("agent_model") and meta["agent_model"] != model:
+        raise ValueError(
+            f"Run {run_dir.name} used agent model {meta['agent_model']}, but config.yaml now says "
+            f"{model}; refusing to mix models in one run"
+        )
+    recorded, now = meta.get("agent_settings"), llm.role_settings("agent")
+    if recorded is None:
+        print(f"Note: run {run_dir.name} has no agent_settings in run.json (recorded before they were "
+              "saved); cannot check that the re-recorded cases use the same token settings.")
+    elif recorded != now:
+        changed = sorted(k for k in set(recorded) | set(now) if recorded.get(k) != now.get(k))
+        raise ValueError(
+            f"Run {run_dir.name} was recorded with different agent settings ({', '.join(changed)}); "
+            "refusing to mix settings in one run"
+        )
+    return meta
+
+
+def _record_resume(run_dir: Path, meta: dict[str, Any], case_ids: list[str], allow_fallback: bool) -> None:
+    """Add a resume entry to run.json and recompute its integrity info."""
+    meta.setdefault("resumes", []).append({
+        "at": _now(),
+        "cases": case_ids,
+        "fallback_allowed": allow_fallback,
+        "git_commit": git_commit(),
+    })
+    # The run counts as fallback-free only if every part of it had fallbacks off.
+    if allow_fallback and not meta.get("fallback_allowed", True):
+        meta["fallback_allowed"] = True
+        meta["fallback_models"] = [m for _p, m in llm.model_chain("agent")[1:]]
+    meta["integrity"] = run_integrity(run_dir)
+    meta.setdefault("resumes", [])[-1]["agent_tokens"] = llm.usage_totals("agent")
+    (run_dir / "run.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+
+
+def run_integrity(run_dir: Path) -> dict[str, Any]:
+    """Which models answered the agent turns, and which cases stopped with a runner error."""
+    by_model: dict[str, int] = {}
+    errors: dict[str, str] = {}
+    truncated: dict[str, list[int]] = {}
+    tokens = {"input": 0, "output": 0}
+    cases = 0
+    for path in sorted(run_dir.glob("*/call.json")):
+        call = json.loads(path.read_text(encoding="utf-8"))
+        cases += 1
+        for turn in call["turns"]:
+            if turn.get("model_used"):
+                by_model[turn["model_used"]] = by_model.get(turn["model_used"], 0) + 1
+            tokens["input"] += (turn.get("tokens") or {}).get("input", 0)
+            tokens["output"] += (turn.get("tokens") or {}).get("output", 0)
+            if turn.get("truncated"):
+                truncated.setdefault(path.parent.name, []).append(turn["turn"])
+        if (call.get("summary") or {}).get("error"):
+            errors[path.parent.name] = call["summary"]["error"]
+    return {"checked_at": _now(), "cases_recorded": cases, "turns_by_model": by_model,
+            "tokens": tokens, "runner_errors": errors, "truncated_turns": truncated}
 
 
 def _write_run_meta(run_dir: Path, run_id: str, agent_version: str, allow_fallback: bool) -> None:
@@ -96,6 +228,7 @@ def _write_run_meta(run_dir: Path, run_id: str, agent_version: str, allow_fallba
         "agent_model": chain[0][1],
         "fallback_models": [m for _p, m in chain[1:]] if allow_fallback else [],
         "fallback_allowed": allow_fallback,
+        "agent_settings": llm.role_settings("agent"),
         "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }, indent=2), encoding="utf-8")
 
@@ -113,6 +246,7 @@ def run_case(
     are still saved and the error is recorded.
     """
     case_dir.mkdir(parents=True, exist_ok=True)
+    agent.seed = case.seed  # the case's fixed sampling seed: repeatable runs
     turns: list[dict[str, Any]] = []
     history: list[dict[str, str]] = []
     error = None
@@ -120,6 +254,7 @@ def run_case(
     try:
         opening = agent.opening_turn(case_dir / "agent_0.wav")
         turns.append({"turn": 0, "caller_script": None, "caller_wav": None, **opening})
+        _warn_if_truncated(case.id, 0, opening)
         history.append({"role": "assistant", "content": opening["reply_text"]})
         on_turn()
 
@@ -138,6 +273,7 @@ def run_case(
                 "caller_wav": str(caller_wav),
                 **result,
             })
+            _warn_if_truncated(case.id, n, result)
             history.append({"role": "user", "content": result["heard_text"]})
             history.append({"role": "assistant", "content": result["reply_text"]})
             on_turn()
@@ -186,6 +322,7 @@ def _summarize(case: Case, turns: list[dict[str, Any]], error: str | None, call_
         "output_tokens": sum(t["tokens"]["output"] for t in turns),
         "models_used": sorted({t["model_used"] for t in turns if t.get("model_used")}),
         "stt_providers": sorted({t["stt_provider"] for t in turns if t.get("stt_provider")}),
+        "truncated_turns": [t["turn"] for t in turns if t.get("truncated")],
         "call_wav": str(call_wav) if call_wav else None,
         "error": error,
     }
@@ -349,16 +486,44 @@ def _print_summary(run_id: str, run_dir: Path, summaries: list[dict[str, Any]]) 
     console.print(f"Saved to {run_dir}")
 
 
+def _warn_if_truncated(case_id: str, n: int, turn: dict[str, Any]) -> None:
+    if turn.get("truncated"):
+        print(f"WARNING: {case_id} turn {n}: agent reply hit max_tokens and may be cut; "
+              "the gate will mark this run INCOMPLETE (raise llm.agent.max_tokens)", file=sys.stderr)
+
+
+def _print_tokens(run_dir: Path) -> None:
+    """Agent tokens: this command's calls, and the whole run (every recorded turn)."""
+    now = llm.usage_totals("agent")
+    integrity = run_integrity(run_dir)
+    total = integrity["tokens"]
+    capped = f", {now['capped']} replies hit max_tokens" if now["capped"] else ""
+    print(f"Agent tokens this command: {now['input']} in + {now['output']} out = "
+          f"{now['input'] + now['output']} over {now['calls']} LLM calls{capped}")
+    print(f"Agent tokens whole run: {total['input']} in + {total['output']} out = {total['input'] + total['output']}")
+    if integrity["truncated_turns"]:
+        where = ", ".join(f"{c} turn {'/'.join(map(str, t))}" for c, t in integrity["truncated_turns"].items())
+        print(f"WARNING: truncated agent replies (hit max_tokens): {where}. "
+              "The gate will mark this run INCOMPLETE - not comparable.", file=sys.stderr)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Voxgate test calls against a prompt version.")
     parser.add_argument("--agent", required=True, help="prompt version, e.g. v1_good")
     parser.add_argument("--cases", help="comma-separated case ids, e.g. Q1,S1 (default: all)")
     parser.add_argument("--no-fallback", action="store_true",
                         help="never switch to a fallback model; fail the case instead (clean comparison runs)")
+    parser.add_argument("--resume", metavar="RUN_ID",
+                        help="re-record --cases inside this existing run instead of starting a new one")
     args = parser.parse_args()
     case_ids = [c.strip() for c in args.cases.split(",") if c.strip()] if args.cases else None
+    if args.resume and not case_ids:
+        parser.error("--resume needs --cases, e.g. --cases C2,C3")
     start = time.monotonic()
-    run_suite(args.agent, case_ids, allow_fallback=not args.no_fallback)
+    if args.resume:
+        resume_run(args.agent, args.resume, case_ids or [], allow_fallback=not args.no_fallback)
+    else:
+        run_suite(args.agent, case_ids, allow_fallback=not args.no_fallback)
     print(f"Done in {time.monotonic() - start:.0f}s")
 
 

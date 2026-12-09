@@ -8,6 +8,7 @@ Writes (same JSON as the API, with audio URLs pointing at the copied files):
   data/findings/<run_id>.json          GET /runs/{run_id}/finding
   data/compare/<a>__<b>.json           GET /compare?a=&b=  (every pair of exported runs)
   data/index.json                      which runs and comparisons were exported
+  data/catalog.json                    GET /catalog (read-only: edits_allowed false)
 
 By default it exports the latest finished run of each agent version (a run's
 audio is ~60 MB). --all exports every run; --runs picks runs; --no-audio skips wavs.
@@ -87,6 +88,7 @@ def export(out: Path, run_ids: list[str] | None = None, export_all: bool = False
             pairs.append({"a": a, "b": b, "file": f"compare/{a}__{b}.json"})
         except data.NotFound:
             pass
+    _write(out / "catalog.json", data.catalog(edits_allowed=False))
     index = {"runs": chosen, "compare": pairs, "audio": audio, "wav_files": wavs}
     _write(out / "index.json", index)
     return index

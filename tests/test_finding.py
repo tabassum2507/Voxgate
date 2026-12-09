@@ -37,3 +37,15 @@ def test_finding_reports_missed_calls_and_examples(tmp_path: Path) -> None:
     assert "(L3)" in text
     assert "### 1. L3" in text and "caller said 'तीस' (30), STT heard 'तीज'" in text
     assert "No human labels yet" in text
+
+
+def test_finding_splits_hearing_and_latency_failures(tmp_path: Path) -> None:
+    run_dir = tmp_path / "r1"
+    _write_call(run_dir, "L3", True, False, {"number_mishearings": ["Turn 1: caller said 'तीस' (30), STT heard 'तीज'"]})
+    _write_call(run_dir, "L1", True, True, {"number_mishearings": [], "latency_passed": False})
+    _write_call(run_dir, "Q1", True, True, {"number_mishearings": []})
+
+    text = finding.write_finding("r1", runs_dir=tmp_path).read_text(encoding="utf-8")
+
+    assert "- Failed on hearing (misheard numbers): 1 (L3)" in text
+    assert "- Failed on latency (reply delay, dead air, long replies): 1 (L1)" in text

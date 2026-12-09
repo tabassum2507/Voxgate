@@ -31,6 +31,7 @@ class VoiceAgent:
         self.prompt_version = prompt_version
         self.system_prompt = load_prompt(prompt_version)
         self.model = llm.load_role_config("agent")["model"]  # for display; fallbacks may answer
+        self.seed: int | None = None  # set per test case by the runner (repeatable runs)
 
     def respond(self, history: list[dict[str, str]]) -> dict[str, Any]:
         """Return Priya's next turn: {text, input_tokens, output_tokens, latency_ms}.
@@ -40,7 +41,7 @@ class VoiceAgent:
         start = {"role": "user", "content": CALL_START}
         # Gemini expects the conversation to open with a user turn.
         messages = [start, *history] if not history or history[0]["role"] == "assistant" else history
-        return llm.chat(messages, role="agent", system=self.system_prompt)
+        return llm.chat(messages, role="agent", system=self.system_prompt, seed=self.seed)
 
     def voice_turn(
         self,
@@ -77,6 +78,7 @@ class VoiceAgent:
             "stt_provider": heard.get("provider_used"),
             "model_used": reply.get("model_used"),
             "llm_wait_ms": reply.get("wait_ms", 0),
+            "truncated": bool(reply.get("truncated")),  # reply stopped at max_tokens
         }
 
     def opening_turn(self, reply_wav: str | Path) -> dict[str, Any]:
@@ -99,6 +101,7 @@ class VoiceAgent:
             "stt_provider": None,
             "model_used": reply.get("model_used"),
             "llm_wait_ms": reply.get("wait_ms", 0),
+            "truncated": bool(reply.get("truncated")),  # reply stopped at max_tokens
         }
 
 

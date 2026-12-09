@@ -12,6 +12,7 @@ import { parseFindingStats } from "@/lib/derive";
 import type { Finding, RunListItem } from "@/lib/types";
 import { useData } from "@/lib/useData";
 import { cn } from "@/lib/utils";
+import { versionName } from "@/lib/labels";
 import { DecisionBadge, ErrorState } from "../common";
 
 /** ?id=<run> shows that run's finding; otherwise the newest run that has one. */
@@ -38,8 +39,8 @@ export function FindingView() {
     <div className="space-y-8">
       <div className="space-y-3">
         <h1 className="text-2xl font-semibold tracking-tight">Finding</h1>
-        <p className="text-sm text-muted-foreground">
-          What a transcript-only judge missed, written by <code className="font-mono">scripts/finding.py</code>.
+        <p className="max-w-3xl text-lg text-muted-foreground">
+          What an AI reviewer that only reads the transcript would have missed, and what checking the audio caught.
         </p>
         <div className="flex flex-wrap gap-2">
           {runs.map((r) => (
@@ -52,8 +53,7 @@ export function FindingView() {
               )}
             >
               <DecisionBadge decision={r.decision} />
-              <span>{r.agent_version}</span>
-              <span className="hidden font-mono text-xs text-muted-foreground sm:inline">{r.run_id}</span>
+              <span>{versionName(r.agent_version)}</span>
             </Link>
           ))}
         </div>
@@ -89,10 +89,10 @@ function Stats({ markdown }: { markdown: string }) {
   const s = parseFindingStats(markdown);
   const items = [
     { label: "Calls scored", value: s.scored },
-    { label: "Passed by transcript judge", value: s.passedByTranscript },
-    { label: "Missed: failed Voxgate", value: s.missed, accent: true },
-    { label: "Transcript judge agrees with you", value: s.agreementTranscript === "-" ? "-" : `${s.agreementTranscript}%` },
-    { label: "Voxgate agrees with you", value: s.agreementFull === "-" ? "-" : `${s.agreementFull}%` },
+    { label: "Looked fine in the transcript", value: s.passedByTranscript },
+    { label: "Of those, failed once the audio was checked", value: s.missed, accent: true },
+    { label: "Transcript-only reviewer agrees with a human", value: s.agreementTranscript === "-" ? "-" : `${s.agreementTranscript}%` },
+    { label: "Voxgate agrees with a human", value: s.agreementFull === "-" ? "-" : `${s.agreementFull}%` },
   ];
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -102,7 +102,7 @@ function Stats({ markdown }: { markdown: string }) {
             <p className={cn("font-mono text-3xl font-semibold", it.accent ? "text-primary" : "", it.value === "-" && "text-muted-foreground")}>
               {it.value}
             </p>
-            <p className="text-xs text-muted-foreground">{it.label}</p>
+            <p className="text-sm text-muted-foreground">{it.label}</p>
           </CardContent>
         </Card>
       ))}

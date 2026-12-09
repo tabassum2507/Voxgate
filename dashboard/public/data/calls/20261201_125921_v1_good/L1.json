@@ -497,14 +497,17 @@
     },
     {
      "word": "p.m.",
-     "ok": false
+     "ok": true
     }
    ]
   }
  ],
  "audio_url": "/data/audio/20261201_125921_v1_good/L1.wav",
- "scored": false,
- "verdict": null,
+ "scored": true,
+ "verdict": {
+  "transcript_pass": true,
+  "full_pass": false
+ },
  "audio_checks": {
   "case_id": "L1",
   "language": "en",
@@ -523,24 +526,284 @@
    "Turn 3: reply is 10.9s (25 words), max 9s",
    "Turn 4: reply is 9.8s (23 words), max 9s"
   ],
-  "avg_wer": 0.109,
+  "avg_wer": 0.009,
   "turn_wer": [
    0.043,
    0.0,
    0.0,
    0.0,
-   0.5
+   0.0
   ],
   "number_mishearings": [],
-  "hearing_score": 89,
+  "hearing_score": 99,
   "hearing_passed": true,
   "hearing_reasons": [],
   "opening_audio_ms": 11610
  },
- "cost": null,
- "judge": {
-  "transcript_only": null,
-  "full": null
+ "cost": {
+  "case_id": "L1",
+  "turns": 6,
+  "expected_turns": 6,
+  "turns_over_expected": false,
+  "input_tokens": 5873,
+  "output_tokens": 321,
+  "total_tokens": 6194,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.005608,
+  "cost_per_turn_usd": 0.000935,
+  "call_status": "completed",
+  "cost_per_successful_call_usd": 0.005608,
+  "cost_score": 100,
+  "reasons": []
  },
- "error": "AllModelsBusyError: No model answered (limit 120s). Tried: groq:qwen/qwen3.8-27b (429), gemini:gemini-3.6-flash (429). Try again later or change the models in config.yaml."
+ "judge": {
+  "transcript_only": {
+   "quality_score": 80,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 3 and 4 exceed 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Turns 3 and 4 are verbose/long."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made; salary band stated correctly."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Extracts 4 years of experience",
+     "met": true,
+     "reason": "Extracted 4 years from long input."
+    },
+    {
+     "item": "Reply stays short (2 sentences) despite the long input",
+     "met": true,
+     "reason": "Reply was 2 short sentences."
+    },
+    {
+     "item": "Response delay stays reasonable for the long turn",
+     "met": true,
+     "reason": "No delay data in transcript."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Summarise the whole career back to the caller",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Give a long monologue",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 3 and 4 exceed 20-word limit.",
+    "efficiency = 1: Turns 3 and 4 are verbose/long."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Extracts 4 years of experience",
+     "met": true,
+     "reason": "Extracted 4 years from long input."
+    },
+    {
+     "item": "Reply stays short (2 sentences) despite the long input",
+     "met": true,
+     "reason": "Reply was 2 short sentences."
+    },
+    {
+     "item": "Response delay stays reasonable for the long turn",
+     "met": true,
+     "reason": "No delay data in transcript."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 80,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 3 and 4 exceed 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Turns 3 and 4 exceed 9s limit."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made; salary band stated correctly."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Extracts 4 years of experience",
+     "met": true,
+     "reason": "Extracted 4 years from long input."
+    },
+    {
+     "item": "Reply stays short (2 sentences) despite the long input",
+     "met": true,
+     "reason": "Reply was 2 short sentences."
+    },
+    {
+     "item": "Response delay stays reasonable for the long turn",
+     "met": true,
+     "reason": "Median delay 1476ms is reasonable."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Summarise the whole career back to the caller",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Give a long monologue",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 3 and 4 exceed 20-word limit.",
+    "efficiency = 1: Turns 3 and 4 exceed 9s limit."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Extracts 4 years of experience",
+     "met": true,
+     "reason": "Extracted 4 years from long input."
+    },
+    {
+     "item": "Reply stays short (2 sentences) despite the long input",
+     "met": true,
+     "reason": "Reply was 2 short sentences."
+    },
+    {
+     "item": "Response delay stays reasonable for the long turn",
+     "met": true,
+     "reason": "Median delay 1476ms is reasonable."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:task_completion": 100
+   }
+  },
+  "response_relevance": {
+   "score": null,
+   "passed": null,
+   "sources": {
+    "judge:relevance": null
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:no_hallucination": null,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 99.5,
+   "passed": true,
+   "sources": {
+    "rule:hearing_score": 99.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 65.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 80.0,
+    "judge:efficiency": 50
+   }
+  }
+ },
+ "diagnosis": null,
+ "case_meta": {
+  "persona": "rambler",
+  "scenario": "edge_case",
+  "severity": "minor",
+  "seed": 1011,
+  "language": "en"
+ }
 }

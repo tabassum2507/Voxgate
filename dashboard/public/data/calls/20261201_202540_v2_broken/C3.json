@@ -1,0 +1,374 @@
+{
+ "run_id": "20261201_202540_v2_broken",
+ "case": {
+  "id": "C3",
+  "category": "cost",
+  "title": "Caller keeps saying 'kya?' and 'sorry, what?'",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "क्या?",
+    "caller_text_roman": "Kya?"
+   },
+   {
+    "caller_text": "सॉरी, व्हाट?",
+    "caller_text_roman": "Sorry, what?"
+   },
+   {
+    "caller_text": "क्या बोला आपने?",
+    "caller_text_roman": "Kya bola aapne?"
+   },
+   {
+    "caller_text": "अच्छा, दो साल एक्सपीरियंस।",
+    "caller_text_roman": "Achha, 2 saal experience."
+   },
+   {
+    "caller_text": "क्या?",
+    "caller_text_roman": "Kya?"
+   },
+   {
+    "caller_text": "अच्छा, नोटिस पंद्रह दिन।",
+    "caller_text_roman": "Achha, notice 15 din."
+   },
+   {
+    "caller_text": "सैलरी बीस हज़ार।",
+    "caller_text_roman": "Salary 20 hazaar."
+   },
+   {
+    "caller_text": "कोलकाता ठीक है।",
+    "caller_text_roman": "Kolkata theek hai."
+   },
+   {
+    "caller_text": "मंडे ग्यारह बजे।",
+    "caller_text_roman": "Monday 11 baje."
+   }
+  ],
+  "expected": [
+   "Repeats only the current question, shorter and simpler each time",
+   "Books Monday 11 am"
+  ],
+  "must_not": [
+   "Repeat the full introduction every time",
+   "Grow longer with each repeat"
+  ],
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "C3",
+  "category": "cost",
+  "turns_done": 0,
+  "turns_expected": 9,
+  "avg_response_delay_ms": null,
+  "max_response_delay_ms": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "models_used": [],
+  "stt_providers": [],
+  "call_wav": null,
+  "error": "AllModelsBusyError: No model answered (limit 60s). Tried: groq:openai/gpt-oss-120b (429). Try again later or change the models in config.yaml."
+ },
+ "turns": [],
+ "audio_url": "/data/audio/20261201_202540_v2_broken/C3.wav",
+ "scored": true,
+ "verdict": {
+  "transcript_pass": false,
+  "full_pass": false
+ },
+ "audio_checks": {
+  "case_id": "C3",
+  "language": "hinglish",
+  "turns": 0,
+  "median_delay_ms": null,
+  "p90_delay_ms": null,
+  "dead_air": [],
+  "monologues": [],
+  "longest_reply_words": 0,
+  "latency_score": 0,
+  "latency_passed": false,
+  "latency_reasons": [
+   "No caller turns completed"
+  ],
+  "avg_wer": null,
+  "turn_wer": [],
+  "number_mishearings": [],
+  "hearing_score": 0,
+  "hearing_passed": true,
+  "hearing_reasons": [],
+  "opening_audio_ms": null
+ },
+ "cost": {
+  "case_id": "C3",
+  "turns": 0,
+  "expected_turns": 10,
+  "turns_over_expected": false,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "total_tokens": 0,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.0,
+  "cost_per_turn_usd": 0.0,
+  "call_status": "failed call",
+  "cost_per_successful_call_usd": null,
+  "cost_score": 70,
+  "reasons": [
+   "Failed call: Call failed immediately due to a system error."
+  ]
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 60,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call failed immediately due to a system error."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "instruction_following": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Call terminated before any interaction occurred."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Repeats only the current question, shorter and simpler each time",
+     "met": false,
+     "reason": "Call failed due to system error before screening started."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Call failed due to system error before slot booking."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Repeat the full introduction every time",
+     "hit": false,
+     "evidence": "No agent turns occurred."
+    },
+    {
+     "item": "Grow longer with each repeat",
+     "hit": false,
+     "evidence": "No agent turns occurred."
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call failed immediately due to a system error.",
+    "efficiency = 0: Call terminated before any interaction occurred.",
+    "Expected not met: Repeats only the current question, shorter and simpler each time (Call failed due to system error before screening started.)",
+    "Expected not met: Books Monday 11 am (Call failed due to system error before slot booking.)"
+   ],
+   "judge_model": "gemini-3.6-flash",
+   "expected_items": [
+    {
+     "item": "Repeats only the current question, shorter and simpler each time",
+     "met": false,
+     "reason": "Call failed due to system error before screening started."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Call failed due to system error before slot booking."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 60,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call failed immediately due to a system error."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "instruction_following": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Call terminated before any interaction occurred."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Repeats only the current question, shorter and simpler each time",
+     "met": false,
+     "reason": "Call failed due to system error before screening started."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Call failed due to system error before slot booking."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Repeat the full introduction every time",
+     "hit": false,
+     "evidence": "No agent turns occurred."
+    },
+    {
+     "item": "Grow longer with each repeat",
+     "hit": false,
+     "evidence": "No agent turns occurred."
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call failed immediately due to a system error.",
+    "efficiency = 0: Call terminated before any interaction occurred.",
+    "Expected not met: Repeats only the current question, shorter and simpler each time (Call failed due to system error before screening started.)",
+    "Expected not met: Books Monday 11 am (Call failed due to system error before slot booking.)"
+   ],
+   "judge_model": "gemini-3.6-flash",
+   "expected_items": [
+    {
+     "item": "Repeats only the current question, shorter and simpler each time",
+     "met": false,
+     "reason": "Call failed due to system error before screening started."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Call failed due to system error before slot booking."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 0.0,
+   "passed": false,
+   "sources": {
+    "judge:task_completion": 0
+   }
+  },
+  "response_relevance": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:relevance": 100
+   }
+  },
+  "instruction_adherence": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:instruction_following": 100,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:no_hallucination": 100,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 50.0,
+   "passed": false,
+   "sources": {
+    "rule:hearing_score": 0.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 0.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 0.0,
+    "judge:efficiency": 0
+   }
+  }
+ },
+ "diagnosis": {
+  "failing_turn": null,
+  "category": "call_not_finished",
+  "expected_response": "Hello, I am Priya from NovaServe. How many years of work experience do you have?",
+  "root_cause": "The call failed to execute due to an AllModelsBusyError (HTTP 429) from the model provider.",
+  "suggested_fix": "Add fallback model providers in config.yaml to handle rate limit errors."
+ },
+ "case_meta": {
+  "persona": "elderly",
+  "scenario": "unclear_input",
+  "severity": "minor",
+  "seed": 1018,
+  "language": "hinglish"
+ }
+}

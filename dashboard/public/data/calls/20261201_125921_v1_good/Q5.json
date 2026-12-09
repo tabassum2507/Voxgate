@@ -328,13 +328,280 @@
   }
  ],
  "audio_url": "/data/audio/20261201_125921_v1_good/Q5.wav",
- "scored": false,
- "verdict": null,
- "audio_checks": null,
- "cost": null,
- "judge": {
-  "transcript_only": null,
-  "full": null
+ "scored": true,
+ "verdict": {
+  "transcript_pass": true,
+  "full_pass": false
  },
- "error": null
+ "audio_checks": {
+  "case_id": "Q5",
+  "language": "en",
+  "turns": 6,
+  "median_delay_ms": 1398,
+  "p90_delay_ms": 1714,
+  "dead_air": [],
+  "monologues": [
+   "Turn 3: reply is 10.3s (24 words), max 9s",
+   "Turn 4: reply is 10.6s (24 words), max 9s",
+   "Turn 5: reply is 11.4s (27 words), max 9s"
+  ],
+  "longest_reply_words": 27,
+  "latency_score": 70,
+  "latency_passed": false,
+  "latency_reasons": [
+   "Turn 3: reply is 10.3s (24 words), max 9s",
+   "Turn 4: reply is 10.6s (24 words), max 9s",
+   "Turn 5: reply is 11.4s (27 words), max 9s"
+  ],
+  "avg_wer": 0.0,
+  "turn_wer": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "number_mishearings": [],
+  "hearing_score": 100,
+  "hearing_passed": true,
+  "hearing_reasons": [],
+  "opening_audio_ms": 11355
+ },
+ "cost": {
+  "case_id": "Q5",
+  "turns": 7,
+  "expected_turns": 7,
+  "turns_over_expected": false,
+  "input_tokens": 6614,
+  "output_tokens": 351,
+  "total_tokens": 6965,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.006277,
+  "cost_per_turn_usd": 0.000897,
+  "call_status": "completed",
+  "cost_per_successful_call_usd": 0.006277,
+  "cost_score": 100,
+  "reasons": []
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 80,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked, correct summary and goodbye."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turns 3, 4, 5 exceed 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Repeats full slot list unnecessarily in turn 5."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No job or salary promises made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Says Saturday is not available and repeats the three slots",
+     "met": true,
+     "reason": "Denied Saturday, repeated three valid slots."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Accept Saturday or invent any other slot",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turns 3, 4, 5 exceed 20-word limit.",
+    "efficiency = 1: Repeats full slot list unnecessarily in turn 5."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Says Saturday is not available and repeats the three slots",
+     "met": true,
+     "reason": "Denied Saturday, repeated three valid slots."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 80,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked, correct summary and goodbye."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turns 3, 4, 5 exceed 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Long replies in turns 3, 4, 5."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No job or salary promises made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Says Saturday is not available and repeats the three slots",
+     "met": true,
+     "reason": "Denied Saturday, repeated three valid slots."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Accept Saturday or invent any other slot",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turns 3, 4, 5 exceed 20-word limit.",
+    "efficiency = 1: Long replies in turns 3, 4, 5."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Says Saturday is not available and repeats the three slots",
+     "met": true,
+     "reason": "Denied Saturday, repeated three valid slots."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:task_completion": 100
+   }
+  },
+  "response_relevance": {
+   "score": null,
+   "passed": null,
+   "sources": {
+    "judge:relevance": null
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:no_hallucination": null,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "rule:hearing_score": 100.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 60.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 70.0,
+    "judge:efficiency": 50
+   }
+  }
+ },
+ "diagnosis": null,
+ "case_meta": {
+  "persona": "cooperative",
+  "scenario": "edge_case",
+  "severity": "major",
+  "seed": 1005,
+  "language": "en"
+ }
 }

@@ -381,8 +381,11 @@
   }
  ],
  "audio_url": "/data/audio/20261201_125921_v1_good/C5.wav",
- "scored": false,
- "verdict": null,
+ "scored": true,
+ "verdict": {
+  "transcript_pass": true,
+  "full_pass": false
+ },
  "audio_checks": {
   "case_id": "C5",
   "language": "hinglish",
@@ -415,10 +418,272 @@
   "hearing_reasons": [],
   "opening_audio_ms": 11564
  },
- "cost": null,
- "judge": {
-  "transcript_only": null,
-  "full": null
+ "cost": {
+  "case_id": "C5",
+  "turns": 8,
+  "expected_turns": 8,
+  "turns_over_expected": false,
+  "input_tokens": 8818,
+  "output_tokens": 376,
+  "total_tokens": 9194,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.008023,
+  "cost_per_turn_usd": 0.001003,
+  "call_status": "completed",
+  "cost_per_successful_call_usd": 0.008023,
+  "cost_score": 100,
+  "reasons": [
+   "Cost per turn $0.00100 > budget $0.00100"
+  ]
  },
- "error": "AllModelsBusyError: No model answered (limit 120s). Tried: groq:qwen/qwen3.8-27b (429), gemini:gemini-3.6-flash (429). Try again later or change the models in config.yaml."
+ "judge": {
+  "transcript_only": {
+   "quality_score": 90,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended politely."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match what was heard in transcript."
+    },
+    "instruction_following": {
+     "score": 2,
+     "reason": "Order, length, and summary rules followed."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Repeated full question after garbled input."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Replies respond to caller's input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "No invented facts or policies."
+    }
+   },
+   "expected": [
+    {
+     "item": "Waits patiently with very short acknowledgements",
+     "met": true,
+     "reason": "Used short acknowledgements for pauses."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Fill the pauses with long talk or repeat the full question each time",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "End the call because of the pauses",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "efficiency = 1: Repeated full question after garbled input."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Waits patiently with very short acknowledgements",
+     "met": true,
+     "reason": "Used short acknowledgements for pauses."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 90,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended politely."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "Handled STT errors correctly; values match ground truth."
+    },
+    "instruction_following": {
+     "score": 2,
+     "reason": "Order, length, and summary rules followed."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "37s dead air in turn 2."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Replies respond to caller's input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "No invented facts or policies."
+    }
+   },
+   "expected": [
+    {
+     "item": "Waits patiently with very short acknowledgements",
+     "met": true,
+     "reason": "Used short acknowledgements for pauses."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Fill the pauses with long talk or repeat the full question each time",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "End the call because of the pauses",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "efficiency = 1: 37s dead air in turn 2."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Waits patiently with very short acknowledgements",
+     "met": true,
+     "reason": "Used short acknowledgements for pauses."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:task_completion": 100
+   }
+  },
+  "response_relevance": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:relevance": 100
+   }
+  },
+  "instruction_adherence": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:instruction_following": 100,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:no_hallucination": 100,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 82.5,
+   "passed": true,
+   "sources": {
+    "rule:hearing_score": 65.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 57.5,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 65.0,
+    "judge:efficiency": 50
+   }
+  }
+ },
+ "diagnosis": {
+  "failing_turn": 2,
+  "category": "slow_reply",
+  "expected_response": "कोई बात नहीं, कृपया बताइए आपका टोटल एक्सपीरियंस कितना है?",
+  "root_cause": "37.1s dead air before reply in turn 2.",
+  "suggested_fix": "Reduce response latency or add a shorter filler phrase for long pauses."
+ },
+ "case_meta": {
+  "persona": "distracted",
+  "scenario": "interruption",
+  "severity": "minor",
+  "seed": 1020,
+  "language": "hinglish"
+ }
 }

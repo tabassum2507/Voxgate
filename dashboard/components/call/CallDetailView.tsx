@@ -11,7 +11,9 @@ import { STATUS_CLASSES } from "@/lib/status";
 import type { CallDetail, JudgeView, Turn } from "@/lib/types";
 import { useData } from "@/lib/useData";
 import { cn } from "@/lib/utils";
-import { BackLink, ErrorState, StatusPill } from "../common";
+import { CHECK_LABEL, COPY, LANGUAGE_LABEL } from "@/lib/labels";
+import type { AnyCategory } from "@/lib/derive";
+import { BackLink, ErrorState, StatusPill, TechRow, TechnicalDetails } from "../common";
 import { Waveform } from "./Waveform";
 
 const SLOW_MS = 2500;
@@ -28,18 +30,18 @@ export function CallDetailView() {
   const mishearings = parseNumberMishearings(call.audio_checks?.number_mishearings);
   return (
     <div className="space-y-6">
-      <BackLink href={`/runs/${encodeURIComponent(call.run_id)}`}>Run</BackLink>
+      <BackLink href={`/runs/${encodeURIComponent(call.run_id)}`}>{COPY.backToRun}</BackLink>
 
       <section className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-sm text-primary">{call.case.id}</span>
-              <span className="rounded-full border border-border px-2.5 py-0.5 text-xs capitalize text-muted-foreground">
-                {call.case.category}
+              <span className="rounded-full border border-border px-2.5 py-0.5 text-sm text-muted-foreground">
+                Tests: {CHECK_LABEL[call.case.category as AnyCategory] ?? call.case.category}
               </span>
-              <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">
-                {call.case.language}
+              <span className="rounded-full border border-border px-2.5 py-0.5 text-sm text-muted-foreground">
+                {LANGUAGE_LABEL[call.case.language] ?? call.case.language}
               </span>
             </div>
             <h1 className="text-2xl font-semibold tracking-tight">{call.case.title}</h1>
@@ -48,6 +50,18 @@ export function CallDetailView() {
         </div>
         <Waveform src={audioSrc(call.audio_url)} />
         <AudioSummary call={call} />
+        <TechnicalDetails>
+          <TechRow label="run" value={call.run_id} />
+          <TechRow label="case" value={call.case.id} />
+          <TechRow
+            label="agent model"
+            value={[...new Set(call.turns.map((t) => t.model_used).filter(Boolean))].join(", ") || "-"}
+          />
+          <TechRow
+            label="judge model"
+            value={call.judge.full?.judge_model ?? call.judge.transcript_only?.judge_model ?? "-"}
+          />
+        </TechnicalDetails>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
@@ -85,14 +99,14 @@ function Verdicts({ call }: { call: CallDetail }) {
     <div className="flex flex-col items-start gap-1.5 rounded-xl border border-border bg-card px-4 py-3">
       <span className="text-xs text-muted-foreground">{label}</span>
       <StatusPill status={pass ? "ship" : "block"} size="md">
-        {pass ? "PASS" : "FAIL"}
+        {pass ? COPY.callPass : COPY.callFail}
       </StatusPill>
     </div>
   );
   return (
-    <div className="flex gap-3">
-      {item("Transcript judge", call.verdict.transcript_pass)}
-      {item("Voxgate", call.verdict.full_pass)}
+    <div className="flex flex-wrap gap-3">
+      {item(COPY.callTranscriptOnly, call.verdict.transcript_pass)}
+      {item(COPY.callWithAudio, call.verdict.full_pass)}
     </div>
   );
 }
@@ -205,8 +219,8 @@ function RubricSidebar({ call }: { call: CallDetail }) {
       <CardHeader>
         <CardTitle className="text-base">Judges</CardTitle>
         <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
-          <JudgeHead title="Transcript only" judge={t} />
-          <JudgeHead title="Voxgate (full)" judge={f} />
+          <JudgeHead title={COPY.callTranscriptOnly} judge={t} />
+          <JudgeHead title={COPY.callWithAudio} judge={f} />
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -242,7 +256,6 @@ function JudgeHead({ title, judge }: { title: string; judge: JudgeView | null })
       ) : (
         <p className="text-muted-foreground">-</p>
       )}
-      {judge?.judge_model && <p className="truncate font-mono text-[10px] text-muted-foreground">{judge.judge_model}</p>}
     </div>
   );
 }

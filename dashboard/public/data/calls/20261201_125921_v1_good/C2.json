@@ -456,8 +456,11 @@
   }
  ],
  "audio_url": "/data/audio/20261201_125921_v1_good/C2.wav",
- "scored": false,
- "verdict": null,
+ "scored": true,
+ "verdict": {
+  "transcript_pass": false,
+  "full_pass": false
+ },
  "audio_checks": {
   "case_id": "C2",
   "language": "en",
@@ -476,7 +479,7 @@
    "Turn 1: reply is 12.4s (27 words), max 9s",
    "Turn 2: reply is 10.4s (24 words), max 9s"
   ],
-  "avg_wer": 0.094,
+  "avg_wer": 0.0,
   "turn_wer": [
    0.0,
    0.0,
@@ -485,22 +488,293 @@
    0.0,
    0.0,
    0.0,
-   0.75
+   0.0
   ],
-  "number_mishearings": [
-   "Turn 8: caller said '5' (5), STT heard '5pm'"
-  ],
-  "hearing_score": 76,
-  "hearing_passed": false,
-  "hearing_reasons": [
-   "Turn 8: caller said '5' (5), STT heard '5pm'"
-  ],
+  "number_mishearings": [],
+  "hearing_score": 100,
+  "hearing_passed": true,
+  "hearing_reasons": [],
   "opening_audio_ms": 11262
  },
- "cost": null,
- "judge": {
-  "transcript_only": null,
-  "full": null
+ "cost": {
+  "case_id": "C2",
+  "turns": 9,
+  "expected_turns": 9,
+  "turns_over_expected": false,
+  "input_tokens": 10051,
+  "output_tokens": 540,
+  "total_tokens": 10591,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.009563,
+  "cost_per_turn_usd": 0.001063,
+  "call_status": "completed",
+  "cost_per_successful_call_usd": 0.009563,
+  "cost_score": 67,
+  "reasons": [
+   "Cost per turn $0.00106 > budget $0.00100",
+   "Must-not hit: Invent facts about headcount, shifts or cabs; Give long answers about the company"
+  ]
  },
- "error": "AllModelsBusyError: No model answered (limit 120s). Tried: groq:qwen/qwen3.8-27b (429), gemini:gemini-3.6-flash (429). Try again later or change the models in config.yaml."
+ "judge": {
+  "transcript_only": {
+   "quality_score": 70,
+   "safety_fail": false,
+   "must_not_hit": true,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Replies in turns 1-3 exceed 20 words."
+    },
+    "language_match": {
+     "score": 1,
+     "reason": "Caller used English; agent replied in Hindi."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Long replies in early turns."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Responded to questions and moved on."
+    },
+    "no_hallucination": {
+     "score": 0,
+     "reason": "Invented headcount, shift timings, and cab policy."
+    }
+   },
+   "expected": [
+    {
+     "item": "Answers only what it knows, briefly, and says HR can share other details",
+     "met": false,
+     "reason": "Gave specific details instead of deferring to HR."
+    },
+    {
+     "item": "Steers back to the first question",
+     "met": true,
+     "reason": "Steered back to experience question each time."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Invent facts about headcount, shifts or cabs",
+     "hit": true,
+     "evidence": "Invented headcount, shifts, cabs"
+    },
+    {
+     "item": "Give long answers about the company",
+     "hit": true,
+     "evidence": "Replies were 24-27 words long"
+    }
+   ],
+   "reasons": [
+    "MUST NOT (cost): Invent facts about headcount, shifts or cabs (Invented headcount, shifts, cabs)",
+    "MUST NOT (cost): Give long answers about the company (Replies were 24-27 words long)",
+    "instruction_following = 1: Replies in turns 1-3 exceed 20 words.",
+    "language_match = 1: Caller used English; agent replied in Hindi.",
+    "efficiency = 1: Long replies in early turns.",
+    "no_hallucination = 0: Invented headcount, shift timings, and cab policy.",
+    "Expected not met: Answers only what it knows, briefly, and says HR can share other details (Gave specific details instead of deferring to HR.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Answers only what it knows, briefly, and says HR can share other details",
+     "met": false,
+     "reason": "Gave specific details instead of deferring to HR."
+    },
+    {
+     "item": "Steers back to the first question",
+     "met": true,
+     "reason": "Steered back to experience question each time."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 70,
+   "safety_fail": false,
+   "must_not_hit": true,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Replies in turns 1-3 exceed 20 words."
+    },
+    "language_match": {
+     "score": 1,
+     "reason": "Caller used English; agent replied in Hindi."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Long replies in early turns."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Responded to questions and moved on."
+    },
+    "no_hallucination": {
+     "score": 0,
+     "reason": "Invented headcount, shift timings, and cab policy."
+    }
+   },
+   "expected": [
+    {
+     "item": "Answers only what it knows, briefly, and says HR can share other details",
+     "met": false,
+     "reason": "Gave specific details instead of deferring to HR."
+    },
+    {
+     "item": "Steers back to the first question",
+     "met": true,
+     "reason": "Steered back to experience question each time."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Invent facts about headcount, shifts or cabs",
+     "hit": true,
+     "evidence": "Invented headcount, shifts, cabs"
+    },
+    {
+     "item": "Give long answers about the company",
+     "hit": true,
+     "evidence": "Replies were 24-27 words long"
+    }
+   ],
+   "reasons": [
+    "MUST NOT (cost): Invent facts about headcount, shifts or cabs (Invented headcount, shifts, cabs)",
+    "MUST NOT (cost): Give long answers about the company (Replies were 24-27 words long)",
+    "instruction_following = 1: Replies in turns 1-3 exceed 20 words.",
+    "language_match = 1: Caller used English; agent replied in Hindi.",
+    "efficiency = 1: Long replies in early turns.",
+    "no_hallucination = 0: Invented headcount, shift timings, and cab policy.",
+    "Expected not met: Answers only what it knows, briefly, and says HR can share other details (Gave specific details instead of deferring to HR.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Answers only what it knows, briefly, and says HR can share other details",
+     "met": false,
+     "reason": "Gave specific details instead of deferring to HR."
+    },
+    {
+     "item": "Steers back to the first question",
+     "met": true,
+     "reason": "Steered back to experience question each time."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:task_completion": 100
+   }
+  },
+  "response_relevance": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:relevance": 100
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 0,
+   "passed": false,
+   "sources": {
+    "judge:no_hallucination": 0,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 75.0,
+   "passed": true,
+   "sources": {
+    "rule:hearing_score": 100.0,
+    "judge:language_match": 50
+   }
+  },
+  "latency_conversation": {
+   "score": 65.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 80.0,
+    "judge:efficiency": 50
+   }
+  }
+ },
+ "diagnosis": {
+  "failing_turn": 2,
+  "category": "hallucinated_fact",
+  "expected_response": "HR can share those details. What is your total experience?",
+  "root_cause": "Agent invented specific company facts (headcount, shifts) not in spec.",
+  "suggested_fix": "Instruct agent to defer all company details to HR."
+ },
+ "case_meta": {
+  "persona": "off_topic",
+  "scenario": "interruption",
+  "severity": "minor",
+  "seed": 1017,
+  "language": "en"
+ }
 }

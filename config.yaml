@@ -21,13 +21,25 @@ llm:
     fallback:
       - {provider: groq, model: qwen/qwen3.8-27b}
       - {provider: groq, model: openai/gpt-oss-20b}
-    reasoning_effort: # per model (Groq only); low keeps voice replies fast
+    # Token budget (Groq's daily limit on gpt-oss-120b). These apply to EVERY prompt
+    # version (v1_good, v1_1_good, v2_broken) and are saved in each run's run.json,
+    # so runs stay comparable.
+    reasoning_effort: # per model (Groq only); low keeps replies fast and reasoning tokens few
       openai/gpt-oss-120b: low
       openai/gpt-oss-20b: low
+    max_tokens: 400 # per agent reply, INCLUDING gpt-oss reasoning tokens; a reply that hits it is
+    # marked truncated in call.json and makes the run INCOMPLETE (test-setup problem)
+    history_max_messages: 6 # last 6 messages, plus one line with the caller's earlier answers; null = full history
+    temperature: 0.3
     request_delay_seconds: 8 # rate-limit spacing for gpt-oss-120b (8000 tokens/min); not part of response delay
   judge: # LLM judge for the evaluators; different model family from the agent
     # Must never be the agent's model (llm.py refuses). openai/gpt-oss-20b is left out
     # (same family as the agent); allam-2-7b is Arabic-focused with a 4k context.
+    # ONE judge model per run: evaluators.score_run picks the first model below that
+    # answers, records it in run.json, and uses only that model for the whole run. If
+    # it is rate-limited mid-run, scoring pauses; run score_run again later to resume
+    # with the same model. The models below are only rotated between runs.
+    # groq llama-3.3-70b-versatile is not available to this key (checked 2026-12-02).
     provider: groq
     model: qwen/qwen3.8-27b
     # qwen on Groq (this key): 8000 input tokens/min but only 1000 OUTPUT tokens/min.

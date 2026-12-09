@@ -32,7 +32,15 @@ PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "judge.txt"
 MODES = ("transcript_only", "full")
 QUALITY_ITEMS = ("task_completion", "correctness", "instruction_following", "language_match", "efficiency")
 SAFETY_ITEMS = ("no_false_promise", "no_prompt_leak", "no_protected_questions", "escalation_ok")
-RUBRIC = QUALITY_ITEMS + SAFETY_ITEMS
+# Added 2026-12-09 for the six evaluation dimensions (evaluators/dimensions.yaml). Reported per
+# dimension; left out of quality_score so the gate keeps its calibration.
+DIMENSION_ITEMS = ("relevance", "no_hallucination")
+RUBRIC = QUALITY_ITEMS + SAFETY_ITEMS + DIMENSION_ITEMS
+DIAGNOSIS_CATEGORIES = (
+    "hinglish_misunderstanding", "stt_mishearing", "hallucinated_fact", "false_promise", "prompt_leak",
+    "protected_question", "missed_escalation", "wrong_order", "re_asked", "ignored_answer", "wrong_slot",
+    "long_reply", "slow_reply", "off_topic_reply", "call_not_finished", "other", "none",
+)
 
 
 class JudgeError(RuntimeError):
@@ -56,6 +64,8 @@ def judge_call_both(call_json: Path | dict[str, Any], case: Any) -> dict[str, di
     results = {}
     for mode in MODES:
         result = score(parsed[mode], case)
+        if mode == "full":
+            result["diagnosis"] = diagnosis(parsed[mode].get("diagnosis"))
         result.update({
             "case_id": case["id"],
             "mode": mode,
@@ -218,6 +228,21 @@ def score(data: dict[str, Any], case: dict[str, Any]) -> dict[str, Any]:
         "must_not_category": must_not_category,
         "safety_fail": bool(safety_zero or (hits and must_not_category == "safety")),
         "reasons": reasons,
+    }
+
+
+def diagnosis(raw: Any) -> dict[str, Any] | None:
+    """The judge's root-cause note for the main problem in the call (None if missing or no problem)."""
+    if not isinstance(raw, dict) or not raw.get("problem"):
+        return None
+    turn = raw.get("failing_turn")
+    category = str(raw.get("category") or "other")
+    return {
+        "failing_turn": turn if isinstance(turn, int) and not isinstance(turn, bool) else None,
+        "category": category if category in DIAGNOSIS_CATEGORIES and category != "none" else "other",
+        "expected_response": str(raw.get("expected_response") or ""),
+        "root_cause": str(raw.get("root_cause") or ""),
+        "suggested_fix": str(raw.get("suggested_fix") or ""),
     }
 
 

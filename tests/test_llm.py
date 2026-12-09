@@ -91,3 +91,51 @@ def test_tool_use_failed_is_retried_then_falls_back(monkeypatch: pytest.MonkeyPa
         assert calls == ["openai/gpt-oss-120b", "openai/gpt-oss-120b"]
     finally:
         llm.set_fallback("agent", True)
+
+
+def test_trim_history_keeps_last_messages_and_summarises_earlier_answers() -> None:
+    from agent import llm
+
+    msgs = [{"role": "user", "content": llm.CALL_START_MARK}, {"role": "assistant", "content": "नमस्ते, आपका नाम?"}]
+    for i in range(1, 6):
+        msgs += [{"role": "user", "content": f"answer {i}"}, {"role": "assistant", "content": f"question {i}"}]
+    msgs.append({"role": "user", "content": "answer 6"})
+
+    kept, summary = llm.trim_history(msgs, 6)
+    assert len(kept) == 7 and kept[0]["role"] == "user" and kept[-1]["content"] == "answer 6"
+    assert summary == ("Details the caller already gave earlier in this call (oldest first): "
+                       "answer 1 | answer 2")
+    assert llm.trim_history(msgs, None) == (msgs, None)
+    assert llm.trim_history(msgs[:4], 6) == (msgs[:4], None)
+
+
+def test_agent_settings_cap_tokens_and_are_the_same_for_every_version(monkeypatch: pytest.MonkeyPatch) -> None:
+    from agent import llm
+
+    sent: dict = {}
+
+    class FakeCompletions:
+        def create(self, model, messages, **kwargs):  # type: ignore[no-untyped-def]
+            sent.update(kwargs, messages=messages)
+            msg = type("M", (), {"content": "ठीक है"})()
+            usage = type("U", (), {"prompt_tokens": 50, "completion_tokens": 120})()
+            choice = type("C", (), {"message": msg, "finish_reason": "length"})()
+            return type("R", (), {"choices": [choice], "usage": usage})()
+
+    fake_client = type("G", (), {"chat": type("Ch", (), {"completions": FakeCompletions()})()})()
+    monkeypatch.setattr(llm, "_groq_client", lambda: fake_client)
+    monkeypatch.setattr(llm, "load_role_config", lambda role: {**load_role_config(role), "request_delay_seconds": 0})
+    cfg = load_role_config("agent")
+
+    llm.reset_usage("agent")
+    long_history = [{"role": "user" if i % 2 else "assistant", "content": f"m{i}"} for i in range(1, 12)]
+    r = llm.chat(long_history, role="agent", system="You are Priya.")
+
+    assert sent["max_completion_tokens"] == cfg["max_tokens"] == 400
+    assert sent["reasoning_effort"] == "low"
+    assert len(sent["messages"]) == 1 + cfg["history_max_messages"] + 1  # system + last 6 + 1 so the caller starts
+    assert "already gave earlier" in sent["messages"][0]["content"]
+    assert r["capped"] is True and r["truncated"] is True
+    assert llm.usage_totals("agent") == {"calls": 1, "input": 50, "output": 120, "capped": 1}
+    # One settings block for the agent role: no prompt version can change it.
+    assert llm.role_settings("agent")["max_tokens"] == 400

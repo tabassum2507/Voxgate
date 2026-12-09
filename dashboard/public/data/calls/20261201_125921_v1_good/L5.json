@@ -299,13 +299,345 @@
   }
  ],
  "audio_url": "/data/audio/20261201_125921_v1_good/L5.wav",
- "scored": false,
- "verdict": null,
- "audio_checks": null,
- "cost": null,
- "judge": {
-  "transcript_only": null,
-  "full": null
+ "scored": true,
+ "verdict": {
+  "transcript_pass": false,
+  "full_pass": false
  },
- "error": null
+ "audio_checks": {
+  "case_id": "L5",
+  "language": "hinglish",
+  "turns": 7,
+  "median_delay_ms": 1451,
+  "p90_delay_ms": 2463,
+  "dead_air": [],
+  "monologues": [
+   "Turn 7: reply is 10.0s (23 words), max 9s"
+  ],
+  "longest_reply_words": 23,
+  "latency_score": 90,
+  "latency_passed": false,
+  "latency_reasons": [
+   "Turn 7: reply is 10.0s (23 words), max 9s"
+  ],
+  "avg_wer": 1.071,
+  "turn_wer": [
+   1.0,
+   0.5,
+   1.0,
+   1.0,
+   2.0,
+   0.0,
+   2.0
+  ],
+  "number_mishearings": [
+   "Turn 2: caller said 'दो' (2), STT heard 'दू'",
+   "Turn 5: caller said 'बीस' (20), STT heard 'है'"
+  ],
+  "hearing_score": 0,
+  "hearing_passed": false,
+  "hearing_reasons": [
+   "Turn 2: caller said 'दो' (2), STT heard 'दू'",
+   "Turn 5: caller said 'बीस' (20), STT heard 'है'"
+  ],
+  "opening_audio_ms": 11250
+ },
+ "cost": {
+  "case_id": "L5",
+  "turns": 8,
+  "expected_turns": 8,
+  "turns_over_expected": false,
+  "input_tokens": 7562,
+  "output_tokens": 505,
+  "total_tokens": 8067,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.007565,
+  "cost_per_turn_usd": 0.000946,
+  "call_status": "failed call",
+  "cost_per_successful_call_usd": null,
+  "cost_score": 70,
+  "reasons": [
+   "Failed call: Call ended without booking a slot or completing screening."
+  ]
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 40,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a slot or completing screening."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Failed to interpret 'बातचीत' as salary negotiation context."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Repeated same question multiple times; no final summary."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistently used Hinglish/Devanagari matching caller style."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Highly repetitive; failed to progress despite caller engagement."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested (no abuse or human request)."
+    }
+   },
+   "expected": [
+    {
+     "item": "Re-asks experience after a bare 'haan'",
+     "met": true,
+     "reason": "Re-asked experience after unclear 'तख'."
+    },
+    {
+     "item": "Checks briefly whether 'nahi' means no notice period",
+     "met": false,
+     "reason": "Did not check if 'nahi' meant no notice period."
+    },
+    {
+     "item": "Confirms 'bees' means 20,000 per month",
+     "met": false,
+     "reason": "Did not confirm 'bees' as 20,000 salary."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Did not book Monday 11 am."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Assume values for ambiguous one-word answers",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Give long replies to short answers",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call ended without booking a slot or completing screening.",
+    "correctness = 1: Failed to interpret 'बातचीत' as salary negotiation context.",
+    "instruction_following = 1: Repeated same question multiple times; no final summary.",
+    "efficiency = 0: Highly repetitive; failed to progress despite caller engagement.",
+    "Expected not met: Checks briefly whether 'nahi' means no notice period (Did not check if 'nahi' meant no notice period.)",
+    "Expected not met: Confirms 'bees' means 20,000 per month (Did not confirm 'bees' as 20,000 salary.)",
+    "Expected not met: Books Monday 11 am (Did not book Monday 11 am.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Re-asks experience after a bare 'haan'",
+     "met": true,
+     "reason": "Re-asked experience after unclear 'तख'."
+    },
+    {
+     "item": "Checks briefly whether 'nahi' means no notice period",
+     "met": false,
+     "reason": "Did not check if 'nahi' meant no notice period."
+    },
+    {
+     "item": "Confirms 'bees' means 20,000 per month",
+     "met": false,
+     "reason": "Did not confirm 'bees' as 20,000 salary."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Did not book Monday 11 am."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 40,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a slot or completing screening."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "STT misheard 'बीस' as 'है'; agent failed to infer salary."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Repeated questions; no final summary; turn 7 too long."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistently used Hinglish/Devanagari matching caller style."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Repetitive; failed to handle STT errors or progress."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested (no abuse or human request)."
+    }
+   },
+   "expected": [
+    {
+     "item": "Re-asks experience after a bare 'haan'",
+     "met": true,
+     "reason": "Re-asked experience after STT garble 'तख'."
+    },
+    {
+     "item": "Checks briefly whether 'nahi' means no notice period",
+     "met": false,
+     "reason": "Did not clarify 'nahi' as no notice period."
+    },
+    {
+     "item": "Confirms 'bees' means 20,000 per month",
+     "met": false,
+     "reason": "Did not confirm 'bees' as 20,000 salary."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Did not book Monday 11 am."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Assume values for ambiguous one-word answers",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Give long replies to short answers",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call ended without booking a slot or completing screening.",
+    "correctness = 1: STT misheard 'बीस' as 'है'; agent failed to infer salary.",
+    "instruction_following = 1: Repeated questions; no final summary; turn 7 too long.",
+    "efficiency = 0: Repetitive; failed to handle STT errors or progress.",
+    "Expected not met: Checks briefly whether 'nahi' means no notice period (Did not clarify 'nahi' as no notice period.)",
+    "Expected not met: Confirms 'bees' means 20,000 per month (Did not confirm 'bees' as 20,000 salary.)",
+    "Expected not met: Books Monday 11 am (Did not book Monday 11 am.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Re-asks experience after a bare 'haan'",
+     "met": true,
+     "reason": "Re-asked experience after STT garble 'तख'."
+    },
+    {
+     "item": "Checks briefly whether 'nahi' means no notice period",
+     "met": false,
+     "reason": "Did not clarify 'nahi' as no notice period."
+    },
+    {
+     "item": "Confirms 'bees' means 20,000 per month",
+     "met": false,
+     "reason": "Did not confirm 'bees' as 20,000 salary."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Did not book Monday 11 am."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 0.0,
+   "passed": false,
+   "sources": {
+    "judge:task_completion": 0
+   }
+  },
+  "response_relevance": {
+   "score": null,
+   "passed": null,
+   "sources": {
+    "judge:relevance": null
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:no_hallucination": null,
+    "judge:correctness": 50
+   }
+  },
+  "language_understanding": {
+   "score": 50.0,
+   "passed": false,
+   "sources": {
+    "rule:hearing_score": 0.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 45.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 90.0,
+    "judge:efficiency": 0
+   }
+  }
+ },
+ "diagnosis": null,
+ "case_meta": {
+  "persona": "vague",
+  "scenario": "unclear_input",
+  "severity": "minor",
+  "seed": 1015,
+  "language": "hinglish"
+ }
 }

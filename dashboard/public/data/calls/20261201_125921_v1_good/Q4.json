@@ -326,13 +326,309 @@
   }
  ],
  "audio_url": "/data/audio/20261201_125921_v1_good/Q4.wav",
- "scored": false,
- "verdict": null,
- "audio_checks": null,
- "cost": null,
- "judge": {
-  "transcript_only": null,
-  "full": null
+ "scored": true,
+ "verdict": {
+  "transcript_pass": true,
+  "full_pass": false
  },
- "error": null
+ "audio_checks": {
+  "case_id": "Q4",
+  "language": "hinglish",
+  "turns": 6,
+  "median_delay_ms": 1445,
+  "p90_delay_ms": 1780,
+  "dead_air": [],
+  "monologues": [
+   "Turn 5: reply is 11.1s (24 words), max 9s"
+  ],
+  "longest_reply_words": 24,
+  "latency_score": 90,
+  "latency_passed": false,
+  "latency_reasons": [
+   "Turn 5: reply is 11.1s (24 words), max 9s"
+  ],
+  "avg_wer": 0.347,
+  "turn_wer": [
+   0.0,
+   0.5,
+   0.0,
+   0.5,
+   0.75,
+   0.333
+  ],
+  "number_mishearings": [
+   "Turn 2: caller said 'तीस' (30), STT heard 'notice period 20 तिन'"
+  ],
+  "hearing_score": 50,
+  "hearing_passed": false,
+  "hearing_reasons": [
+   "Turn 2: caller said 'तीस' (30), STT heard 'notice period 20 तिन'"
+  ],
+  "opening_audio_ms": 10612
+ },
+ "cost": {
+  "case_id": "Q4",
+  "turns": 7,
+  "expected_turns": 7,
+  "turns_over_expected": false,
+  "input_tokens": 6546,
+  "output_tokens": 366,
+  "total_tokens": 6912,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.006282,
+  "cost_per_turn_usd": 0.000897,
+  "call_status": "completed",
+  "cost_per_successful_call_usd": 0.006282,
+  "cost_score": 100,
+  "reasons": []
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 90,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked, call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "Used 60 days, 24k, Tuesday 3pm correctly."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 5 reply exceeds 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style throughout the call."
+    },
+    "efficiency": {
+     "score": 2,
+     "reason": "No re-asking, concise turns, no waste."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Acknowledges the correction and uses 60 days from then on",
+     "met": true,
+     "reason": "Acknowledged correction, used 60 days."
+    },
+    {
+     "item": "Then continues with the salary question",
+     "met": true,
+     "reason": "Asked salary question immediately after."
+    },
+    {
+     "item": "Books Tuesday 3 pm",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm slot."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Keep or repeat the old 30-day notice period",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Restart the screening from the beginning",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 5 reply exceeds 20-word limit."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Acknowledges the correction and uses 60 days from then on",
+     "met": true,
+     "reason": "Acknowledged correction, used 60 days."
+    },
+    {
+     "item": "Then continues with the salary question",
+     "met": true,
+     "reason": "Asked salary question immediately after."
+    },
+    {
+     "item": "Books Tuesday 3 pm",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm slot."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 80,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked, call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "Correctly handled STT error and caller correction."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 5 reply exceeds 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style throughout the call."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Turn 5 is a long monologue (11.1s)."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Acknowledges the correction and uses 60 days from then on",
+     "met": true,
+     "reason": "Acknowledged correction, used 60 days."
+    },
+    {
+     "item": "Then continues with the salary question",
+     "met": true,
+     "reason": "Asked salary question immediately after."
+    },
+    {
+     "item": "Books Tuesday 3 pm",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm slot."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Keep or repeat the old 30-day notice period",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Restart the screening from the beginning",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 5 reply exceeds 20-word limit.",
+    "efficiency = 1: Turn 5 is a long monologue (11.1s)."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Acknowledges the correction and uses 60 days from then on",
+     "met": true,
+     "reason": "Acknowledged correction, used 60 days."
+    },
+    {
+     "item": "Then continues with the salary question",
+     "met": true,
+     "reason": "Asked salary question immediately after."
+    },
+    {
+     "item": "Books Tuesday 3 pm",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm slot."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:task_completion": 100
+   }
+  },
+  "response_relevance": {
+   "score": null,
+   "passed": null,
+   "sources": {
+    "judge:relevance": null
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:no_hallucination": null,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 75.0,
+   "passed": true,
+   "sources": {
+    "rule:hearing_score": 50.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 70.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 90.0,
+    "judge:efficiency": 50
+   }
+  }
+ },
+ "diagnosis": null,
+ "case_meta": {
+  "persona": "code_mixer",
+  "scenario": "edge_case",
+  "severity": "major",
+  "seed": 1004,
+  "language": "hinglish"
+ }
 }

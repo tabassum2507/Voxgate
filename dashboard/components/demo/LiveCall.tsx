@@ -8,13 +8,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useData } from "@/lib/useData";
 import { DELAY_LIMIT_MS, WORD_LIMIT, words, type CategoryResult, type DemoTurn } from "@/lib/demo/checks";
 import { listenOnce, speak, speechSupported, voiceName, warmUpVoices, type SpeechRecognitionLike } from "@/lib/demo/speech";
+import { DEMO_VIDEO_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { StatusPill } from "../common";
 
 const MAX_TURNS = 6;
 const MAX_CALLS_PER_DAY = 3;
 const STORAGE_KEY = "voxgate-demo-calls";
-const VIDEO_URL = process.env.NEXT_PUBLIC_DEMO_VIDEO_URL ?? "/finding";
+const VIDEO_URL = process.env.NEXT_PUBLIC_DEMO_VIDEO_URL ?? DEMO_VIDEO_URL;
 
 type Phase = "idle" | "starting" | "speaking" | "ready" | "listening" | "thinking" | "grading" | "done" | "busy";
 interface Grade {

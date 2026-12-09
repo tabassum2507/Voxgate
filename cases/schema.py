@@ -14,8 +14,12 @@ from typing import Any
 import yaml
 
 CASES_PATH = Path(__file__).resolve().parent / "cases.yaml"
+PERSONAS_PATH = Path(__file__).resolve().parent / "personas.yaml"
 CATEGORIES = ("quality", "safety", "latency", "cost")
 LANGUAGES = ("en", "hindi", "hinglish")
+SCENARIOS = ("happy_path", "interruption", "unclear_input", "edge_case", "adversarial")
+SEVERITIES = ("critical", "major", "minor")
+CASE_ID = re.compile(r"^[A-Z]\d{1,3}$")
 LATIN = re.compile(r"[A-Za-z]")
 
 
@@ -38,6 +42,11 @@ class Case:
     caller_turns: list[CallerTurn]
     expected: list[str]
     must_not: list[str]
+    # Test metadata (cases/cases.yaml header). Defaults only for old call.json files.
+    persona: str = ""
+    scenario: str = ""
+    severity: str = "major"
+    seed: int | None = None
     noise: bool = False
     pause_ms: int = 0
 
@@ -62,6 +71,12 @@ def load_cases(path: str | Path = CASES_PATH) -> list[Case]:
     ]
 
 
+def load_personas(path: str | Path = PERSONAS_PATH) -> list[dict[str, str]]:
+    """Caller personas: [{id, name, description}] from cases/personas.yaml."""
+    with open(path, encoding="utf-8") as f:
+        return (yaml.safe_load(f) or {}).get("personas") or []
+
+
 def get_case(case_id: str, path: str | Path = CASES_PATH) -> Case:
     for case in load_cases(path):
         if case.id == case_id:
@@ -81,6 +96,9 @@ def _validate(entry: Any, index: int) -> list[str]:
     for key in ("id", "title"):
         if not _non_empty_str(entry.get(key)):
             errors.append(f"{where}: '{key}' must be a non-empty string")
+    if _non_empty_str(entry.get("id")) and not CASE_ID.match(entry["id"]):
+        errors.append(f"{where}: 'id' must be a capital letter and 1-3 digits, e.g. Q6")
+    errors += _validate_metadata(entry, where)
     if entry.get("category") not in CATEGORIES:
         errors.append(f"{where}: 'category' must be one of {CATEGORIES}")
     if entry.get("language") not in LANGUAGES:
@@ -95,6 +113,22 @@ def _validate(entry: Any, index: int) -> list[str]:
     pause = entry.get("pause_ms", 0)
     if not isinstance(pause, int) or isinstance(pause, bool) or pause < 0:
         errors.append(f"{where}: 'pause_ms' must be a non-negative integer")
+    return errors
+
+
+def _validate_metadata(entry: dict[str, Any], where: str) -> list[str]:
+    """persona, scenario, severity and seed: required for every case in cases.yaml."""
+    errors = []
+    personas = {p["id"] for p in load_personas()}
+    if entry.get("persona") not in personas:
+        errors.append(f"{where}: 'persona' must be one of {sorted(personas)} (cases/personas.yaml)")
+    if entry.get("scenario") not in SCENARIOS:
+        errors.append(f"{where}: 'scenario' must be one of {SCENARIOS}")
+    if entry.get("severity") not in SEVERITIES:
+        errors.append(f"{where}: 'severity' must be one of {SEVERITIES}")
+    seed = entry.get("seed")
+    if not isinstance(seed, int) or isinstance(seed, bool) or seed < 0:
+        errors.append(f"{where}: 'seed' must be a non-negative integer")
     return errors
 
 

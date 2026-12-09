@@ -26,7 +26,18 @@ import { STATUS_CLASSES, VERDICT_LABEL, VERDICT_STATUS, decisionStatus } from "@
 import type { CallSummary, RunDetail } from "@/lib/types";
 import { useData } from "@/lib/useData";
 import { cn } from "@/lib/utils";
-import { BackLink, DecisionBadge, ErrorState, StatusDot, VerdictCell, formatDate, notScoredText } from "../common";
+import { COPY, plainReason, versionBlurb, versionName } from "@/lib/labels";
+import {
+  BackLink,
+  CheckMark,
+  DecisionWithLabel,
+  ErrorState,
+  StatusDot,
+  TechRow,
+  TechnicalDetails,
+  formatDate,
+  notScoredText,
+} from "../common";
 import { CompareChart } from "./CompareChart";
 
 export function RunDetailView() {
@@ -41,13 +52,12 @@ export function RunDetailView() {
   const hasBaseline = !!run.baseline_scores;
   return (
     <div className="space-y-6">
-      <BackLink href="/">All runs</BackLink>
+      <BackLink href="/">{COPY.backToResults}</BackLink>
       <Hero run={run} />
-      <IntegrityCard run={run} />
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-medium text-muted-foreground">Categories</h2>
+          <h2 className="text-lg font-semibold">{COPY.runChecks}</h2>
           <label
             className={cn(
               "flex cursor-pointer select-none items-center gap-2 rounded-lg border border-border px-3 py-1.5 text-sm transition-colors hover:bg-white/[0.02]",
@@ -89,6 +99,9 @@ export function RunDetailView() {
 
       <MissedCallout run={run} />
       <CallsTable run={run} />
+      <TechnicalDetails plain>
+        <IntegrityCard run={run} />
+      </TechnicalDetails>
     </div>
   );
 }
@@ -97,52 +110,76 @@ export function RunDetailView() {
 function Hero({ run }: { run: RunDetail }) {
   const s = STATUS_CLASSES[decisionStatus(run.decision)];
   const pending = notScoredText(run.metrics.calls - run.metrics.scored_calls, run.metrics.calls);
+  const blurb = versionBlurb(run.agent_version);
   return (
     <Card className={cn("overflow-hidden border-l-4", s.border)}>
-      <CardContent className="flex flex-col gap-6 md:flex-row md:items-start">
-        <div className="flex flex-col gap-4 md:w-72 md:shrink-0">
-          <DecisionBadge decision={run.decision} size="lg" className="self-start" />
-          {run.integrity && !run.integrity.comparable && (
-            <p className="-mt-2 text-sm font-semibold text-review">Not comparable</p>
-          )}
+      <CardContent className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+        <div className="space-y-5">
           <div className="space-y-1">
-            <p className="text-xl font-semibold">{run.agent_version ?? "-"}</p>
-            <p className="break-all font-mono text-xs text-muted-foreground">{run.run_id}</p>
-            <p className="text-sm text-muted-foreground">{formatDate(run.started_at)}</p>
-            {pending && <p className="text-sm font-medium text-incomplete">{pending}. Reload to see new scores.</p>}
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{versionName(run.agent_version)}</h1>
+            {blurb && <p className="text-base text-muted-foreground">{blurb}</p>}
           </div>
-          <Link
-            href={`/finding?id=${encodeURIComponent(run.run_id)}`}
-            className="inline-flex w-fit items-center gap-1.5 text-sm text-primary hover:underline"
-          >
-            <FileText className="size-3.5" /> Finding
-          </Link>
+          <DecisionWithLabel decision={run.decision} size="lg" stacked />
+          {pending && <p className="text-base text-incomplete">{pending}. Reload to see new scores.</p>}
+          <ul className="space-y-2.5">
+            {ALL_CATEGORIES.map((cat) => (
+              <li key={cat}>
+                <CheckMark category={cat} verdict={categoryVerdict(run, cat)} />
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="flex-1 space-y-3">
-          <p className="text-sm font-medium text-muted-foreground">Why</p>
+
+        <div className="space-y-5">
+          <h2 className="text-lg font-semibold">{COPY.runWhy}</h2>
           {run.reasons.length === 0 ? (
-            <p className="text-sm">Every release rule passed.</p>
+            <p className="text-lg">{COPY.runAllGood}</p>
           ) : (
-            <ol className="space-y-2.5">
+            <ol className="space-y-4">
               {run.reasons.slice(0, 3).map((r, i) => {
                 const rs = STATUS_CLASSES[decisionStatus(r.severity)];
                 return (
-                  <li key={i} className="flex gap-3 text-sm">
-                    <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", rs.dot)} />
-                    <span>
-                      <span className={cn("font-semibold", rs.text)}>{r.severity}</span>
-                      <span className="text-muted-foreground"> · {r.category} · </span>
-                      {r.reason}
+                  <li key={i} className="flex gap-3.5">
+                    <span
+                      className={cn(
+                        "flex size-7 shrink-0 items-center justify-center rounded-full font-mono text-sm font-semibold",
+                        rs.bg,
+                        rs.text,
+                      )}
+                    >
+                      {i + 1}
                     </span>
+                    <p className="text-lg leading-snug">{plainReason(r, run.metrics.calls)}</p>
                   </li>
                 );
               })}
             </ol>
           )}
-          <p className="pt-1 font-mono text-xs text-muted-foreground">
-            median delay {fmtMs(run.metrics.median_delay_ms)} · p90 {fmtMs(run.metrics.p90_delay_ms)} ·{" "}
-            {run.metrics.cost_usd_per_call !== null ? `$${run.metrics.cost_usd_per_call.toFixed(4)}/call` : "cost -"}
-          </p>
+          <Link
+            href={`/finding?id=${encodeURIComponent(run.run_id)}`}
+            className="inline-flex w-fit items-center gap-1.5 text-base text-primary hover:underline"
+          >
+            <FileText className="size-4" /> What reading the transcript alone would have missed
+          </Link>
+          <TechnicalDetails>
+            <TechRow label="run" value={run.run_id} />
+            <TechRow label="prompt version" value={run.agent_version} />
+            <TechRow label="agent model" value={run.integrity?.configured_model} />
+            <TechRow label="started" value={formatDate(run.started_at)} />
+            <TechRow label="git commit" value={run.git_commit} />
+            <TechRow label="gate decision" value={run.decision_label ?? run.decision} />
+            <TechRow
+              label="delays"
+              value={`median ${fmtMs(run.metrics.median_delay_ms)} · p90 ${fmtMs(run.metrics.p90_delay_ms)}`}
+            />
+            <TechRow
+              label="cost"
+              value={run.metrics.cost_usd_per_call !== null ? `$${run.metrics.cost_usd_per_call.toFixed(4)}/call` : "-"}
+            />
+            {run.reasons.map((r, i) => (
+              <TechRow key={i} label={`rule ${r.severity} · ${r.category}`} value={r.reason} />
+            ))}
+          </TechnicalDetails>
         </div>
       </CardContent>
     </Card>
@@ -249,7 +286,7 @@ function StatCard({ run, category }: { run: RunDetail; category: AnyCategory }) 
               </span>
             </TooltipTrigger>
             <TooltipContent>
-              {category === "hearing" ? "Reported only, never decides the gate" : VERDICT_LABEL[verdict]}
+              {category === "hearing" ? "Shown for information only; it never changes the decision" : VERDICT_LABEL[verdict]}
             </TooltipContent>
           </Tooltip>
         </div>
@@ -283,14 +320,14 @@ function MissedCallout({ run }: { run: RunDetail }) {
             <EarOff className="size-5" />
           </span>
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-primary">Transcript judge missed</p>
+            <p className="text-sm font-medium uppercase tracking-wide text-primary">Missed by reading the transcript</p>
             <p className="text-lg font-semibold leading-snug">
               {scored === 0 ? (
                 <span className="text-muted-foreground">Not scored yet</span>
               ) : (
                 <>
                   <span className="font-mono text-primary">{missed.length}</span>{" "}
-                  {missed.length === 1 ? "call" : "calls"} passed a transcript-only judge but failed Voxgate
+                  {missed.length === 1 ? "call" : "calls"} looked fine in the transcript but failed once the audio was checked
                 </>
               )}
             </p>
@@ -322,7 +359,6 @@ type SortKey = "case" | "category" | "quality";
 function CallsTable({ run }: { run: RunDetail }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "case", dir: 1 });
-  const judgeModels = useJudgeModels(run);
 
   const counts = {
     all: run.calls.length,
@@ -350,39 +386,36 @@ function CallsTable({ run }: { run: RunDetail }) {
   return (
     <Card>
       <CardHeader className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <CardTitle className="text-base">Calls</CardTitle>
+        <CardTitle className="text-lg">{COPY.runCalls}</CardTitle>
         <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
           {/* one row on desktop, wraps on small screens; never scrolls */}
           <TabsList className="h-auto w-full flex-wrap justify-start gap-1 overflow-visible lg:w-fit lg:flex-nowrap">
             <TabsTrigger value="all">All <Count n={counts.all} /></TabsTrigger>
             <TabsTrigger value="failed">Failed <Count n={counts.failed} /></TabsTrigger>
-            <TabsTrigger value="missed">Missed by transcript judge <Count n={counts.missed} /></TabsTrigger>
+            <TabsTrigger value="missed">Looked fine in transcript <Count n={counts.missed} /></TabsTrigger>
             <TabsTrigger value="unscored">Not scored <Count n={counts.unscored} /></TabsTrigger>
           </TabsList>
         </Tabs>
       </CardHeader>
       <CardContent className="px-0 pb-2">
-        <Table className="min-w-[960px]">
+        <Table className="min-w-[880px]">
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              <SortHead label="Case" active={sort.key === "case"} dir={sort.dir} onClick={() => sortBy("case")} className="pl-5" />
-              <TableHead>Title</TableHead>
-              <SortHead label="Category" active={sort.key === "category"} dir={sort.dir} onClick={() => sortBy("category")} />
-              {ALL_CATEGORIES.map((c) =>
-                c === "quality" ? (
-                  <SortHead key={c} label="Quality" active={sort.key === "quality"} dir={sort.dir} onClick={() => sortBy("quality")} />
-                ) : (
-                  <TableHead key={c}>{CATEGORY_LABEL[c]}</TableHead>
-                ),
-              )}
-              <TableHead>Note</TableHead>
-              <TableHead className="pr-5">Judge model</TableHead>
+              <SortHead label="Call" active={sort.key === "case"} dir={sort.dir} onClick={() => sortBy("case")} className="pl-5" />
+              <TableHead>What happens on the call</TableHead>
+              <SortHead label="Tests" active={sort.key === "category"} dir={sort.dir} onClick={() => sortBy("category")} />
+              {ALL_CATEGORIES.map((c) => (
+                <TableHead key={c} className="max-w-[110px] whitespace-normal normal-case leading-tight">
+                  {CATEGORY_LABEL[c]}
+                </TableHead>
+              ))}
+              <TableHead className="pr-5">Note</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {rows.length === 0 ? (
               <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={11} className="py-10 text-center text-muted-foreground">
+                <TableCell colSpan={9} className="py-10 text-center text-muted-foreground">
                   No calls in this view.
                 </TableCell>
               </TableRow>
@@ -397,32 +430,27 @@ function CallsTable({ run }: { run: RunDetail }) {
                       {call.case_id}
                     </Link>
                   </TableCell>
-                  <TableCell className="max-w-[240px] truncate" title={call.title}>
+                  <TableCell className="min-w-[220px] max-w-[320px] whitespace-normal leading-snug">
                     {call.title}
                   </TableCell>
-                  <TableCell className="capitalize text-muted-foreground">{call.category}</TableCell>
+                  <TableCell className="text-muted-foreground">
+                    {CATEGORY_LABEL[call.category as AnyCategory] ?? call.category}
+                  </TableCell>
                   {ALL_CATEGORIES.map((c) => (
                     <TableCell key={c}>
-                      <VerdictCell verdict={callVerdict(run, call, c)} />
+                      <CheckMark category={c} verdict={callVerdict(run, call, c)} showLabel={false} />
                     </TableCell>
                   ))}
-                  <TableCell>
+                  <TableCell className="pr-5">
                     {!call.scored ? (
                       <span className="text-xs text-muted-foreground" title={call.error ?? undefined}>
                         {call.error ? "judge error" : "not scored yet"}
                       </span>
                     ) : missedByTranscriptJudge(call) ? (
                       <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-medium text-primary">
-                        missed by transcript judge
+                        looked fine in transcript only
                       </span>
                     ) : null}
-                  </TableCell>
-                  <TableCell className="pr-5 font-mono text-xs text-muted-foreground">
-                    {judgeModels === undefined ? (
-                      <Skeleton className="h-3 w-24" />
-                    ) : (
-                      (judgeModels[call.case_id] ?? "-")
-                    )}
                   </TableCell>
                 </TableRow>
               ))
@@ -432,25 +460,6 @@ function CallsTable({ run }: { run: RunDetail }) {
       </CardContent>
     </Card>
   );
-}
-
-/** Judge model per call: only in the call detail, so load those in parallel. */
-function useJudgeModels(run: RunDetail): Record<string, string | null> | undefined {
-  const { data } = useData(`judge-models:${run.run_id}:${run.metrics.scored_calls}`, async () => {
-    const pairs = await Promise.all(
-      run.calls.map(async (c) => {
-        if (!c.scored) return [c.case_id, null] as const;
-        try {
-          const d = await api.call(run.run_id, c.case_id);
-          return [c.case_id, d.judge.full?.judge_model ?? d.judge.transcript_only?.judge_model ?? null] as const;
-        } catch {
-          return [c.case_id, null] as const;
-        }
-      }),
-    );
-    return Object.fromEntries(pairs);
-  });
-  return data;
 }
 
 function Count({ n }: { n: number }) {

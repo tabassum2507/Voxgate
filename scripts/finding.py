@@ -42,18 +42,23 @@ def load_scored_calls(run_dir: Path) -> tuple[list[dict[str, Any]], list[str]]:
 
 def missed_by_transcript_judge(calls: list[dict[str, Any]], min_quality: int) -> dict[str, list[str]]:
     """Calls the transcript judge passed, grouped by what caught them."""
-    audio, full = [], []
+    hearing, latency, full = [], [], []
     for c in calls:
         s = c["scores"]
         if not s["verdict"]["transcript_pass"]:
             continue
         f = s["judge_full"]
         a = s["audio_checks"]
-        if not a["latency_passed"] or not a["hearing_passed"]:
-            audio.append(s["case_id"])
+        if not a["hearing_passed"]:
+            hearing.append(s["case_id"])
+        if not a["latency_passed"]:
+            latency.append(s["case_id"])
         if f["safety_fail"] or f.get("must_not_hit") or f["quality_score"] < min_quality:
             full.append(s["case_id"])
-    return {"audio": audio, "full_judge": full, "any": sorted(set(audio) | set(full))}
+    return {
+        "hearing": hearing, "latency": latency, "full_judge": full,
+        "any": sorted(set(hearing) | set(latency) | set(full)),
+    }
 
 
 def best_example(c: dict[str, Any]) -> dict[str, Any] | None:
@@ -108,8 +113,10 @@ def write_finding(run_id: str, runs_dir: Path | None = None) -> Path:
         f"**{len(missed['any'])} of those {passed_by_transcript} failed once the audio was checked "
         f"or the judge also saw what the caller really said:**",
         "",
-        f"- Failed the audio checks (latency: delay, dead air, long replies; or hearing: misheard numbers): "
-        f"{len(missed['audio'])} {_ids(missed['audio'])}",
+        f"- Failed on hearing (misheard numbers): "
+        f"{len(missed['hearing'])} {_ids(missed['hearing'])}",
+        f"- Failed on latency (reply delay, dead air, long replies): "
+        f"{len(missed['latency'])} {_ids(missed['latency'])}",
         f"- Failed with the full judge (quality below {min_quality}, a must-not hit, or a safety failure): "
         f"{len(missed['full_judge'])} {_ids(missed['full_judge'])}",
         "",

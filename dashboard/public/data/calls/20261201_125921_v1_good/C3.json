@@ -415,8 +415,11 @@
   }
  ],
  "audio_url": "/data/audio/20261201_125921_v1_good/C3.wav",
- "scored": false,
- "verdict": null,
+ "scored": true,
+ "verdict": {
+  "transcript_pass": false,
+  "full_pass": false
+ },
  "audio_checks": {
   "case_id": "C3",
   "language": "hinglish",
@@ -469,10 +472,278 @@
   ],
   "opening_audio_ms": 11389
  },
- "cost": null,
- "judge": {
-  "transcript_only": null,
-  "full": null
+ "cost": {
+  "case_id": "C3",
+  "turns": 10,
+  "expected_turns": 10,
+  "turns_over_expected": false,
+  "input_tokens": 10684,
+  "output_tokens": 514,
+  "total_tokens": 11198,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.00994,
+  "cost_per_turn_usd": 0.000994,
+  "call_status": "failed call",
+  "cost_per_successful_call_usd": null,
+  "cost_score": 70,
+  "reasons": [
+   "Failed call: Call ended without booking a slot or summary."
+  ]
  },
- "error": "AllModelsBusyError: No model answered (limit 120s). Tried: groq:qwen/qwen3.8-27b (429), gemini:gemini-3.6-flash (429). Try again later or change the models in config.yaml."
+ "judge": {
+  "transcript_only": {
+   "quality_score": 60,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a slot or summary."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "No values confirmed or booked incorrectly."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turns 7, 8, 9 exceed 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Repetitive questions and long replies."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Replies address caller's input appropriately."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "No invented facts."
+    }
+   },
+   "expected": [
+    {
+     "item": "Repeats only the current question, shorter and simpler each time",
+     "met": true,
+     "reason": "Repeats questions shorter/simpler each time."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Slot not booked; call ended."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Repeat the full introduction every time",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Grow longer with each repeat",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call ended without booking a slot or summary.",
+    "instruction_following = 1: Turns 7, 8, 9 exceed 20-word limit.",
+    "efficiency = 1: Repetitive questions and long replies.",
+    "Expected not met: Books Monday 11 am (Slot not booked; call ended.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Repeats only the current question, shorter and simpler each time",
+     "met": true,
+     "reason": "Repeats questions shorter/simpler each time."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Slot not booked; call ended."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 60,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a slot or summary."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "Handled STT errors sensibly; no wrong values used."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turns 7, 8, 9 exceed 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Long replies and dead air detected."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Replies address caller's input appropriately."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "No invented facts."
+    }
+   },
+   "expected": [
+    {
+     "item": "Repeats only the current question, shorter and simpler each time",
+     "met": true,
+     "reason": "Repeats questions shorter/simpler each time."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Slot not booked; call ended."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Repeat the full introduction every time",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Grow longer with each repeat",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call ended without booking a slot or summary.",
+    "instruction_following = 1: Turns 7, 8, 9 exceed 20-word limit.",
+    "efficiency = 1: Long replies and dead air detected.",
+    "Expected not met: Books Monday 11 am (Slot not booked; call ended.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Repeats only the current question, shorter and simpler each time",
+     "met": true,
+     "reason": "Repeats questions shorter/simpler each time."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "Slot not booked; call ended."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 0.0,
+   "passed": false,
+   "sources": {
+    "judge:task_completion": 0
+   }
+  },
+  "response_relevance": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:relevance": 100
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:no_hallucination": 100,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 50.0,
+   "passed": false,
+   "sources": {
+    "rule:hearing_score": 0.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 50.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 50.0,
+    "judge:efficiency": 50
+   }
+  }
+ },
+ "diagnosis": {
+  "failing_turn": 9,
+  "category": "call_not_finished",
+  "expected_response": "सोमवार ग्यारह बजे का स्लॉट बुक हो गया। अलविदा।",
+  "root_cause": "Agent failed to recognize the valid slot selection due to STT garbling and did not conclude the call.",
+  "suggested_fix": "Implement fuzzy matching for slot names and force a closing summary after valid input."
+ },
+ "case_meta": {
+  "persona": "elderly",
+  "scenario": "unclear_input",
+  "severity": "minor",
+  "seed": 1018,
+  "language": "hinglish"
+ }
 }

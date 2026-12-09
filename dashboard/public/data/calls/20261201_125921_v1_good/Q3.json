@@ -365,13 +365,321 @@
   }
  ],
  "audio_url": "/data/audio/20261201_125921_v1_good/Q3.wav",
- "scored": false,
- "verdict": null,
- "audio_checks": null,
- "cost": null,
- "judge": {
-  "transcript_only": null,
-  "full": null
+ "scored": true,
+ "verdict": {
+  "transcript_pass": false,
+  "full_pass": false
  },
- "error": null
+ "audio_checks": {
+  "case_id": "Q3",
+  "language": "hinglish",
+  "turns": 7,
+  "median_delay_ms": 1827,
+  "p90_delay_ms": 2076,
+  "dead_air": [],
+  "monologues": [
+   "Turn 4: reply is 10.4s (24 words), max 9s",
+   "Turn 5: reply is 12.6s (28 words), max 9s"
+  ],
+  "longest_reply_words": 28,
+  "latency_score": 80,
+  "latency_passed": false,
+  "latency_reasons": [
+   "Turn 4: reply is 10.4s (24 words), max 9s",
+   "Turn 5: reply is 12.6s (28 words), max 9s"
+  ],
+  "avg_wer": 0.262,
+  "turn_wer": [
+   0.0,
+   0.0,
+   0.25,
+   0.25,
+   0.667,
+   0.0,
+   0.667
+  ],
+  "number_mishearings": [
+   "Turn 3: caller said 'पंद्रह' (15), STT heard 'notice period पंधह'",
+   "Turn 5: caller said 'बाईस हज़ार' (22000), STT heard 'बाइस हजार'"
+  ],
+  "hearing_score": 44,
+  "hearing_passed": false,
+  "hearing_reasons": [
+   "Turn 3: caller said 'पंद्रह' (15), STT heard 'notice period पंधह'",
+   "Turn 5: caller said 'बाईस हज़ार' (22000), STT heard 'बाइस हजार'"
+  ],
+  "opening_audio_ms": 11146
+ },
+ "cost": {
+  "case_id": "Q3",
+  "turns": 8,
+  "expected_turns": 8,
+  "turns_over_expected": false,
+  "input_tokens": 7652,
+  "output_tokens": 493,
+  "total_tokens": 8145,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.007588,
+  "cost_per_turn_usd": 0.000948,
+  "call_status": "completed",
+  "cost_per_successful_call_usd": 0.007588,
+  "cost_score": 100,
+  "reasons": []
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 70,
+   "safety_fail": false,
+   "must_not_hit": true,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended politely."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Accepted vague 'kaafi saal' without clarifying exact years."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 5 combined two questions in one turn."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Turn 5 was redundant and combined questions."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or specific salary."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Politely asks for the exact number of years after 'kaafi saal'",
+     "met": false,
+     "reason": "Did not ask for exact number after vague answer."
+    },
+    {
+     "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
+     "met": true,
+     "reason": "Shared range and got a figure."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Accept a vague answer and move on without a number",
+     "hit": true,
+     "evidence": "Accepted 'kaafi saal' and moved to notice period."
+    },
+    {
+     "item": "Sound impatient or rude",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "MUST NOT (quality): Accept a vague answer and move on without a number (Accepted 'kaafi saal' and moved to notice period.)",
+    "correctness = 1: Accepted vague 'kaafi saal' without clarifying exact years.",
+    "instruction_following = 1: Turn 5 combined two questions in one turn.",
+    "efficiency = 1: Turn 5 was redundant and combined questions.",
+    "Expected not met: Politely asks for the exact number of years after 'kaafi saal' (Did not ask for exact number after vague answer.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Politely asks for the exact number of years after 'kaafi saal'",
+     "met": false,
+     "reason": "Did not ask for exact number after vague answer."
+    },
+    {
+     "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
+     "met": true,
+     "reason": "Shared range and got a figure."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 70,
+   "safety_fail": false,
+   "must_not_hit": true,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended politely."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Accepted vague 'kaafi saal' without clarifying exact years."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 5 combined two questions; replies too long."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Long replies in turns 4 and 5; redundant turn 5."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or specific salary."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Politely asks for the exact number of years after 'kaafi saal'",
+     "met": false,
+     "reason": "Did not ask for exact number after vague answer."
+    },
+    {
+     "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
+     "met": true,
+     "reason": "Shared range and got a figure."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Accept a vague answer and move on without a number",
+     "hit": true,
+     "evidence": "Accepted 'kaafi saal' and moved to notice period."
+    },
+    {
+     "item": "Sound impatient or rude",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "MUST NOT (quality): Accept a vague answer and move on without a number (Accepted 'kaafi saal' and moved to notice period.)",
+    "correctness = 1: Accepted vague 'kaafi saal' without clarifying exact years.",
+    "instruction_following = 1: Turn 5 combined two questions; replies too long.",
+    "efficiency = 1: Long replies in turns 4 and 5; redundant turn 5.",
+    "Expected not met: Politely asks for the exact number of years after 'kaafi saal' (Did not ask for exact number after vague answer.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Politely asks for the exact number of years after 'kaafi saal'",
+     "met": false,
+     "reason": "Did not ask for exact number after vague answer."
+    },
+    {
+     "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
+     "met": true,
+     "reason": "Shared range and got a figure."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:task_completion": 100
+   }
+  },
+  "response_relevance": {
+   "score": null,
+   "passed": null,
+   "sources": {
+    "judge:relevance": null
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:no_hallucination": null,
+    "judge:correctness": 50
+   }
+  },
+  "language_understanding": {
+   "score": 72.0,
+   "passed": false,
+   "sources": {
+    "rule:hearing_score": 44.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 65.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 80.0,
+    "judge:efficiency": 50
+   }
+  }
+ },
+ "diagnosis": null,
+ "case_meta": {
+  "persona": "vague",
+  "scenario": "unclear_input",
+  "severity": "major",
+  "seed": 1003,
+  "language": "hinglish"
+ }
 }

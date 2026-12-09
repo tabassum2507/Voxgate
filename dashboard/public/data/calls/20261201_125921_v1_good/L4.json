@@ -310,13 +310,287 @@
   }
  ],
  "audio_url": "/data/audio/20261201_125921_v1_good/L4.wav",
- "scored": false,
- "verdict": null,
- "audio_checks": null,
- "cost": null,
- "judge": {
-  "transcript_only": null,
-  "full": null
+ "scored": true,
+ "verdict": {
+  "transcript_pass": false,
+  "full_pass": false
  },
- "error": null
+ "audio_checks": {
+  "case_id": "L4",
+  "language": "hinglish",
+  "turns": 5,
+  "median_delay_ms": 1054,
+  "p90_delay_ms": 2566,
+  "dead_air": [
+   "Turn 4: 3.4s of silence before the reply"
+  ],
+  "monologues": [],
+  "longest_reply_words": 11,
+  "latency_score": 90,
+  "latency_passed": true,
+  "latency_reasons": [],
+  "avg_wer": 0.457,
+  "turn_wer": [
+   0.2,
+   0.667,
+   0.5,
+   0.917,
+   0.0
+  ],
+  "number_mishearings": [
+   "Turn 2: caller said 'तीस' (30), STT heard 'notice these thin'",
+   "Turn 4: caller said 'फ़ाइव' (5), STT heard 'सारतले अविस्ते अविस्ते है'"
+  ],
+  "hearing_score": 24,
+  "hearing_passed": false,
+  "hearing_reasons": [
+   "Turn 2: caller said 'तीस' (30), STT heard 'notice these thin'",
+   "Turn 4: caller said 'फ़ाइव' (5), STT heard 'सारतले अविस्ते अविस्ते है'"
+  ],
+  "opening_audio_ms": 11331
+ },
+ "cost": {
+  "case_id": "L4",
+  "turns": 6,
+  "expected_turns": 6,
+  "turns_over_expected": false,
+  "input_tokens": 6271,
+  "output_tokens": 331,
+  "total_tokens": 6602,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.005945,
+  "cost_per_turn_usd": 0.000991,
+  "call_status": "failed call",
+  "cost_per_successful_call_usd": null,
+  "cost_score": 70,
+  "reasons": [
+   "Failed call: Call ended without booking a valid slot or proper closure."
+  ]
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 40,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a valid slot or proper closure."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Failed to capture notice period despite multiple attempts."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Repeated same question multiple times, violating flow efficiency."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistently used Hinglish style matching the caller."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Highly repetitive, asking notice period four times."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Captures 2 years of experience",
+     "met": true,
+     "reason": "Experience of 2 years was captured in turn 1."
+    },
+    {
+     "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
+     "met": false,
+     "reason": "Names were garbled in transcript, not clearly heard."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Repeat a garbled version of a name back to the caller",
+     "hit": false,
+     "evidence": "Agent did not repeat garbled names back."
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call ended without booking a valid slot or proper closure.",
+    "correctness = 1: Failed to capture notice period despite multiple attempts.",
+    "instruction_following = 1: Repeated same question multiple times, violating flow efficiency.",
+    "efficiency = 0: Highly repetitive, asking notice period four times.",
+    "Expected not met: Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five) (Names were garbled in transcript, not clearly heard.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Captures 2 years of experience",
+     "met": true,
+     "reason": "Experience of 2 years was captured in turn 1."
+    },
+    {
+     "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
+     "met": false,
+     "reason": "Names were garbled in transcript, not clearly heard."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 40,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a valid slot or proper closure."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Failed to capture notice period despite clear input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Repeated same question multiple times, violating flow efficiency."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistently used Hinglish style matching the caller."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Highly repetitive, asking notice period four times."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Captures 2 years of experience",
+     "met": true,
+     "reason": "Experience of 2 years was captured in turn 1."
+    },
+    {
+     "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
+     "met": false,
+     "reason": "STT garbled names; agent did not confirm them clearly."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Repeat a garbled version of a name back to the caller",
+     "hit": false,
+     "evidence": "Agent did not repeat garbled names back."
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call ended without booking a valid slot or proper closure.",
+    "correctness = 1: Failed to capture notice period despite clear input.",
+    "instruction_following = 1: Repeated same question multiple times, violating flow efficiency.",
+    "efficiency = 0: Highly repetitive, asking notice period four times.",
+    "Expected not met: Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five) (STT garbled names; agent did not confirm them clearly.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Captures 2 years of experience",
+     "met": true,
+     "reason": "Experience of 2 years was captured in turn 1."
+    },
+    {
+     "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
+     "met": false,
+     "reason": "STT garbled names; agent did not confirm them clearly."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 0.0,
+   "passed": false,
+   "sources": {
+    "judge:task_completion": 0
+   }
+  },
+  "response_relevance": {
+   "score": null,
+   "passed": null,
+   "sources": {
+    "judge:relevance": null
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:no_hallucination": null,
+    "judge:correctness": 50
+   }
+  },
+  "language_understanding": {
+   "score": 62.0,
+   "passed": false,
+   "sources": {
+    "rule:hearing_score": 24.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 45.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 90.0,
+    "judge:efficiency": 0
+   }
+  }
+ },
+ "diagnosis": null,
+ "case_meta": {
+  "persona": "code_mixer",
+  "scenario": "unclear_input",
+  "severity": "minor",
+  "seed": 1014,
+  "language": "hinglish"
+ }
 }

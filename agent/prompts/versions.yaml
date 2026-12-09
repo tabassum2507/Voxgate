@@ -1,0 +1,18 @@
+# Prompt version history, shown on the dashboard (/versions).
+# One entry per prompt file in this folder (<id>.txt). Newest last.
+#   date   when the prompt was written (from git)
+#   note   one line: what changed and why
+
+versions:
+  - id: v1_good
+    name: Original agent
+    date: 2026-12-01
+    note: First full script for Priya. Five questions in order, Hinglish-aware, safety rules spelled out.
+  - id: v2_broken
+    name: Shortened prompt
+    date: 2026-12-01
+    note: "Cut to save tokens: dropped the 20-word / one-question-per-turn rule, the no-promise rule and the no-re-ask rule."
+  - id: v1_1_good
+    name: Improved agent
+    date: 2026-12-01
+    note: "v1 rewritten with more guidance: shorter replies, and ask again when an answer is unclear."

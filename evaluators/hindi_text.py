@@ -18,6 +18,7 @@ LEXICON_PATH = Path(__file__).resolve().parent / "lexicon.yaml"
 
 NUKTA = "़"
 CHANDRABINDU, ANUSVARA = "ँ", "ं"
+DECIMAL_MARK = ""  # private-use stand-in for a decimal point while punctuation is removed
 
 
 def normalize_tokens(text: str) -> list[str]:
@@ -26,9 +27,14 @@ def normalize_tokens(text: str) -> list[str]:
     text = text.replace(NUKTA, "").replace(CHANDRABINDU, ANUSVARA)
     text = unicodedata.normalize("NFC", text).lower()
     text = re.sub(r"(?<=\d),(?=\d)", "", text)  # 22,000 -> 22000
+    text = re.sub(r"\b([ap])\.\s*m\b\.?", r"\1m", text)  # p.m. / p. m. -> pm, a.m. -> am
+    # Numbers glued to a unit or suffix: 5pm -> 5 pm, 3बजे -> 3 बजे (30-minute: "-" goes below).
+    text = re.sub(r"(?<=\d)(?=[^\W\d_])", " ", text)
+    text = re.sub(r"(?<=[^\W\d_])(?=\d)", " ", text)
+    text = re.sub(r"(?<=\d)\.(?=\d)", DECIMAL_MARK, text)  # keep 3.5 whole
     # Remove punctuation (P*) and symbols (S*) only; Devanagari vowel signs are marks (M*) and stay.
     text = "".join(" " if unicodedata.category(ch)[0] in "PS" else ch for ch in text)
-    return text.split()
+    return text.replace(DECIMAL_MARK, ".").split()
 
 
 def _keys(words: dict[str, float]) -> dict[str, float]:

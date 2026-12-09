@@ -1,18 +1,14 @@
 // Read-only views over the API data. No scoring happens here: everything is
 // derived from the gate result (reasons, failing_cases) and saved scores.
+import { CHECK_LABEL } from "./labels";
 import type { Verdict } from "./status";
 import { CATEGORIES, type CallSummary, type RunDetail, type RunListItem } from "./types";
 
 export const ALL_CATEGORIES = [...CATEGORIES, "hearing"] as const;
 export type AnyCategory = (typeof ALL_CATEGORIES)[number];
 
-export const CATEGORY_LABEL: Record<AnyCategory, string> = {
-  quality: "Quality",
-  safety: "Safety",
-  latency: "Latency",
-  cost: "Cost",
-  hearing: "Hearing",
-};
+/** Visitor-facing check names live in lib/labels.ts. */
+export const CATEGORY_LABEL: Record<AnyCategory, string> = CHECK_LABEL;
 
 /** Run-level verdict per category, from the gate's reasons (hearing is reported only). */
 export function categoryVerdict(run: RunDetail, cat: AnyCategory): Verdict {
@@ -98,4 +94,50 @@ export function parseFindingStats(md: string): FindingStats {
     agreementTranscript: pick(/Transcript-only judge: agrees on ([\d.]+)%/),
     agreementFull: pick(/Full judge \+ audio checks: agrees on ([\d.]+)%/),
   };
+}
+
+/** The headline example in finding.md ("### 1. C1: title (turn 4)" + its bullet lines). */
+export interface FindingExample {
+  caseId: string;
+  title: string;
+  turn: number;
+  said: string;
+  heard: string;
+  why: string;
+}
+
+export function parseFindingExample(md: string): FindingExample | null {
+  const lines = md.split("\n");
+  const start = lines.findIndex((l) => l.startsWith("### 1. "));
+  if (start < 0) return null;
+  const head = lines[start].match(/^### 1\. (\S+): (.+) \(turn (\d+)\)$/);
+  if (!head) return null;
+  const body: string[] = [];
+  for (const l of lines.slice(start + 1)) {
+    if (l.startsWith("#")) break;
+    body.push(l);
+  }
+  const field = (label: string) => {
+    const prefix = `- **${label}:** `;
+    return body.find((l) => l.startsWith(prefix))?.slice(prefix.length).trim() ?? "";
+  };
+  return {
+    caseId: head[1],
+    title: head[2],
+    turn: Number(head[3]),
+    said: field("Caller said"),
+    heard: field("Speech-to-text heard"),
+    why: field("Why it is a failure"),
+  };
+}
+
+/** Case ids from the "- Failed on hearing ..." and "- Failed on latency ..." lines of finding.md. */
+export function findingAudioFailures(md: string): string[] | null {
+  const lines = md.split("\n").filter((l) => /^- Failed on (hearing|latency)\b/.test(l));
+  if (lines.length === 0) return null;
+  const ids = lines.flatMap((l) => {
+    const inside = l.match(/\(([^()]*)\)\s*$/)?.[1] ?? "";
+    return inside.split(",").map((s) => s.trim()).filter((s) => /^[A-Z]\d+$/.test(s));
+  });
+  return [...new Set(ids)].sort();
 }

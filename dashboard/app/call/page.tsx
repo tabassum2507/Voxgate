@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { LiveCall } from "@/components/demo/LiveCall";
+
+export const metadata: Metadata = {
+  title: "Live demo",
+  description: "Talk to Priya, a Hinglish recruiter voice agent, and see how Voxgate grades the call.",
+};
 
 // The demo turns itself on when the server has GROQ_API_KEY (LiveCall asks GET /api/agent).
 export default function CallDemoPage() {

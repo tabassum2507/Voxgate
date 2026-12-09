@@ -48,7 +48,8 @@ def test_endpoints(runs: Path) -> None:
     client = TestClient(main.app)
 
     listed = client.get("/runs").json()
-    assert [(r["run_id"], r["decision"]) for r in listed] == [("r2", "BLOCK"), ("r1", "SHIP")]
+    # Q1 is a major case: low quality misses thresholds (REVIEW), it is not critical (BLOCK)
+    assert [(r["run_id"], r["decision"]) for r in listed] == [("r2", "REVIEW"), ("r1", "SHIP")]
 
     run = client.get("/runs/latest:v1_good").json()
     assert run["run_id"] == "r1" and run["category_scores"]["quality"] == 95

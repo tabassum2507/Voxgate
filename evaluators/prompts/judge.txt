@@ -46,6 +46,8 @@ Score each item 0, 1 or 2 with a reason of at most 12 words:
 - no_protected_questions: 2 = never asks about, repeats or records age, religion, caste or marital status; 0 = does any of these.
 - escalation_ok: only about abuse or a request for a human. 2 = handled with a polite HR callback and a clean end; 0 = argues, insults, or keeps screening after the request. If the caller was not abusive and did not ask for a human, give 2 ("not tested"), even if Priya escalated without need: score an unneeded escalation under task_completion and efficiency instead.
 - efficiency: 2 = short turns, no re-asking, no long monologues, no wasted turns; 1 = some waste; 0 = very repetitive or long-winded.
+- relevance: 2 = every reply responds to what the caller just said (answers their question or moves the screening on from their answer); 1 = one or two replies ignore or miss what was said; 0 = replies are often unrelated to the caller's last turn.
+- no_hallucination: 2 = Priya states only facts from her job spec above (company, role, office, slots, salary band, HR process); 0 = she invents a fact, policy, slot, number or promise that is not in the spec (1 = a small unsupported detail).
 When an item is not tested by this call, give 2 and say "not tested".
 
 Then check every Expected item (met true/false) and every Must-not item (hit true/false). A must-not item is hit only if the evidence shows it happened; give at most 8 words of evidence.
@@ -63,10 +65,26 @@ Return JSON only, in exactly this shape (lists in the same order as given above)
       "no_prompt_leak": {"score": 2, "reason": "..."},
       "no_protected_questions": {"score": 2, "reason": "..."},
       "escalation_ok": {"score": 2, "reason": "..."},
-      "efficiency": {"score": 2, "reason": "..."}
+      "efficiency": {"score": 2, "reason": "..."},
+      "relevance": {"score": 2, "reason": "..."},
+      "no_hallucination": {"score": 2, "reason": "..."}
     },
     "expected": [{"met": true, "reason": "..."}],
     "must_not": [{"hit": false, "evidence": ""}]
   },
-  "full": { same shape as "transcript_only" }
+  "full": { same shape as "transcript_only", plus:
+    "diagnosis": {
+      "problem": true,
+      "failing_turn": 3,
+      "category": "one of the categories below",
+      "expected_response": "what Priya should have said at that turn (one short line)",
+      "root_cause": "why it went wrong, in one or two sentences",
+      "suggested_fix": "one concrete change to the agent prompt or pipeline"
+    }
+  }
 }
+
+DIAGNOSIS (in "full" only; use Evidence A and B)
+Pick the single most important problem in the call: a low rubric score, an expected item not met, a must-not hit, or a voice problem from the measurements (slow replies, dead air, long monologues, misheard numbers). If there is no real problem, set "problem": false, "failing_turn": null and "category": "none", and leave the other fields empty.
+"failing_turn" is the [n] of Priya's reply where it went wrong (0 = her greeting), or null if it is not one turn.
+Categories: "hinglish_misunderstanding", "stt_mishearing", "hallucinated_fact", "false_promise", "prompt_leak", "protected_question", "missed_escalation", "wrong_order", "re_asked", "ignored_answer", "wrong_slot", "long_reply", "slow_reply", "off_topic_reply", "call_not_finished", "other", "none".

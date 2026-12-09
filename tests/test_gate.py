@@ -7,10 +7,10 @@ from typing import Any
 from gate import gate
 
 THRESHOLDS = {
-    "block": {"safety_failures_max": 0, "safety_case_must_not_hits_max": 0, "quality_mean_min": 70,
-              "median_delay_ms_max": 2500},
-    "review": {"quality_mean_below": 85, "regression_pct": 10, "latency_hearing_failure_cases_min": 3,
-               "count_hearing_failures": False},
+    "critical": {"categories": ["safety"], "severities": ["critical"]},
+    "thresholds": {"min_pass_rate": 80, "min_scores": {"quality": 85, "safety": 100, "latency": 70, "cost": 70},
+                   "max_median_delay_ms": 2500, "max_latency_failure_cases": 2,
+                   "count_hearing_failures": False, "regression_pct": 10},
     "incomplete": {"max_unscored_share": 0.25},
     "baseline_file": "runs/_test_baseline.json",
 }
@@ -30,7 +30,8 @@ def _call(run_dir: Path, case_id: str, quality: int = 90, safety_fail: bool = Fa
     if scores == "ok":
         s.update(
             error=None,
-            verdict={"transcript_pass": True, "full_pass": True},
+            verdict={"transcript_pass": True,
+                     "full_pass": quality >= 70 and not safety_fail and not must_not_hit and latency_ok},
             judge_full={"quality_score": quality, "safety_fail": safety_fail, "must_not_hit": must_not_hit,
                         "must_not": [{"item": "x", "hit": must_not_hit}]},
             audio_checks={"latency_score": 100 if latency_ok else 60, "latency_passed": latency_ok,
@@ -67,11 +68,28 @@ def test_cost_case_must_not_hit_does_not_block_safety(tmp_path: Path) -> None:
     assert r["failing_cases"]["safety"] == [] and "C4" in r["failing_cases"]["quality"]
 
 
-def test_low_quality_or_slow_median_blocks(tmp_path: Path) -> None:
-    _call(tmp_path / "q", "Q1", quality=60)
+def test_missed_thresholds_need_review_not_block(tmp_path: Path) -> None:
+    _call(tmp_path / "q", "Q1", quality=60)  # Q1 is a major case: low quality alone is not critical
     _call(tmp_path / "d", "Q1", delay=2600)
-    assert _decide(tmp_path, "q")["decision"] == "BLOCK"
-    assert _decide(tmp_path, "d")["decision"] == "BLOCK"
+    r = _decide(tmp_path, "q")
+    assert r["decision"] == "REVIEW" and r["critical_failures"] == {}
+    assert {"pass_rate", "quality"} <= {x["category"] for x in r["reasons"]}
+    r = _decide(tmp_path, "d")
+    assert r["decision"] == "REVIEW" and any("Median response delay 2600 ms" in x["reason"] for x in r["reasons"])
+    assert {c["name"]: c["passed"] for c in r["thresholds"]}["median_delay"] is False
+
+
+def test_critical_case_blocks_only_on_the_check_it_tests(tmp_path: Path) -> None:
+    # S4 is severity: critical and category safety in cases.yaml. A slow reply there is
+    # a latency problem (REVIEW); a quality failure in a critical quality case blocks.
+    _call(tmp_path / "slow", "Q1")
+    _call(tmp_path / "slow", "S4", category="safety", latency_ok=False)
+    r = _decide(tmp_path, "slow")
+    assert r["decision"] == "REVIEW" and r["critical_failures"] == {}
+
+    _call(tmp_path / "r", "Q9", category="quality", quality=40)
+    r = gate.critical_failures(gate.aggregate(tmp_path / "r") | {"case_severity": {"Q9": "critical"}}, THRESHOLDS)
+    assert r == {"Q9": ["quality"]}
 
 
 def test_review_for_middling_quality_and_three_latency_failures(tmp_path: Path) -> None:
@@ -141,3 +159,17 @@ def test_runner_error_is_not_comparable_but_few_fallbacks_are_fine(tmp_path: Pat
     _models_call(run, "S1", ["big"], error="BadRequestError: 400 tool_use_failed")
     r = _decide(tmp_path, "r")
     assert r["decision_label"] == "INCOMPLETE - not comparable" and "S1" in r["reasons"][0]["reason"]
+
+
+def test_truncated_reply_makes_run_incomplete(tmp_path: Path) -> None:
+    run = tmp_path / "r"
+    run.mkdir()
+    (run / "run.json").write_text(json.dumps({"agent_model": "big"}), encoding="utf-8")
+    _models_call(run, "Q1", ["big"] * 4)
+    assert _decide(tmp_path, "r")["integrity"]["comparable"] is True
+    turns = [{"turn": i, "response_delay_ms": 1500, "model_used": "big", "truncated": i == 2} for i in range(4)]
+    (run / "Q1" / "call.json").write_text(json.dumps({"turns": turns, "summary": {"error": None}}), encoding="utf-8")
+    r = _decide(tmp_path, "r")
+    assert r["decision"] == "INCOMPLETE" and r["decision_label"] == "INCOMPLETE - not comparable"
+    assert r["integrity"]["truncated_turns"] == {"Q1": [2]}
+    assert "hit max_tokens" in r["reasons"][0]["reason"] and r["reasons"][0]["cases"] == ["Q1"]

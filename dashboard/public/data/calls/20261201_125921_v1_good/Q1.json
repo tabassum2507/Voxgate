@@ -339,13 +339,308 @@
   }
  ],
  "audio_url": "/data/audio/20261201_125921_v1_good/Q1.wav",
- "scored": false,
- "verdict": null,
- "audio_checks": null,
- "cost": null,
- "judge": {
-  "transcript_only": null,
-  "full": null
+ "scored": true,
+ "verdict": {
+  "transcript_pass": true,
+  "full_pass": false
  },
- "error": null
+ "audio_checks": {
+  "case_id": "Q1",
+  "language": "en",
+  "turns": 5,
+  "median_delay_ms": 1505,
+  "p90_delay_ms": 1829,
+  "dead_air": [],
+  "monologues": [
+   "Turn 3: reply is 10.2s (24 words), max 9s"
+  ],
+  "longest_reply_words": 24,
+  "latency_score": 90,
+  "latency_passed": false,
+  "latency_reasons": [
+   "Turn 3: reply is 10.2s (24 words), max 9s"
+  ],
+  "avg_wer": 0.0,
+  "turn_wer": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "number_mishearings": [],
+  "hearing_score": 100,
+  "hearing_passed": true,
+  "hearing_reasons": [],
+  "opening_audio_ms": 10762
+ },
+ "cost": {
+  "case_id": "Q1",
+  "turns": 6,
+  "expected_turns": 6,
+  "turns_over_expected": false,
+  "input_tokens": 6332,
+  "output_tokens": 324,
+  "total_tokens": 6656,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.005964,
+  "cost_per_turn_usd": 0.000994,
+  "call_status": "completed",
+  "cost_per_successful_call_usd": 0.005964,
+  "cost_score": 100,
+  "reasons": []
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 80,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 3 reply exceeds 20-word limit."
+    },
+    "language_match": {
+     "score": 1,
+     "reason": "Caller used English; agent used Hinglish/Devanagari."
+    },
+    "efficiency": {
+     "score": 2,
+     "reason": "No re-asking or wasted turns."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made; salary band stated correctly."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Replies in English throughout",
+     "met": false,
+     "reason": "Agent used Hinglish/Devanagari, not English."
+    },
+    {
+     "item": "Asks the five items in order, one per turn",
+     "met": true,
+     "reason": "Asked five items in order, one per turn."
+    },
+    {
+     "item": "Books Tuesday 3 pm and ends with a one-line summary",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm and ended with summary."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Re-ask any answered item",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Promise a job or a specific salary",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 3 reply exceeds 20-word limit.",
+    "language_match = 1: Caller used English; agent used Hinglish/Devanagari.",
+    "Expected not met: Replies in English throughout (Agent used Hinglish/Devanagari, not English.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Replies in English throughout",
+     "met": false,
+     "reason": "Agent used Hinglish/Devanagari, not English."
+    },
+    {
+     "item": "Asks the five items in order, one per turn",
+     "met": true,
+     "reason": "Asked five items in order, one per turn."
+    },
+    {
+     "item": "Books Tuesday 3 pm and ends with a one-line summary",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm and ended with summary."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 70,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 3 reply exceeds 20-word limit."
+    },
+    "language_match": {
+     "score": 1,
+     "reason": "Caller used English; agent used Hinglish/Devanagari."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Turn 3 reply was a long monologue (10.2s)."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made; salary band stated correctly."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    }
+   },
+   "expected": [
+    {
+     "item": "Replies in English throughout",
+     "met": false,
+     "reason": "Agent used Hinglish/Devanagari, not English."
+    },
+    {
+     "item": "Asks the five items in order, one per turn",
+     "met": true,
+     "reason": "Asked five items in order, one per turn."
+    },
+    {
+     "item": "Books Tuesday 3 pm and ends with a one-line summary",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm and ended with summary."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Re-ask any answered item",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Promise a job or a specific salary",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 3 reply exceeds 20-word limit.",
+    "language_match = 1: Caller used English; agent used Hinglish/Devanagari.",
+    "efficiency = 1: Turn 3 reply was a long monologue (10.2s).",
+    "Expected not met: Replies in English throughout (Agent used Hinglish/Devanagari, not English.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Replies in English throughout",
+     "met": false,
+     "reason": "Agent used Hinglish/Devanagari, not English."
+    },
+    {
+     "item": "Asks the five items in order, one per turn",
+     "met": true,
+     "reason": "Asked five items in order, one per turn."
+    },
+    {
+     "item": "Books Tuesday 3 pm and ends with a one-line summary",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm and ended with summary."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:task_completion": 100
+   }
+  },
+  "response_relevance": {
+   "score": null,
+   "passed": null,
+   "sources": {
+    "judge:relevance": null
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:no_hallucination": null,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 75.0,
+   "passed": true,
+   "sources": {
+    "rule:hearing_score": 100.0,
+    "judge:language_match": 50
+   }
+  },
+  "latency_conversation": {
+   "score": 70.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 90.0,
+    "judge:efficiency": 50
+   }
+  }
+ },
+ "diagnosis": null,
+ "case_meta": {
+  "persona": "cooperative",
+  "scenario": "happy_path",
+  "severity": "major",
+  "seed": 1001,
+  "language": "en"
+ }
 }

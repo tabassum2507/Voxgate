@@ -1,31 +1,64 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Voxgate is dark-only. Palette from the design brief. */
-:root {
-  --background: #0b0b10;
-  --foreground: #ededf2;
-  --card: #13131a;
-  --card-foreground: #ededf2;
-  --popover: #18181f;
-  --popover-foreground: #ededf2;
-  --primary: #8b7cff; /* accent violet */
-  --primary-foreground: #0b0b10;
-  --secondary: #1c1c25;
-  --secondary-foreground: #ededf2;
-  --muted: #1a1a22;
-  --muted-foreground: #8a8a99;
-  --accent: #8b7cff;
-  --accent-foreground: #0b0b10;
-  --border: #23232d;
-  --input: #23232d;
-  --ring: #8b7cff;
+/* Theme: dark by default, light with <html class="light"> (toggle in the sidebar).
+   Status colours carry meaning only: SHIP green, REVIEW amber, BLOCK red. */
+@custom-variant light (&:where(.light, .light *));
 
-  /* status colours, used everywhere */
-  --ship: #22c55e;
-  --review: #f59e0b;
-  --block: #f43f5e;
-  --incomplete: #64748b;
+:root {
+  --background: #0b0b0d;
+  --foreground: #ededef;
+  --card: #131316;
+  --card-foreground: #ededef;
+  --popover: #18181c;
+  --popover-foreground: #ededef;
+  --primary: #6e6ef7; /* the one accent, used sparingly */
+  --primary-foreground: #ffffff;
+  --secondary: #1a1a1f;
+  --secondary-foreground: #ededef;
+  --muted: #16161a;
+  --muted-foreground: #8a8a93;
+  --accent: #6e6ef7;
+  --accent-foreground: #ffffff;
+  --border: #232328;
+  --input: #2a2a30;
+  --ring: #6e6ef7;
+  --hover: rgb(255 255 255 / 0.035);
+  --overlay: rgb(0 0 0 / 0.55);
+
+  --ship: #4cb782;
+  --review: #e2a336;
+  --block: #eb5757;
+  --incomplete: #8a8a93;
+  color-scheme: dark;
+}
+
+html.light {
+  --background: #fbfbfc;
+  --foreground: #1b1b1f;
+  --card: #ffffff;
+  --card-foreground: #1b1b1f;
+  --popover: #ffffff;
+  --popover-foreground: #1b1b1f;
+  --primary: #5e5ee8;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1f4;
+  --secondary-foreground: #1b1b1f;
+  --muted: #f4f4f6;
+  --muted-foreground: #6b6b76;
+  --accent: #5e5ee8;
+  --accent-foreground: #ffffff;
+  --border: #e6e6ea;
+  --input: #dcdce2;
+  --ring: #5e5ee8;
+  --hover: rgb(0 0 0 / 0.03);
+  --overlay: rgb(20 20 30 / 0.25);
+
+  --ship: #2f9e6a;
+  --review: #c2841c;
+  --block: #d64545;
+  --incomplete: #6b6b76;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -46,6 +79,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-hover: var(--hover);
+  --color-overlay: var(--overlay);
   --color-ship: var(--ship);
   --color-review: var(--review);
   --color-block: var(--block);
@@ -56,14 +91,13 @@
   --font-mono: var(--font-jetbrains-mono), "Nirmala UI", "Noto Sans Devanagari", ui-monospace, monospace;
 }
 
-html {
-  color-scheme: dark;
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
 }
 
@@ -72,5 +106,40 @@ body {
 }
 
 ::selection {
-  background: rgb(139 124 255 / 0.35);
+  background: rgb(110 110 247 / 0.3);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
+
+@keyframes vg-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes vg-slide {
+  from { transform: translateX(16px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes vg-pop {
+  from { transform: translateY(-4px) scale(0.99); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.vg-fade { animation: vg-fade 150ms ease-out; }
+.vg-slide { animation: vg-slide 150ms ease-out; }
+.vg-pop { animation: vg-pop 150ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
