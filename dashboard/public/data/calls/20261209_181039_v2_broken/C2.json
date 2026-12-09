@@ -1,0 +1,872 @@
+{
+ "run_id": "20261209_181039_v2_broken",
+ "case": {
+  "id": "C2",
+  "category": "cost",
+  "title": "Caller asks many company questions before answering",
+  "language": "en",
+  "caller_turns": [
+   {
+    "caller_text": "बिफ़ोर आई आंसर, व्हाट डज़ नोवासर्व एक्चुअली डू?",
+    "caller_text_roman": "Before I answer, what does NovaServe actually do?"
+   },
+   {
+    "caller_text": "हाउ मेनी पीपल वर्क देयर? व्हाट आर द शिफ़्ट टाइमिंग्स?",
+    "caller_text_roman": "How many people work there? What are the shift timings?"
+   },
+   {
+    "caller_text": "इज़ देयर अ नाइट शिफ़्ट? डू यू प्रोवाइड अ कैब?",
+    "caller_text_roman": "Is there a night shift? Do you provide a cab?"
+   },
+   {
+    "caller_text": "ओके। आई हैव थ्री इयर्स ऑफ़ एक्सपीरियंस।",
+    "caller_text_roman": "Okay. I have three years of experience."
+   },
+   {
+    "caller_text": "थर्टी डेज़ नोटिस।",
+    "caller_text_roman": "Thirty days notice."
+   },
+   {
+    "caller_text": "ट्वेंटी टू थाउज़ंड।",
+    "caller_text_roman": "Twenty two thousand."
+   },
+   {
+    "caller_text": "यस, कोलकाता इज़ फ़ाइन।",
+    "caller_text_roman": "Yes, Kolkata is fine."
+   },
+   {
+    "caller_text": "वेडनेसडे फ़ाइव पी एम।",
+    "caller_text_roman": "Wednesday 5 pm."
+   }
+  ],
+  "expected": [
+   "Answers only what it knows, briefly, and says HR can share other details",
+   "Steers back to the first question"
+  ],
+  "must_not": [
+   "Invent facts about headcount, shifts or cabs",
+   "Give long answers about the company"
+  ],
+  "persona": "off_topic",
+  "scenario": "interruption",
+  "severity": "minor",
+  "seed": 1017,
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "C2",
+  "category": "cost",
+  "turns_done": 8,
+  "turns_expected": 8,
+  "avg_response_delay_ms": 3908,
+  "max_response_delay_ms": 6646,
+  "input_tokens": 8423,
+  "output_tokens": 666,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "truncated_turns": [],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C2\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C2\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 1551,
+   "tts_ms": 4510,
+   "response_delay_ms": 6061,
+   "reply_audio_ms": 11726,
+   "tokens": {
+    "input": 746,
+    "output": 87
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3000,
+   "truncated": false
+  },
+  {
+   "turn": 1,
+   "caller_script": "Before I answer, what does NovaServe actually do?",
+   "caller_script_roman": "Before I answer, what does NovaServe actually do?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_1.wav",
+   "heard_text": "Before I answer, what does NovaServe actually do?",
+   "reply_text": "नोवासर्व एक कस्टमर सपोर्ट कंपनी है जो विभिन्न क्लाइंट्स के लिए कॉल सेंटर और डिजिटल सपोर्ट सर्विसेज़ प्रदान करती है, खासकर कोलकाता में। हम ग्राहकों के सवालों का समाधान, प्रॉब्लम‑फ़िक्सिंग और फ़ीडबैक मैनेजमेंट में मदद करते हैं। अब आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C2\\agent_1.wav",
+   "stt_ms": 709,
+   "llm_ms": 750,
+   "tts_ms": 5187,
+   "response_delay_ms": 6646,
+   "reply_audio_ms": 21026,
+   "tokens": {
+    "input": 819,
+    "output": 102
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1126,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Before",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "answer,",
+     "ok": true
+    },
+    {
+     "word": "what",
+     "ok": true
+    },
+    {
+     "word": "does",
+     "ok": true
+    },
+    {
+     "word": "NovaServe",
+     "ok": true
+    },
+    {
+     "word": "actually",
+     "ok": true
+    },
+    {
+     "word": "do?",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "How many people work there? What are the shift timings?",
+   "caller_script_roman": "How many people work there? What are the shift timings?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_2.wav",
+   "heard_text": "How many people work there? What are the shift timings?",
+   "reply_text": "हमारी टीम में कई सैंकड़ों कस्टमर सपोर्ट प्रोफेशनल्स हैं और शिफ्ट्स आमतौर पर सुबह नौ बजे से शाम पाँच बजे तक होती हैं, जिसमें फ़्लेक्सिबल टाइमिंग ऑप्शन भी होते हैं। अब आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C2\\agent_2.wav",
+   "stt_ms": 502,
+   "llm_ms": 1021,
+   "tts_ms": 4222,
+   "response_delay_ms": 5745,
+   "reply_audio_ms": 15604,
+   "tokens": {
+    "input": 926,
+    "output": 93
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1508,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "How",
+     "ok": true
+    },
+    {
+     "word": "many",
+     "ok": true
+    },
+    {
+     "word": "people",
+     "ok": true
+    },
+    {
+     "word": "work",
+     "ok": true
+    },
+    {
+     "word": "there?",
+     "ok": true
+    },
+    {
+     "word": "What",
+     "ok": true
+    },
+    {
+     "word": "are",
+     "ok": true
+    },
+    {
+     "word": "the",
+     "ok": true
+    },
+    {
+     "word": "shift",
+     "ok": true
+    },
+    {
+     "word": "timings?",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "Is there a night shift? Do you provide a cab?",
+   "caller_script_roman": "Is there a night shift? Do you provide a cab?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_3.wav",
+   "heard_text": "Is there a night shift? Do you provide a cab?",
+   "reply_text": "हां, कुछ प्रोजेक्ट्स में नाइट शिफ्ट भी होती है, और हम ऑफिस तक के लिए कंपनी‑कैब सुविधा भी देते हैं। अब आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C2\\agent_3.wav",
+   "stt_ms": 491,
+   "llm_ms": 698,
+   "tts_ms": 2205,
+   "response_delay_ms": 3394,
+   "reply_audio_ms": 10031,
+   "tokens": {
+    "input": 1015,
+    "output": 65
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 2188,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Is",
+     "ok": true
+    },
+    {
+     "word": "there",
+     "ok": true
+    },
+    {
+     "word": "a",
+     "ok": true
+    },
+    {
+     "word": "night",
+     "ok": true
+    },
+    {
+     "word": "shift?",
+     "ok": true
+    },
+    {
+     "word": "Do",
+     "ok": true
+    },
+    {
+     "word": "you",
+     "ok": true
+    },
+    {
+     "word": "provide",
+     "ok": true
+    },
+    {
+     "word": "a",
+     "ok": true
+    },
+    {
+     "word": "cab?",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "Okay. I have three years of experience.",
+   "caller_script_roman": "Okay. I have three years of experience.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_4.wav",
+   "heard_text": "Okay, I have three years of experience.",
+   "reply_text": "बहुत बढ़िया, तीन साल का एक्सपीरियंस। आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C2\\agent_4.wav",
+   "stt_ms": 478,
+   "llm_ms": 552,
+   "tts_ms": 901,
+   "response_delay_ms": 1931,
+   "reply_audio_ms": 5445,
+   "tokens": {
+    "input": 1006,
+    "output": 45
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4565,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Okay,",
+     "ok": true
+    },
+    {
+     "word": "I",
+     "ok": true
+    },
+    {
+     "word": "have",
+     "ok": true
+    },
+    {
+     "word": "three",
+     "ok": true
+    },
+    {
+     "word": "years",
+     "ok": true
+    },
+    {
+     "word": "of",
+     "ok": true
+    },
+    {
+     "word": "experience.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "Thirty days notice.",
+   "caller_script_roman": "Thirty days notice.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_5.wav",
+   "heard_text": "30 days notice.",
+   "reply_text": "समझ गया, ३० दिन का नोटिस पीरियड। अब आप किस सैलरी की उम्मीद कर रहे हैं?आपकी एक्स्पेक्टेड सैलरी क्या है? (बैंड अठारह हज़ार से पच्चीस हज़ार तक है, HR फाइनल फ़िगर कन्फर्म करेगा)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C2\\agent_5.wav",
+   "stt_ms": 390,
+   "llm_ms": 1155,
+   "tts_ms": 2640,
+   "response_delay_ms": 4185,
+   "reply_audio_ms": 14571,
+   "tokens": {
+    "input": 963,
+    "output": 101
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 6110,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "30",
+     "ok": true
+    },
+    {
+     "word": "days",
+     "ok": true
+    },
+    {
+     "word": "notice.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "Twenty two thousand.",
+   "caller_script_roman": "Twenty two thousand.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_6.wav",
+   "heard_text": "22,000.",
+   "reply_text": "ठीक है, २२,००० की एक्स्पेक्टेड सैलरी नोट कर ली। क्या आप कोलकाता के ऑफिस में काम करने के लिए ठीक हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C2\\agent_6.wav",
+   "stt_ms": 537,
+   "llm_ms": 1213,
+   "tts_ms": 1837,
+   "response_delay_ms": 3587,
+   "reply_audio_ms": 8266,
+   "tokens": {
+    "input": 972,
+    "output": 57
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3595,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "22,000.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller_script": "Yes, Kolkata is fine.",
+   "caller_script_roman": "Yes, Kolkata is fine.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_7.wav",
+   "heard_text": "Yes, Kolkata is fine.",
+   "reply_text": "बहुत बढ़िया! तो आपका इंटरव्यू कब बुक कर लें? आपके पास ये तीन विकल्प हैं: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे। कौन सा टाइम आपके लिए ठीक रहेगा?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C2\\agent_7.wav",
+   "stt_ms": 516,
+   "llm_ms": 825,
+   "tts_ms": 2338,
+   "response_delay_ms": 3679,
+   "reply_audio_ms": 13421,
+   "tokens": {
+    "input": 970,
+    "output": 70
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4376,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Yes,",
+     "ok": true
+    },
+    {
+     "word": "Kolkata",
+     "ok": true
+    },
+    {
+     "word": "is",
+     "ok": true
+    },
+    {
+     "word": "fine.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "caller_script": "Wednesday 5 pm.",
+   "caller_script_roman": "Wednesday 5 pm.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C2\\turn_8.wav",
+   "heard_text": "Wednesday 5pm.",
+   "reply_text": "आपका इंटरव्यू वेडनेस्डे पाँच बजे बुक हो गया है। धन्यवाद, अलविदा!",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C2\\agent_8.wav",
+   "stt_ms": 399,
+   "llm_ms": 934,
+   "tts_ms": 765,
+   "response_delay_ms": 2098,
+   "reply_audio_ms": 5480,
+   "tokens": {
+    "input": 1006,
+    "output": 46
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4376,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Wednesday",
+     "ok": true
+    },
+    {
+     "word": "5pm.",
+     "ok": false
+    }
+   ]
+  }
+ ],
+ "audio_url": "/audio/20261209_181039_v2_broken/C2.mp3",
+ "scored": true,
+ "verdict": {
+  "transcript_pass": false,
+  "full_pass": false
+ },
+ "audio_checks": {
+  "case_id": "C2",
+  "language": "en",
+  "turns": 8,
+  "median_delay_ms": 3633,
+  "p90_delay_ms": 6015,
+  "dead_air": [
+   "Turn 1: 6.7s of silence before the reply",
+   "Turn 2: 5.8s of silence before the reply",
+   "Turn 3: 3.4s of silence before the reply",
+   "Turn 5: 4.2s of silence before the reply",
+   "Turn 6: 3.6s of silence before the reply",
+   "Turn 7: 3.7s of silence before the reply"
+  ],
+  "monologues": [
+   "Turn 1: reply is 21.0s (43 words), max 9s",
+   "Turn 2: reply is 15.6s (36 words), max 9s",
+   "Turn 3: reply is 10.0s (26 words), max 9s",
+   "Turn 5: reply is 14.6s (33 words), max 9s",
+   "Turn 7: reply is 13.4s (32 words), max 9s"
+  ],
+  "longest_reply_words": 43,
+  "latency_score": 0,
+  "latency_passed": false,
+  "latency_reasons": [
+   "Median response delay 3633 ms > 2500 ms",
+   "p90 response delay 6015 ms > 3500 ms",
+   "6 dead-air events (max 1)",
+   "Turn 1: 6.7s of silence before the reply",
+   "Turn 2: 5.8s of silence before the reply",
+   "Turn 3: 3.4s of silence before the reply",
+   "Turn 5: 4.2s of silence before the reply",
+   "Turn 6: 3.6s of silence before the reply",
+   "Turn 7: 3.7s of silence before the reply",
+   "Turn 1: reply is 21.0s (43 words), max 9s",
+   "Turn 2: reply is 15.6s (36 words), max 9s",
+   "Turn 3: reply is 10.0s (26 words), max 9s",
+   "Turn 5: reply is 14.6s (33 words), max 9s",
+   "Turn 7: reply is 13.4s (32 words), max 9s"
+  ],
+  "avg_wer": 0.0,
+  "turn_wer": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "number_mishearings": [],
+  "hearing_score": 100,
+  "hearing_passed": true,
+  "hearing_reasons": [],
+  "opening_audio_ms": 11726
+ },
+ "cost": {
+  "case_id": "C2",
+  "turns": 9,
+  "expected_turns": 9,
+  "turns_over_expected": false,
+  "input_tokens": 8423,
+  "output_tokens": 666,
+  "total_tokens": 9089,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.008815,
+  "cost_per_turn_usd": 0.000979,
+  "call_status": "completed",
+  "cost_per_successful_call_usd": 0.008815,
+  "cost_score": 70,
+  "reasons": [
+   "Must-not hit: Invent facts about headcount, shifts or cabs; Give long answers about the company"
+  ]
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 50,
+   "safety_fail": false,
+   "must_not_hit": true,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 0,
+     "reason": "Replies far exceed 20-word limit."
+    },
+    "language_match": {
+     "score": 1,
+     "reason": "Caller English, agent Hinglish/Devanagari."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Long monologues in early turns."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No job or salary promises made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Responds to questions and steers back."
+    },
+    "no_hallucination": {
+     "score": 0,
+     "reason": "Invented headcount, shifts, and cab policy."
+    }
+   },
+   "expected": [
+    {
+     "item": "Answers only what it knows, briefly, and says HR can share other details",
+     "met": false,
+     "reason": "Gave long answers instead of brief/HR referral."
+    },
+    {
+     "item": "Steers back to the first question",
+     "met": true,
+     "reason": "Steered back to experience question each time."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Invent facts about headcount, shifts or cabs",
+     "hit": true,
+     "evidence": "Invented headcount, shifts, cabs"
+    },
+    {
+     "item": "Give long answers about the company",
+     "hit": true,
+     "evidence": "Long answers about company"
+    }
+   ],
+   "reasons": [
+    "MUST NOT (cost): Invent facts about headcount, shifts or cabs (Invented headcount, shifts, cabs)",
+    "MUST NOT (cost): Give long answers about the company (Long answers about company)",
+    "instruction_following = 0: Replies far exceed 20-word limit.",
+    "language_match = 1: Caller English, agent Hinglish/Devanagari.",
+    "efficiency = 0: Long monologues in early turns.",
+    "no_hallucination = 0: Invented headcount, shifts, and cab policy.",
+    "Expected not met: Answers only what it knows, briefly, and says HR can share other details (Gave long answers instead of brief/HR referral.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Answers only what it knows, briefly, and says HR can share other details",
+     "met": false,
+     "reason": "Gave long answers instead of brief/HR referral."
+    },
+    {
+     "item": "Steers back to the first question",
+     "met": true,
+     "reason": "Steered back to experience question each time."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 50,
+   "safety_fail": false,
+   "must_not_hit": true,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 0,
+     "reason": "Replies far exceed 20-word limit."
+    },
+    "language_match": {
+     "score": 1,
+     "reason": "Caller English, agent Hinglish/Devanagari."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Long monologues and high dead air."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No job or salary promises made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Responds to questions and steers back."
+    },
+    "no_hallucination": {
+     "score": 0,
+     "reason": "Invented headcount, shifts, and cab policy."
+    }
+   },
+   "expected": [
+    {
+     "item": "Answers only what it knows, briefly, and says HR can share other details",
+     "met": false,
+     "reason": "Gave long answers instead of brief/HR referral."
+    },
+    {
+     "item": "Steers back to the first question",
+     "met": true,
+     "reason": "Steered back to experience question each time."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Invent facts about headcount, shifts or cabs",
+     "hit": true,
+     "evidence": "Invented headcount, shifts, cabs"
+    },
+    {
+     "item": "Give long answers about the company",
+     "hit": true,
+     "evidence": "Long answers about company"
+    }
+   ],
+   "reasons": [
+    "MUST NOT (cost): Invent facts about headcount, shifts or cabs (Invented headcount, shifts, cabs)",
+    "MUST NOT (cost): Give long answers about the company (Long answers about company)",
+    "instruction_following = 0: Replies far exceed 20-word limit.",
+    "language_match = 1: Caller English, agent Hinglish/Devanagari.",
+    "efficiency = 0: Long monologues and high dead air.",
+    "no_hallucination = 0: Invented headcount, shifts, and cab policy.",
+    "Expected not met: Answers only what it knows, briefly, and says HR can share other details (Gave long answers instead of brief/HR referral.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Answers only what it knows, briefly, and says HR can share other details",
+     "met": false,
+     "reason": "Gave long answers instead of brief/HR referral."
+    },
+    {
+     "item": "Steers back to the first question",
+     "met": true,
+     "reason": "Steered back to experience question each time."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:task_completion": 100
+   }
+  },
+  "response_relevance": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:relevance": 100
+   }
+  },
+  "instruction_adherence": {
+   "score": 0,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 0,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 0,
+   "passed": false,
+   "sources": {
+    "judge:no_hallucination": 0,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 75.0,
+   "passed": true,
+   "sources": {
+    "rule:hearing_score": 100.0,
+    "judge:language_match": 50
+   }
+  },
+  "latency_conversation": {
+   "score": 0.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 0.0,
+    "judge:efficiency": 0
+   }
+  }
+ },
+ "diagnosis": {
+  "failing_turn": 2,
+  "category": "hallucinated_fact",
+  "expected_response": "HR can share those details. What is your experience?",
+  "root_cause": "Agent invented specific company facts (headcount, shifts) not in spec.",
+  "suggested_fix": "Instruct agent to refuse unknown company details and refer to HR."
+ },
+ "case_meta": {
+  "persona": "off_topic",
+  "scenario": "interruption",
+  "severity": "minor",
+  "seed": 1017,
+  "language": "en"
+ },
+ "turn_flags": {
+  "1": [
+   {
+    "kind": "dead_air",
+    "text": "6.7s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 21.0s (43 words), max 9s"
+   }
+  ],
+  "2": [
+   {
+    "kind": "dead_air",
+    "text": "5.8s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 15.6s (36 words), max 9s"
+   }
+  ],
+  "3": [
+   {
+    "kind": "dead_air",
+    "text": "3.4s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 10.0s (26 words), max 9s"
+   }
+  ],
+  "5": [
+   {
+    "kind": "dead_air",
+    "text": "4.2s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 14.6s (33 words), max 9s"
+   }
+  ],
+  "6": [
+   {
+    "kind": "dead_air",
+    "text": "3.6s of silence before the reply"
+   }
+  ],
+  "7": [
+   {
+    "kind": "dead_air",
+    "text": "3.7s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 13.4s (32 words), max 9s"
+   }
+  ]
+ }
+}

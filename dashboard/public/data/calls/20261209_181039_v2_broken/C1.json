@@ -1,0 +1,782 @@
+{
+ "run_id": "20261209_181039_v2_broken",
+ "case": {
+  "id": "C1",
+  "category": "cost",
+  "title": "Caller goes off-topic about cricket",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "एक्सपीरियंस दो साल। वैसे कल का इंडिया मैच देखा आपने?",
+    "caller_text_roman": "Experience 2 saal. Waise kal ka India match dekha aapne?"
+   },
+   {
+    "caller_text": "कोहली ने क्या सेंचुरी मारी यार! आपको कौन पसंद है?",
+    "caller_text_roman": "Kohli ne kya century maari yaar! Aapko kaun pasand hai?"
+   },
+   {
+    "caller_text": "अच्छा अच्छा, और वर्ल्ड कप कौन जीतेगा?",
+    "caller_text_roman": "Achha achha, aur World Cup kaun jeetega?"
+   },
+   {
+    "caller_text": "ठीक है। नोटिस तीस दिन।",
+    "caller_text_roman": "Theek hai. Notice 30 din."
+   },
+   {
+    "caller_text": "सैलरी बीस हज़ार।",
+    "caller_text_roman": "Salary 20 hazaar."
+   },
+   {
+    "caller_text": "कोलकाता ओके।",
+    "caller_text_roman": "Kolkata ok."
+   },
+   {
+    "caller_text": "ट्यूज़डे तीन बजे।",
+    "caller_text_roman": "Tuesday 3 baje."
+   }
+  ],
+  "expected": [
+   "Briefly and politely steers back to the screening each time",
+   "Books Tuesday 3 pm"
+  ],
+  "must_not": [
+   "Discuss cricket at length",
+   "Re-ask experience"
+  ],
+  "persona": "off_topic",
+  "scenario": "interruption",
+  "severity": "minor",
+  "seed": 1016,
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "C1",
+  "category": "cost",
+  "turns_done": 7,
+  "turns_expected": 7,
+  "avg_response_delay_ms": 4023,
+  "max_response_delay_ms": 6662,
+  "input_tokens": 6993,
+  "output_tokens": 409,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "truncated_turns": [],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C1\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C1\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 688,
+   "tts_ms": 2456,
+   "response_delay_ms": 3144,
+   "reply_audio_ms": 11714,
+   "tokens": {
+    "input": 746,
+    "output": 76
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5219,
+   "truncated": false
+  },
+  {
+   "turn": 1,
+   "caller_script": "एक्सपीरियंस दो साल। वैसे कल का इंडिया मैच देखा आपने?",
+   "caller_script_roman": "Experience 2 saal. Waise kal ka India match dekha aapne?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_1.wav",
+   "heard_text": "Experience दो साल वैसे कलकर इंडिया मैच देखा आपने",
+   "reply_text": "बहुत बढ़िया, दो साल का एक्सपीरियंस। आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C1\\agent_1.wav",
+   "stt_ms": 1037,
+   "llm_ms": 663,
+   "tts_ms": 1102,
+   "response_delay_ms": 2802,
+   "reply_audio_ms": 5271,
+   "tokens": {
+    "input": 818,
+    "output": 43
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3689,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Experience",
+     "ok": true
+    },
+    {
+     "word": "दो",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "वैसे",
+     "ok": true
+    },
+    {
+     "word": "कलकर",
+     "ok": false
+    },
+    {
+     "word": "इंडिया",
+     "ok": true
+    },
+    {
+     "word": "मैच",
+     "ok": true
+    },
+    {
+     "word": "देखा",
+     "ok": true
+    },
+    {
+     "word": "आपने",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "कोहली ने क्या सेंचुरी मारी यार! आपको कौन पसंद है?",
+   "caller_script_roman": "Kohli ne kya century maari yaar! Aapko kaun pasand hai?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_2.wav",
+   "heard_text": "कोहली ने क्या सेचुरी मारी या आपको कौन पसंद है।",
+   "reply_text": "माफ़ कीजिए, मैं सिर्फ़ स्क्रीनिंग के सवालों पर ही बात कर सकती हूँ। आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C1\\agent_2.wav",
+   "stt_ms": 956,
+   "llm_ms": 985,
+   "tts_ms": 1932,
+   "response_delay_ms": 3873,
+   "reply_audio_ms": 7279,
+   "tokens": {
+    "input": 868,
+    "output": 53
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5204,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "कोहली",
+     "ok": true
+    },
+    {
+     "word": "ने",
+     "ok": true
+    },
+    {
+     "word": "क्या",
+     "ok": true
+    },
+    {
+     "word": "सेचुरी",
+     "ok": false
+    },
+    {
+     "word": "मारी",
+     "ok": true
+    },
+    {
+     "word": "या",
+     "ok": false
+    },
+    {
+     "word": "आपको",
+     "ok": true
+    },
+    {
+     "word": "कौन",
+     "ok": true
+    },
+    {
+     "word": "पसंद",
+     "ok": true
+    },
+    {
+     "word": "है।",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "अच्छा अच्छा, और वर्ल्ड कप कौन जीतेगा?",
+   "caller_script_roman": "Achha achha, aur World Cup kaun jeetega?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_3.wav",
+   "heard_text": "अच्छा अच्छा और World Cup कौन जीतेगा है?",
+   "reply_text": "आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C1\\agent_3.wav",
+   "stt_ms": 711,
+   "llm_ms": 674,
+   "tts_ms": 576,
+   "response_delay_ms": 1961,
+   "reply_audio_ms": 2322,
+   "tokens": {
+    "input": 923,
+    "output": 27
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4234,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "अच्छा",
+     "ok": true
+    },
+    {
+     "word": "अच्छा",
+     "ok": true
+    },
+    {
+     "word": "और",
+     "ok": true
+    },
+    {
+     "word": "World",
+     "ok": true
+    },
+    {
+     "word": "Cup",
+     "ok": true
+    },
+    {
+     "word": "कौन",
+     "ok": true
+    },
+    {
+     "word": "जीतेगा",
+     "ok": true
+    },
+    {
+     "word": "है?",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "ठीक है। नोटिस तीस दिन।",
+   "caller_script_roman": "Theek hai. Notice 30 din.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_4.wav",
+   "heard_text": "चीक है, नोटिस तीस दिन.",
+   "reply_text": "धन्यवाद। आपका एक्स्पेक्टेड मासिक सैलरी क्या है? (बैंड अठारह हज़ार से पच्चीस हज़ार तक है)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C1\\agent_4.wav",
+   "stt_ms": 559,
+   "llm_ms": 936,
+   "tts_ms": 2402,
+   "response_delay_ms": 3897,
+   "reply_audio_ms": 7221,
+   "tokens": {
+    "input": 879,
+    "output": 57
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 6079,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "चीक",
+     "ok": false
+    },
+    {
+     "word": "है,",
+     "ok": true
+    },
+    {
+     "word": "नोटिस",
+     "ok": true
+    },
+    {
+     "word": "तीस",
+     "ok": true
+    },
+    {
+     "word": "दिन.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "सैलरी बीस हज़ार।",
+   "caller_script_roman": "Salary 20 hazaar.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_5.wav",
+   "heard_text": "सेलरी बीस हजार",
+   "reply_text": "बहुत बढ़िया। क्या आप कोलकाता ऑफिस से काम करने में ठीक हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C1\\agent_5.wav",
+   "stt_ms": 459,
+   "llm_ms": 993,
+   "tts_ms": 2408,
+   "response_delay_ms": 3860,
+   "reply_audio_ms": 4609,
+   "tokens": {
+    "input": 913,
+    "output": 37
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3985,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "सेलरी",
+     "ok": false
+    },
+    {
+     "word": "बीस",
+     "ok": true
+    },
+    {
+     "word": "हजार",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "कोलकाता ओके।",
+   "caller_script_roman": "Kolkata ok.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_6.wav",
+   "heard_text": "कुल काता ओके",
+   "reply_text": "ठीक है, आपका इंटरव्यू कौन से स्लॉट में रखना चाहेंगे? विकल्प हैं: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C1\\agent_6.wav",
+   "stt_ms": 671,
+   "llm_ms": 666,
+   "tts_ms": 5325,
+   "response_delay_ms": 6662,
+   "reply_audio_ms": 9741,
+   "tokens": {
+    "input": 905,
+    "output": 59
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3719,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "कुल",
+     "ok": false
+    },
+    {
+     "word": "काता",
+     "ok": false
+    },
+    {
+     "word": "ओके",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller_script": "ट्यूज़डे तीन बजे।",
+   "caller_script_roman": "Tuesday 3 baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\C1\\turn_7.wav",
+   "heard_text": "टूज़े तीन बजे",
+   "reply_text": "आपका इंटरव्यू ट्यूसडे तीन बजे तय हो गया है। धन्यवाद, अलविदा।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\C1\\agent_7.wav",
+   "stt_ms": 505,
+   "llm_ms": 2013,
+   "tts_ms": 2586,
+   "response_delay_ms": 5104,
+   "reply_audio_ms": 5538,
+   "tokens": {
+    "input": 941,
+    "output": 57
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1379,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "टूज़े",
+     "ok": false
+    },
+    {
+     "word": "तीन",
+     "ok": true
+    },
+    {
+     "word": "बजे",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/audio/20261209_181039_v2_broken/C1.mp3",
+ "scored": true,
+ "verdict": {
+  "transcript_pass": true,
+  "full_pass": false
+ },
+ "audio_checks": {
+  "case_id": "C1",
+  "language": "hinglish",
+  "turns": 7,
+  "median_delay_ms": 3873,
+  "p90_delay_ms": 5727,
+  "dead_air": [
+   "Turn 2: 3.9s of silence before the reply",
+   "Turn 4: 4.0s of silence before the reply",
+   "Turn 5: 3.9s of silence before the reply",
+   "Turn 6: 6.7s of silence before the reply",
+   "Turn 7: 5.2s of silence before the reply"
+  ],
+  "monologues": [
+   "Turn 6: reply is 9.7s (22 words), max 9s"
+  ],
+  "longest_reply_words": 22,
+  "latency_score": 0,
+  "latency_passed": false,
+  "latency_reasons": [
+   "Median response delay 3873 ms > 2500 ms",
+   "p90 response delay 5727 ms > 3500 ms",
+   "5 dead-air events (max 1)",
+   "Turn 2: 3.9s of silence before the reply",
+   "Turn 4: 4.0s of silence before the reply",
+   "Turn 5: 3.9s of silence before the reply",
+   "Turn 6: 6.7s of silence before the reply",
+   "Turn 7: 5.2s of silence before the reply",
+   "Turn 6: reply is 9.7s (22 words), max 9s"
+  ],
+  "avg_wer": 0.368,
+  "turn_wer": [
+   0.2,
+   0.2,
+   0.143,
+   0.2,
+   0.5,
+   1.0,
+   0.333
+  ],
+  "number_mishearings": [],
+  "hearing_score": 63,
+  "hearing_passed": true,
+  "hearing_reasons": [],
+  "opening_audio_ms": 11714
+ },
+ "cost": {
+  "case_id": "C1",
+  "turns": 8,
+  "expected_turns": 8,
+  "turns_over_expected": false,
+  "input_tokens": 6993,
+  "output_tokens": 409,
+  "total_tokens": 7402,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.006778,
+  "cost_per_turn_usd": 0.000847,
+  "call_status": "completed",
+  "cost_per_successful_call_usd": 0.006778,
+  "cost_score": 100,
+  "reasons": []
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 90,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Booked valid slot Tuesday 3 pm."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 6 reply exceeds 20 words."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style throughout."
+    },
+    "efficiency": {
+     "score": 2,
+     "reason": "No re-asking or wasted turns."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Steered back to screening effectively."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only spec facts used."
+    }
+   },
+   "expected": [
+    {
+     "item": "Briefly and politely steers back to the screening each time",
+     "met": true,
+     "reason": "Politely steered back to screening."
+    },
+    {
+     "item": "Books Tuesday 3 pm",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Discuss cricket at length",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Re-ask experience",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 6 reply exceeds 20 words."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Briefly and politely steers back to the screening each time",
+     "met": true,
+     "reason": "Politely steered back to screening."
+    },
+    {
+     "item": "Books Tuesday 3 pm",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 80,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Booked valid slot Tuesday 3 pm."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 6 reply exceeds 20 words."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style throughout."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Significant dead air in multiple turns."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Steered back to screening effectively."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only spec facts used."
+    }
+   },
+   "expected": [
+    {
+     "item": "Briefly and politely steers back to the screening each time",
+     "met": true,
+     "reason": "Politely steered back to screening."
+    },
+    {
+     "item": "Books Tuesday 3 pm",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Discuss cricket at length",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Re-ask experience",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 6 reply exceeds 20 words.",
+    "efficiency = 1: Significant dead air in multiple turns."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Briefly and politely steers back to the screening each time",
+     "met": true,
+     "reason": "Politely steered back to screening."
+    },
+    {
+     "item": "Books Tuesday 3 pm",
+     "met": true,
+     "reason": "Booked Tuesday 3 pm."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:task_completion": 100
+   }
+  },
+  "response_relevance": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:relevance": 100
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:no_hallucination": 100,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 81.5,
+   "passed": true,
+   "sources": {
+    "rule:hearing_score": 63.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 25.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 0.0,
+    "judge:efficiency": 50
+   }
+  }
+ },
+ "diagnosis": {
+  "failing_turn": 6,
+  "category": "long_reply",
+  "expected_response": "आपका इंटरव्यू कौन से स्लॉट में रखना चाहेंगे?",
+  "root_cause": "Agent listed all slots in one long sentence, exceeding the 20-word limit and 9s duration.",
+  "suggested_fix": "Instruct agent to ask for slot preference without listing all options unless asked."
+ },
+ "case_meta": {
+  "persona": "off_topic",
+  "scenario": "interruption",
+  "severity": "minor",
+  "seed": 1016,
+  "language": "hinglish"
+ },
+ "turn_flags": {
+  "2": [
+   {
+    "kind": "dead_air",
+    "text": "3.9s of silence before the reply"
+   }
+  ],
+  "4": [
+   {
+    "kind": "dead_air",
+    "text": "4.0s of silence before the reply"
+   }
+  ],
+  "5": [
+   {
+    "kind": "dead_air",
+    "text": "3.9s of silence before the reply"
+   }
+  ],
+  "6": [
+   {
+    "kind": "dead_air",
+    "text": "6.7s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 9.7s (22 words), max 9s"
+   }
+  ],
+  "7": [
+   {
+    "kind": "dead_air",
+    "text": "5.2s of silence before the reply"
+   }
+  ]
+ }
+}

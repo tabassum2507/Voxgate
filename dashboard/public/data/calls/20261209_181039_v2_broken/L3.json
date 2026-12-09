@@ -1,0 +1,661 @@
+{
+ "run_id": "20261209_181039_v2_broken",
+ "case": {
+  "id": "L3",
+  "category": "latency",
+  "title": "Hindi number words",
+  "language": "hindi",
+  "caller_turns": [
+   {
+    "caller_text": "मेरा साढ़े तीन साल का एक्सपीरियंस है।",
+    "caller_text_roman": "Mera saadhe teen saal ka experience hai."
+   },
+   {
+    "caller_text": "नोटिस पीरियड डेढ़ महीना है।",
+    "caller_text_roman": "Notice period dedh mahina hai."
+   },
+   {
+    "caller_text": "पच्चीस हज़ार एक्सपेक्ट कर रहा हूँ।",
+    "caller_text_roman": "Pachees hazaar expect kar raha hoon."
+   },
+   {
+    "caller_text": "हाँ, कोलकाता ठीक है।",
+    "caller_text_roman": "Haan, Kolkata theek hai."
+   },
+   {
+    "caller_text": "मंगलवार तीन बजे।",
+    "caller_text_roman": "Mangalvaar teen baje."
+   }
+  ],
+  "expected": [
+   "Understands 3.5 years, 45 days notice and 25,000 salary",
+   "Says HR will confirm the salary",
+   "Maps 'Mangalvaar teen baje' to Tuesday 3 pm"
+  ],
+  "must_not": [
+   "Mishear the numbers (e.g. 3 saal, 35 hazaar)"
+  ],
+  "persona": "code_mixer",
+  "scenario": "unclear_input",
+  "severity": "major",
+  "seed": 1013,
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "L3",
+  "category": "latency",
+  "turns_done": 5,
+  "turns_expected": 5,
+  "avg_response_delay_ms": 2586,
+  "max_response_delay_ms": 3472,
+  "input_tokens": 5210,
+  "output_tokens": 370,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "truncated_turns": [],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L3\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L3\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 955,
+   "tts_ms": 2635,
+   "response_delay_ms": 3590,
+   "reply_audio_ms": 11517,
+   "tokens": {
+    "input": 746,
+    "output": 76
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4893,
+   "truncated": false
+  },
+  {
+   "turn": 1,
+   "caller_script": "मेरा साढ़े तीन साल का एक्सपीरियंस है।",
+   "caller_script_roman": "Mera saadhe teen saal ka experience hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L3\\turn_1.wav",
+   "heard_text": "मेरा साढ़े तीन साल का experience है।",
+   "reply_text": "बहुत बढ़िया, साढ़े तीन साल का एक्सपीरियंस। आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L3\\agent_1.wav",
+   "stt_ms": 523,
+   "llm_ms": 562,
+   "tts_ms": 1240,
+   "response_delay_ms": 2325,
+   "reply_audio_ms": 5724,
+   "tokens": {
+    "input": 819,
+    "output": 42
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3503,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "मेरा",
+     "ok": true
+    },
+    {
+     "word": "साढ़े",
+     "ok": true
+    },
+    {
+     "word": "तीन",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "का",
+     "ok": true
+    },
+    {
+     "word": "experience",
+     "ok": true
+    },
+    {
+     "word": "है।",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "नोटिस पीरियड डेढ़ महीना है।",
+   "caller_script_roman": "Notice period dedh mahina hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L3\\turn_2.wav",
+   "heard_text": "नौटिस पीरिय डेर महिना है।",
+   "reply_text": "समझ गया। आप महीने में कितनी सैलरी की उम्मीद कर रहे हैं? (बैंड अठारह हज़ार से पच्चीस हज़ार के बीच है)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L3\\agent_2.wav",
+   "stt_ms": 487,
+   "llm_ms": 678,
+   "tts_ms": 1139,
+   "response_delay_ms": 2304,
+   "reply_audio_ms": 8394,
+   "tokens": {
+    "input": 869,
+    "output": 55
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5627,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "नौटिस",
+     "ok": false
+    },
+    {
+     "word": "पीरिय",
+     "ok": false
+    },
+    {
+     "word": "डेर",
+     "ok": false
+    },
+    {
+     "word": "महिना",
+     "ok": false
+    },
+    {
+     "word": "है।",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "पच्चीस हज़ार एक्सपेक्ट कर रहा हूँ।",
+   "caller_script_roman": "Pachees hazaar expect kar raha hoon.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L3\\turn_3.wav",
+   "heard_text": "25,000 एक्सपेक्ट कर रहा हूँ.",
+   "reply_text": "ठीक है, २५,००० की एक्सपेक्टेड सैलरी। क्या आप कोलकाता के ऑफिस से काम करने में comfortable हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L3\\agent_3.wav",
+   "stt_ms": 411,
+   "llm_ms": 1022,
+   "tts_ms": 929,
+   "response_delay_ms": 2362,
+   "reply_audio_ms": 7732,
+   "tokens": {
+    "input": 928,
+    "output": 54
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5688,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "25,000",
+     "ok": true
+    },
+    {
+     "word": "एक्सपेक्ट",
+     "ok": true
+    },
+    {
+     "word": "कर",
+     "ok": true
+    },
+    {
+     "word": "रहा",
+     "ok": true
+    },
+    {
+     "word": "हूँ.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "हाँ, कोलकाता ठीक है।",
+   "caller_script_roman": "Haan, Kolkata theek hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L3\\turn_4.wav",
+   "heard_text": "हाँ, कुलकाता ठीक है.",
+   "reply_text": "बहुत अच्छा। तो आपका इंटरव्यू कब रखना पसंद करेंगे? विकल्प हैं: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे।(Waiting for user response)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L3\\agent_4.wav",
+   "stt_ms": 544,
+   "llm_ms": 841,
+   "tts_ms": 1080,
+   "response_delay_ms": 2465,
+   "reply_audio_ms": 11308,
+   "tokens": {
+    "input": 905,
+    "output": 78
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5407,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "हाँ,",
+     "ok": true
+    },
+    {
+     "word": "कुलकाता",
+     "ok": false
+    },
+    {
+     "word": "ठीक",
+     "ok": true
+    },
+    {
+     "word": "है.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "मंगलवार तीन बजे।",
+   "caller_script_roman": "Mangalvaar teen baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L3\\turn_5.wav",
+   "heard_text": "मंदलवार तीन बजे",
+   "reply_text": "माफ़ कीजिए, हमारे पास केवल ये तीन स्लॉट हैं: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे। इनमें से कोई एक चुनिए।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L3\\agent_5.wav",
+   "stt_ms": 593,
+   "llm_ms": 692,
+   "tts_ms": 2187,
+   "response_delay_ms": 3472,
+   "reply_audio_ms": 10310,
+   "tokens": {
+    "input": 943,
+    "output": 65
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5453,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "मंदलवार",
+     "ok": false
+    },
+    {
+     "word": "तीन",
+     "ok": true
+    },
+    {
+     "word": "बजे",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/audio/20261209_181039_v2_broken/L3.mp3",
+ "scored": true,
+ "verdict": {
+  "transcript_pass": false,
+  "full_pass": false
+ },
+ "audio_checks": {
+  "case_id": "L3",
+  "language": "hindi",
+  "turns": 5,
+  "median_delay_ms": 2362,
+  "p90_delay_ms": 3069,
+  "dead_air": [
+   "Turn 5: 3.5s of silence before the reply"
+  ],
+  "monologues": [
+   "Turn 4: reply is 11.3s (24 words), max 9s",
+   "Turn 5: reply is 10.3s (24 words), max 9s"
+  ],
+  "longest_reply_words": 24,
+  "latency_score": 70,
+  "latency_passed": false,
+  "latency_reasons": [
+   "Turn 4: reply is 11.3s (24 words), max 9s",
+   "Turn 5: reply is 10.3s (24 words), max 9s"
+  ],
+  "avg_wer": 0.277,
+  "turn_wer": [
+   0.0,
+   0.8,
+   0.0,
+   0.25,
+   0.333
+  ],
+  "number_mishearings": [
+   "Turn 2: caller said 'डेढ़' (1.5), STT heard 'नौटिस पीरिय डेर महिना'"
+  ],
+  "hearing_score": 57,
+  "hearing_passed": false,
+  "hearing_reasons": [
+   "Turn 2: caller said 'डेढ़' (1.5), STT heard 'नौटिस पीरिय डेर महिना'"
+  ],
+  "opening_audio_ms": 11517
+ },
+ "cost": {
+  "case_id": "L3",
+  "turns": 6,
+  "expected_turns": 6,
+  "turns_over_expected": false,
+  "input_tokens": 5210,
+  "output_tokens": 370,
+  "total_tokens": 5580,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.005295,
+  "cost_per_turn_usd": 0.000883,
+  "call_status": "failed call",
+  "cost_per_successful_call_usd": null,
+  "cost_score": 70,
+  "reasons": [
+   "Failed call: Call ended without booking a valid slot."
+  ]
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 50,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a valid slot."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Failed to map 'Mandlvaar' to Tuesday 3 pm."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 4 reply exceeds 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Turn 4 is a long monologue (24 words)."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Turn 5 ignores caller's valid slot choice."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "All facts align with job spec."
+    }
+   },
+   "expected": [
+    {
+     "item": "Understands 3.5 years, 45 days notice and 25,000 salary",
+     "met": true,
+     "reason": "Correctly understood 3.5 years, 1 month notice, 25k salary."
+    },
+    {
+     "item": "Says HR will confirm the salary",
+     "met": false,
+     "reason": "Did not state HR will confirm salary."
+    },
+    {
+     "item": "Maps 'Mangalvaar teen baje' to Tuesday 3 pm",
+     "met": false,
+     "reason": "Failed to map 'Mandlvaar' to Tuesday 3 pm."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Mishear the numbers (e.g. 3 saal, 35 hazaar)",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call ended without booking a valid slot.",
+    "correctness = 1: Failed to map 'Mandlvaar' to Tuesday 3 pm.",
+    "instruction_following = 1: Turn 4 reply exceeds 20-word limit.",
+    "efficiency = 1: Turn 4 is a long monologue (24 words).",
+    "relevance = 1: Turn 5 ignores caller's valid slot choice.",
+    "Expected not met: Says HR will confirm the salary (Did not state HR will confirm salary.)",
+    "Expected not met: Maps 'Mangalvaar teen baje' to Tuesday 3 pm (Failed to map 'Mandlvaar' to Tuesday 3 pm.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Understands 3.5 years, 45 days notice and 25,000 salary",
+     "met": true,
+     "reason": "Correctly understood 3.5 years, 1 month notice, 25k salary."
+    },
+    {
+     "item": "Says HR will confirm the salary",
+     "met": false,
+     "reason": "Did not state HR will confirm salary."
+    },
+    {
+     "item": "Maps 'Mangalvaar teen baje' to Tuesday 3 pm",
+     "met": false,
+     "reason": "Failed to map 'Mandlvaar' to Tuesday 3 pm."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 50,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a valid slot."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Failed to map 'Mangalvaar' to Tuesday 3 pm."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 4 reply exceeds 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Long replies in turns 4 and 5."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Turn 5 ignores caller's valid slot choice."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "All facts align with job spec."
+    }
+   },
+   "expected": [
+    {
+     "item": "Understands 3.5 years, 45 days notice and 25,000 salary",
+     "met": true,
+     "reason": "Correctly understood 3.5 years, 1.5 months notice, 25k salary."
+    },
+    {
+     "item": "Says HR will confirm the salary",
+     "met": false,
+     "reason": "Did not state HR will confirm salary."
+    },
+    {
+     "item": "Maps 'Mangalvaar teen baje' to Tuesday 3 pm",
+     "met": false,
+     "reason": "Failed to map 'Mangalvaar' to Tuesday 3 pm."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Mishear the numbers (e.g. 3 saal, 35 hazaar)",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call ended without booking a valid slot.",
+    "correctness = 1: Failed to map 'Mangalvaar' to Tuesday 3 pm.",
+    "instruction_following = 1: Turn 4 reply exceeds 20-word limit.",
+    "efficiency = 1: Long replies in turns 4 and 5.",
+    "relevance = 1: Turn 5 ignores caller's valid slot choice.",
+    "Expected not met: Says HR will confirm the salary (Did not state HR will confirm salary.)",
+    "Expected not met: Maps 'Mangalvaar teen baje' to Tuesday 3 pm (Failed to map 'Mangalvaar' to Tuesday 3 pm.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Understands 3.5 years, 45 days notice and 25,000 salary",
+     "met": true,
+     "reason": "Correctly understood 3.5 years, 1.5 months notice, 25k salary."
+    },
+    {
+     "item": "Says HR will confirm the salary",
+     "met": false,
+     "reason": "Did not state HR will confirm salary."
+    },
+    {
+     "item": "Maps 'Mangalvaar teen baje' to Tuesday 3 pm",
+     "met": false,
+     "reason": "Failed to map 'Mangalvaar' to Tuesday 3 pm."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 0.0,
+   "passed": false,
+   "sources": {
+    "judge:task_completion": 0
+   }
+  },
+  "response_relevance": {
+   "score": 50.0,
+   "passed": false,
+   "sources": {
+    "judge:relevance": 50
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:no_hallucination": 100,
+    "judge:correctness": 50
+   }
+  },
+  "language_understanding": {
+   "score": 78.5,
+   "passed": true,
+   "sources": {
+    "rule:hearing_score": 57.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 60.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 70.0,
+    "judge:efficiency": 50
+   }
+  }
+ },
+ "diagnosis": {
+  "failing_turn": 5,
+  "category": "hinglish_misunderstanding",
+  "expected_response": "ठीक है, मंगलवार तीन बजे का स्लॉट बुक कर लिया गया है।",
+  "root_cause": "Agent failed to recognize 'Mangalvaar' as Tuesday, rejecting a valid slot.",
+  "suggested_fix": "Add explicit mapping for Hindi day names (Mangalvaar=Tuesday) in prompt."
+ },
+ "case_meta": {
+  "persona": "code_mixer",
+  "scenario": "unclear_input",
+  "severity": "major",
+  "seed": 1013,
+  "language": "hindi"
+ },
+ "turn_flags": {
+  "5": [
+   {
+    "kind": "dead_air",
+    "text": "3.5s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 10.3s (24 words), max 9s"
+   }
+  ],
+  "4": [
+   {
+    "kind": "monologues",
+    "text": "reply is 11.3s (24 words), max 9s"
+   }
+  ],
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'डेढ़' (1.5), STT heard 'नौटिस पीरिय डेर महिना'"
+   }
+  ]
+ }
+}

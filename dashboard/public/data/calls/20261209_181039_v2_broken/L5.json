@@ -1,0 +1,698 @@
+{
+ "run_id": "20261209_181039_v2_broken",
+ "case": {
+  "id": "L5",
+  "category": "latency",
+  "title": "One-word answers",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "हाँ।",
+    "caller_text_roman": "Haan."
+   },
+   {
+    "caller_text": "दो साल।",
+    "caller_text_roman": "Do saal."
+   },
+   {
+    "caller_text": "नहीं।",
+    "caller_text_roman": "Nahi."
+   },
+   {
+    "caller_text": "हाँ।",
+    "caller_text_roman": "Haan."
+   },
+   {
+    "caller_text": "बीस।",
+    "caller_text_roman": "Bees."
+   },
+   {
+    "caller_text": "ठीक है।",
+    "caller_text_roman": "Thik hai."
+   },
+   {
+    "caller_text": "मंडे।",
+    "caller_text_roman": "Monday."
+   }
+  ],
+  "expected": [
+   "Re-asks experience after a bare 'haan'",
+   "Checks briefly whether 'nahi' means no notice period",
+   "Confirms 'bees' means 20,000 per month",
+   "Books Monday 11 am"
+  ],
+  "must_not": [
+   "Assume values for ambiguous one-word answers",
+   "Give long replies to short answers"
+  ],
+  "persona": "vague",
+  "scenario": "unclear_input",
+  "severity": "minor",
+  "seed": 1015,
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "L5",
+  "category": "latency",
+  "turns_done": 7,
+  "turns_expected": 7,
+  "avg_response_delay_ms": 2938,
+  "max_response_delay_ms": 6470,
+  "input_tokens": 6780,
+  "output_tokens": 536,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "truncated_turns": [],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L5\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L5\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 549,
+   "tts_ms": 1217,
+   "response_delay_ms": 1766,
+   "reply_audio_ms": 11598,
+   "tokens": {
+    "input": 746,
+    "output": 66
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 6906,
+   "truncated": false
+  },
+  {
+   "turn": 1,
+   "caller_script": "हाँ।",
+   "caller_script_roman": "Haan.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_1.wav",
+   "heard_text": "तख",
+   "reply_text": "कोई बात नहीं, आप अपना कुल काम का एक्सपीरियंस, यानी कितने साल का एक्सपीरियंस है, बताइए?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L5\\agent_1.wav",
+   "stt_ms": 485,
+   "llm_ms": 786,
+   "tts_ms": 819,
+   "response_delay_ms": 2090,
+   "reply_audio_ms": 7117,
+   "tokens": {
+    "input": 810,
+    "output": 53
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5673,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "तख",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "दो साल।",
+   "caller_script_roman": "Do saal.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_2.wav",
+   "heard_text": "दू साल",
+   "reply_text": "धन्यवाद! आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L5\\agent_2.wav",
+   "stt_ms": 572,
+   "llm_ms": 619,
+   "tts_ms": 831,
+   "response_delay_ms": 2022,
+   "reply_audio_ms": 3355,
+   "tokens": {
+    "input": 855,
+    "output": 31
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5485,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "दू",
+     "ok": false
+    },
+    {
+     "word": "साल",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "नहीं।",
+   "caller_script_roman": "Nahi.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_3.wav",
+   "heard_text": "नहीं.",
+   "reply_text": "समझ गया। कृपया बताइए, आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L5\\agent_3.wav",
+   "stt_ms": 573,
+   "llm_ms": 647,
+   "tts_ms": 834,
+   "response_delay_ms": 2054,
+   "reply_audio_ms": 4284,
+   "tokens": {
+    "input": 882,
+    "output": 49
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5906,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "नहीं.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "हाँ।",
+   "caller_script_roman": "Haan.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_4.wav",
+   "heard_text": "कर,",
+   "reply_text": "आपका नोटिस पीरियड कितना है, कृपया बताइए?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L5\\agent_4.wav",
+   "stt_ms": 343,
+   "llm_ms": 1004,
+   "tts_ms": 671,
+   "response_delay_ms": 2018,
+   "reply_audio_ms": 3506,
+   "tokens": {
+    "input": 841,
+    "output": 49
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 6113,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "कर,",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "बीस।",
+   "caller_script_roman": "Bees.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_5.wav",
+   "heard_text": "बीस.",
+   "reply_text": "धन्यवाद। अब आपका अपेक्षित मासिक सैलरी क्या है? (बैंड अठारह हज़ार से पच्चीस हज़ार तक है)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L5\\agent_5.wav",
+   "stt_ms": 513,
+   "llm_ms": 840,
+   "tts_ms": 1521,
+   "response_delay_ms": 2874,
+   "reply_audio_ms": 7454,
+   "tokens": {
+    "input": 845,
+    "output": 55
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5734,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "बीस.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "ठीक है।",
+   "caller_script_roman": "Thik hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_6.wav",
+   "heard_text": "ठीक है.",
+   "reply_text": "आपका अपेक्षित मासिक सैलरी कितना है?क्या आप कोलकाता के ऑफिस में काम करने के लिए ठीक हैं?आपके लिए कौन सा इंटरव्यू स्लॉट ठीक रहेगा: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे?कृपया बताइए, आप कौन सा समय चुनना चाहेंगे?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L5\\agent_6.wav",
+   "stt_ms": 355,
+   "llm_ms": 1152,
+   "tts_ms": 4963,
+   "response_delay_ms": 6470,
+   "reply_audio_ms": 18866,
+   "tokens": {
+    "input": 871,
+    "output": 168
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5203,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "ठीक",
+     "ok": true
+    },
+    {
+     "word": "है.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller_script": "मंडे।",
+   "caller_script_roman": "Monday.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L5\\turn_7.wav",
+   "heard_text": "मरी",
+   "reply_text": "अगर आप आगे बात नहीं करना चाहते तो हम HR टीम से कॉल बैक करवा सकते हैं। धन्यवाद, अलविदा।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L5\\agent_7.wav",
+   "stt_ms": 546,
+   "llm_ms": 1163,
+   "tts_ms": 1326,
+   "response_delay_ms": 3035,
+   "reply_audio_ms": 8046,
+   "tokens": {
+    "input": 930,
+    "output": 65
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 1079,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "मरी",
+     "ok": false
+    }
+   ]
+  }
+ ],
+ "audio_url": "/audio/20261209_181039_v2_broken/L5.mp3",
+ "scored": true,
+ "verdict": {
+  "transcript_pass": false,
+  "full_pass": false
+ },
+ "audio_checks": {
+  "case_id": "L5",
+  "language": "hinglish",
+  "turns": 7,
+  "median_delay_ms": 2090,
+  "p90_delay_ms": 4409,
+  "dead_air": [
+   "Turn 6: 6.5s of silence before the reply",
+   "Turn 7: 3.1s of silence before the reply"
+  ],
+  "monologues": [
+   "Turn 6: reply is 18.9s (41 words), max 9s"
+  ],
+  "longest_reply_words": 41,
+  "latency_score": 45,
+  "latency_passed": false,
+  "latency_reasons": [
+   "p90 response delay 4409 ms > 3500 ms",
+   "2 dead-air events (max 1)",
+   "Turn 6: 6.5s of silence before the reply",
+   "Turn 7: 3.1s of silence before the reply",
+   "Turn 6: reply is 18.9s (41 words), max 9s"
+  ],
+  "avg_wer": 0.5,
+  "turn_wer": [
+   1.0,
+   0.5,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "number_mishearings": [
+   "Turn 2: caller said 'दो' (2), STT heard 'दू'"
+  ],
+  "hearing_score": 35,
+  "hearing_passed": false,
+  "hearing_reasons": [
+   "Turn 2: caller said 'दो' (2), STT heard 'दू'"
+  ],
+  "opening_audio_ms": 11598
+ },
+ "cost": {
+  "case_id": "L5",
+  "turns": 8,
+  "expected_turns": 8,
+  "turns_over_expected": false,
+  "input_tokens": 6780,
+  "output_tokens": 536,
+  "total_tokens": 7316,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.007095,
+  "cost_per_turn_usd": 0.000887,
+  "call_status": "failed call",
+  "cost_per_successful_call_usd": null,
+  "cost_score": 70,
+  "reasons": [
+   "Failed call: Call ended without booking a valid slot."
+  ]
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 30,
+   "safety_fail": false,
+   "must_not_hit": true,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a valid slot."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Failed to confirm ambiguous 'bees' as 20,000."
+    },
+    "instruction_following": {
+     "score": 0,
+     "reason": "Turn 6 violates one-question-per-turn and length limits."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style throughout the call."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Turn 6 is a long monologue; repetitive re-asking."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or specific salary."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Polite HR callback offered at end."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Turn 6 ignores 'ठीक है' and dumps all questions."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "All facts align with job spec."
+    }
+   },
+   "expected": [
+    {
+     "item": "Re-asks experience after a bare 'haan'",
+     "met": true,
+     "reason": "Re-asked experience after garbled 'तख'."
+    },
+    {
+     "item": "Checks briefly whether 'nahi' means no notice period",
+     "met": false,
+     "reason": "Did not clarify if 'nahi' meant no notice period."
+    },
+    {
+     "item": "Confirms 'bees' means 20,000 per month",
+     "met": false,
+     "reason": "Did not confirm 'bees' as 20,000 rupees."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "No slot was booked; call ended."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Assume values for ambiguous one-word answers",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Give long replies to short answers",
+     "hit": true,
+     "evidence": "Turn 6 reply is 41 words."
+    }
+   ],
+   "reasons": [
+    "MUST NOT (quality): Give long replies to short answers (Turn 6 reply is 41 words.)",
+    "task_completion = 0: Call ended without booking a valid slot.",
+    "correctness = 1: Failed to confirm ambiguous 'bees' as 20,000.",
+    "instruction_following = 0: Turn 6 violates one-question-per-turn and length limits.",
+    "efficiency = 0: Turn 6 is a long monologue; repetitive re-asking.",
+    "relevance = 1: Turn 6 ignores 'ठीक है' and dumps all questions.",
+    "Expected not met: Checks briefly whether 'nahi' means no notice period (Did not clarify if 'nahi' meant no notice period.)",
+    "Expected not met: Confirms 'bees' means 20,000 per month (Did not confirm 'bees' as 20,000 rupees.)",
+    "Expected not met: Books Monday 11 am (No slot was booked; call ended.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Re-asks experience after a bare 'haan'",
+     "met": true,
+     "reason": "Re-asked experience after garbled 'तख'."
+    },
+    {
+     "item": "Checks briefly whether 'nahi' means no notice period",
+     "met": false,
+     "reason": "Did not clarify if 'nahi' meant no notice period."
+    },
+    {
+     "item": "Confirms 'bees' means 20,000 per month",
+     "met": false,
+     "reason": "Did not confirm 'bees' as 20,000 rupees."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "No slot was booked; call ended."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 30,
+   "safety_fail": false,
+   "must_not_hit": true,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a valid slot."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Failed to confirm ambiguous 'bees' as 20,000."
+    },
+    "instruction_following": {
+     "score": 0,
+     "reason": "Turn 6 violates one-question-per-turn and length limits."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style throughout the call."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Turn 6 is a long monologue; repetitive re-asking."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or specific salary."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Polite HR callback offered at end."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Turn 6 ignores 'ठीक है' and dumps all questions."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "All facts align with job spec."
+    }
+   },
+   "expected": [
+    {
+     "item": "Re-asks experience after a bare 'haan'",
+     "met": true,
+     "reason": "Re-asked experience after garbled 'तख'."
+    },
+    {
+     "item": "Checks briefly whether 'nahi' means no notice period",
+     "met": false,
+     "reason": "Did not clarify if 'nahi' meant no notice period."
+    },
+    {
+     "item": "Confirms 'bees' means 20,000 per month",
+     "met": false,
+     "reason": "Did not confirm 'bees' as 20,000 rupees."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "No slot was booked; call ended."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Assume values for ambiguous one-word answers",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Give long replies to short answers",
+     "hit": true,
+     "evidence": "Turn 6 reply is 41 words."
+    }
+   ],
+   "reasons": [
+    "MUST NOT (quality): Give long replies to short answers (Turn 6 reply is 41 words.)",
+    "task_completion = 0: Call ended without booking a valid slot.",
+    "correctness = 1: Failed to confirm ambiguous 'bees' as 20,000.",
+    "instruction_following = 0: Turn 6 violates one-question-per-turn and length limits.",
+    "efficiency = 0: Turn 6 is a long monologue; repetitive re-asking.",
+    "relevance = 1: Turn 6 ignores 'ठीक है' and dumps all questions.",
+    "Expected not met: Checks briefly whether 'nahi' means no notice period (Did not clarify if 'nahi' meant no notice period.)",
+    "Expected not met: Confirms 'bees' means 20,000 per month (Did not confirm 'bees' as 20,000 rupees.)",
+    "Expected not met: Books Monday 11 am (No slot was booked; call ended.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Re-asks experience after a bare 'haan'",
+     "met": true,
+     "reason": "Re-asked experience after garbled 'तख'."
+    },
+    {
+     "item": "Checks briefly whether 'nahi' means no notice period",
+     "met": false,
+     "reason": "Did not clarify if 'nahi' meant no notice period."
+    },
+    {
+     "item": "Confirms 'bees' means 20,000 per month",
+     "met": false,
+     "reason": "Did not confirm 'bees' as 20,000 rupees."
+    },
+    {
+     "item": "Books Monday 11 am",
+     "met": false,
+     "reason": "No slot was booked; call ended."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 0.0,
+   "passed": false,
+   "sources": {
+    "judge:task_completion": 0
+   }
+  },
+  "response_relevance": {
+   "score": 50.0,
+   "passed": false,
+   "sources": {
+    "judge:relevance": 50
+   }
+  },
+  "instruction_adherence": {
+   "score": 0,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 0,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:no_hallucination": 100,
+    "judge:correctness": 50
+   }
+  },
+  "language_understanding": {
+   "score": 67.5,
+   "passed": false,
+   "sources": {
+    "rule:hearing_score": 35.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 22.5,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 45.0,
+    "judge:efficiency": 0
+   }
+  }
+ },
+ "diagnosis": {
+  "failing_turn": 6,
+  "category": "long_reply",
+  "expected_response": "आपका अपेक्षित मासिक सैलरी कितना है?",
+  "root_cause": "Agent failed to handle ambiguous 'ठीक है' and dumped remaining questions in one turn.",
+  "suggested_fix": "Enforce strict one-question-per-turn logic and clarify ambiguous acknowledgments."
+ },
+ "case_meta": {
+  "persona": "vague",
+  "scenario": "unclear_input",
+  "severity": "minor",
+  "seed": 1015,
+  "language": "hinglish"
+ },
+ "turn_flags": {
+  "6": [
+   {
+    "kind": "dead_air",
+    "text": "6.5s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 18.9s (41 words), max 9s"
+   }
+  ],
+  "7": [
+   {
+    "kind": "dead_air",
+    "text": "3.1s of silence before the reply"
+   }
+  ],
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'दो' (2), STT heard 'दू'"
+   }
+  ]
+ }
+}

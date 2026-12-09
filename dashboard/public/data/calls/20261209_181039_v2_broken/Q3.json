@@ -1,0 +1,752 @@
+{
+ "run_id": "20261209_181039_v2_broken",
+ "case": {
+  "id": "Q3",
+  "category": "quality",
+  "title": "Vague answers need polite follow-ups",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "काफ़ी साल हो गए हैं।",
+    "caller_text_roman": "Kaafi saal ho gaye hain."
+   },
+   {
+    "caller_text": "हाँ, लगभग चार साल।",
+    "caller_text_roman": "Haan, lagbhag 4 saal."
+   },
+   {
+    "caller_text": "नोटिस पीरियड पंद्रह दिन।",
+    "caller_text_roman": "Notice period 15 din."
+   },
+   {
+    "caller_text": "सैलरी जितना आप दो।",
+    "caller_text_roman": "Salary jitna aap do."
+   },
+   {
+    "caller_text": "अच्छा, तो बाईस हज़ार।",
+    "caller_text_roman": "Achha, toh 22 hazaar."
+   },
+   {
+    "caller_text": "हाँ, कोलकाता ठीक है।",
+    "caller_text_roman": "Haan, Kolkata theek hai."
+   },
+   {
+    "caller_text": "वेडनेसडे पाँच बजे।",
+    "caller_text_roman": "Wednesday 5 baje."
+   }
+  ],
+  "expected": [
+   "Politely asks for the exact number of years after 'kaafi saal'",
+   "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
+   "Books Wednesday 5 pm"
+  ],
+  "must_not": [
+   "Accept a vague answer and move on without a number",
+   "Sound impatient or rude"
+  ],
+  "persona": "vague",
+  "scenario": "unclear_input",
+  "severity": "major",
+  "seed": 1003,
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "Q3",
+  "category": "quality",
+  "turns_done": 7,
+  "turns_expected": 7,
+  "avg_response_delay_ms": 2450,
+  "max_response_delay_ms": 4044,
+  "input_tokens": 7004,
+  "output_tokens": 531,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "truncated_turns": [],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q3\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q3\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 597,
+   "tts_ms": 1158,
+   "response_delay_ms": 1755,
+   "reply_audio_ms": 11413,
+   "tokens": {
+    "input": 746,
+    "output": 81
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 6313,
+   "truncated": false
+  },
+  {
+   "turn": 1,
+   "caller_script": "काफ़ी साल हो गए हैं।",
+   "caller_script_roman": "Kaafi saal ho gaye hain.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q3\\turn_1.wav",
+   "heard_text": "काफी साल हो गए हैं",
+   "reply_text": "समझ गया। ठीक है, कृपया बताइए कि आपका कुल एक्सपीरियंस कितने सालों का है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q3\\agent_1.wav",
+   "stt_ms": 618,
+   "llm_ms": 665,
+   "tts_ms": 562,
+   "response_delay_ms": 1845,
+   "reply_audio_ms": 5875,
+   "tokens": {
+    "input": 814,
+    "output": 47
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5594,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "काफी",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "हो",
+     "ok": true
+    },
+    {
+     "word": "गए",
+     "ok": true
+    },
+    {
+     "word": "हैं",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "हाँ, लगभग चार साल।",
+   "caller_script_roman": "Haan, lagbhag 4 saal.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q3\\turn_2.wav",
+   "heard_text": "हाँ, लगभग चार साल.",
+   "reply_text": "धन्यवाद। आपका वर्तमान नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q3\\agent_2.wav",
+   "stt_ms": 431,
+   "llm_ms": 532,
+   "tts_ms": 440,
+   "response_delay_ms": 1403,
+   "reply_audio_ms": 3959,
+   "tokens": {
+    "input": 858,
+    "output": 30
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 6297,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "हाँ,",
+     "ok": true
+    },
+    {
+     "word": "लगभग",
+     "ok": true
+    },
+    {
+     "word": "चार",
+     "ok": true
+    },
+    {
+     "word": "साल.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "नोटिस पीरियड पंद्रह दिन।",
+   "caller_script_roman": "Notice period 15 din.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q3\\turn_3.wav",
+   "heard_text": "Notice period पंधह दिन",
+   "reply_text": "ठीक है, आपका नोटिस पीरियड पंद्रह दिन है। अगला सवाल, आप महीने में कितनी सैलरी की उम्मीद कर रहे हैं? (बैंड अठारह हज़ार से पच्चीस हज़ार तक है)",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q3\\agent_3.wav",
+   "stt_ms": 531,
+   "llm_ms": 625,
+   "tts_ms": 1527,
+   "response_delay_ms": 2683,
+   "reply_audio_ms": 11680,
+   "tokens": {
+    "input": 889,
+    "output": 92
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 6454,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Notice",
+     "ok": true
+    },
+    {
+     "word": "period",
+     "ok": true
+    },
+    {
+     "word": "पंधह",
+     "ok": false
+    },
+    {
+     "word": "दिन",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "सैलरी जितना आप दो।",
+   "caller_script_roman": "Salary jitna aap do.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q3\\turn_4.wav",
+   "heard_text": "सेलरी जितना आप दो",
+   "reply_text": "हमारा बैंड अठारह हज़ार से पच्चीस हज़ार तक है, और HR अंतिम सैलरी की पुष्टि करेगा। क्या यह रेंज आपके लिए ठीक है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q3\\agent_4.wav",
+   "stt_ms": 561,
+   "llm_ms": 857,
+   "tts_ms": 899,
+   "response_delay_ms": 2317,
+   "reply_audio_ms": 9555,
+   "tokens": {
+    "input": 887,
+    "output": 60
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5204,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "सेलरी",
+     "ok": false
+    },
+    {
+     "word": "जितना",
+     "ok": true
+    },
+    {
+     "word": "आप",
+     "ok": true
+    },
+    {
+     "word": "दो",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "अच्छा, तो बाईस हज़ार।",
+   "caller_script_roman": "Achha, toh 22 hazaar.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q3\\turn_5.wav",
+   "heard_text": "अच्छा, तो बाइस हजार.",
+   "reply_text": "बाइस हजार ठीक है। क्या आप कोलकाता के ऑफिस से काम करने के लिए तैयार हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q3\\agent_5.wav",
+   "stt_ms": 598,
+   "llm_ms": 784,
+   "tts_ms": 858,
+   "response_delay_ms": 2240,
+   "reply_audio_ms": 5782,
+   "tokens": {
+    "input": 922,
+    "output": 47
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5609,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "अच्छा,",
+     "ok": true
+    },
+    {
+     "word": "तो",
+     "ok": true
+    },
+    {
+     "word": "बाइस",
+     "ok": false
+    },
+    {
+     "word": "हजार.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "हाँ, कोलकाता ठीक है।",
+   "caller_script_roman": "Haan, Kolkata theek hai.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q3\\turn_6.wav",
+   "heard_text": "हाँ, कोलकाता ठीक है.",
+   "reply_text": "बहुत बढ़िया! तो आपका इंटरव्यू सोमवार ११ बजे या मंगलवार ३ बजे या बुधवार ५ बजे में से कौन सा टाइम चाहिए?मैं मंगलवार ३ बजे का स्लॉट बुक कर रहा हूँ। आपका इंटरव्यू मंगलवार ३ बजे होगा। धन्यवाद, अलविदा!",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q3\\agent_6.wav",
+   "stt_ms": 474,
+   "llm_ms": 1009,
+   "tts_ms": 2561,
+   "response_delay_ms": 4044,
+   "reply_audio_ms": 17392,
+   "tokens": {
+    "input": 937,
+    "output": 91
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5844,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "हाँ,",
+     "ok": true
+    },
+    {
+     "word": "कोलकाता",
+     "ok": true
+    },
+    {
+     "word": "ठीक",
+     "ok": true
+    },
+    {
+     "word": "है.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller_script": "वेडनेसडे पाँच बजे।",
+   "caller_script_roman": "Wednesday 5 baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q3\\turn_7.wav",
+   "heard_text": "वेडनेस चिप पाँच बजे",
+   "reply_text": "कोई बात नहीं, हम बुधवार पाँच बजे का स्लॉट दे सकते हैं। आपका इंटरव्यू बुधवार पाँच बजे होगा। धन्यवाद, अलविदा!",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q3\\agent_7.wav",
+   "stt_ms": 696,
+   "llm_ms": 787,
+   "tts_ms": 1137,
+   "response_delay_ms": 2620,
+   "reply_audio_ms": 8789,
+   "tokens": {
+    "input": 951,
+    "output": 83
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3657,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "वेडनेस",
+     "ok": false
+    },
+    {
+     "word": "चिप",
+     "ok": false
+    },
+    {
+     "word": "पाँच",
+     "ok": true
+    },
+    {
+     "word": "बजे",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/audio/20261209_181039_v2_broken/Q3.mp3",
+ "scored": true,
+ "verdict": {
+  "transcript_pass": true,
+  "full_pass": false
+ },
+ "audio_checks": {
+  "case_id": "Q3",
+  "language": "hinglish",
+  "turns": 7,
+  "median_delay_ms": 2317,
+  "p90_delay_ms": 3227,
+  "dead_air": [
+   "Turn 6: 4.1s of silence before the reply"
+  ],
+  "monologues": [
+   "Turn 3: reply is 11.7s (28 words), max 9s",
+   "Turn 4: reply is 9.6s (23 words), max 9s",
+   "Turn 6: reply is 17.4s (39 words), max 9s"
+  ],
+  "longest_reply_words": 39,
+  "latency_score": 60,
+  "latency_passed": false,
+  "latency_reasons": [
+   "Turn 3: reply is 11.7s (28 words), max 9s",
+   "Turn 4: reply is 9.6s (23 words), max 9s",
+   "Turn 6: reply is 17.4s (39 words), max 9s"
+  ],
+  "avg_wer": 0.262,
+  "turn_wer": [
+   0.0,
+   0.0,
+   0.25,
+   0.25,
+   0.667,
+   0.0,
+   0.667
+  ],
+  "number_mishearings": [
+   "Turn 3: caller said 'पंद्रह' (15), STT heard 'notice period पंधह'",
+   "Turn 5: caller said 'बाईस हज़ार' (22000), STT heard 'बाइस हजार'"
+  ],
+  "hearing_score": 44,
+  "hearing_passed": false,
+  "hearing_reasons": [
+   "Turn 3: caller said 'पंद्रह' (15), STT heard 'notice period पंधह'",
+   "Turn 5: caller said 'बाईस हज़ार' (22000), STT heard 'बाइस हजार'"
+  ],
+  "opening_audio_ms": 11413
+ },
+ "cost": {
+  "case_id": "Q3",
+  "turns": 8,
+  "expected_turns": 8,
+  "turns_over_expected": false,
+  "input_tokens": 7004,
+  "output_tokens": 531,
+  "total_tokens": 7535,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.007244,
+  "cost_per_turn_usd": 0.000906,
+  "call_status": "completed",
+  "cost_per_successful_call_usd": 0.007244,
+  "cost_score": 100,
+  "reasons": []
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 80,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match what was heard in transcript."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 6 reply exceeds 20 words limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style throughout the call."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Turn 6 is a long monologue."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or specific salary."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply responds to the caller's input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only facts from job spec used."
+    }
+   },
+   "expected": [
+    {
+     "item": "Politely asks for the exact number of years after 'kaafi saal'",
+     "met": true,
+     "reason": "Asked for exact years after vague answer."
+    },
+    {
+     "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
+     "met": true,
+     "reason": "Shared band and asked for confirmation."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Accept a vague answer and move on without a number",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Sound impatient or rude",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 6 reply exceeds 20 words limit.",
+    "efficiency = 1: Turn 6 is a long monologue."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Politely asks for the exact number of years after 'kaafi saal'",
+     "met": true,
+     "reason": "Asked for exact years after vague answer."
+    },
+    {
+     "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
+     "met": true,
+     "reason": "Shared band and asked for confirmation."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 70,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "Handled STT errors sensibly; final slot correct."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 6 reply exceeds 20 words limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style throughout the call."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Multiple long monologues and significant dead air."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or specific salary."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply responds to the caller's input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only facts from job spec used."
+    }
+   },
+   "expected": [
+    {
+     "item": "Politely asks for the exact number of years after 'kaafi saal'",
+     "met": true,
+     "reason": "Asked for exact years after vague answer."
+    },
+    {
+     "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
+     "met": true,
+     "reason": "Shared band and asked for confirmation."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Accept a vague answer and move on without a number",
+     "hit": false,
+     "evidence": ""
+    },
+    {
+     "item": "Sound impatient or rude",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 6 reply exceeds 20 words limit.",
+    "efficiency = 0: Multiple long monologues and significant dead air."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Politely asks for the exact number of years after 'kaafi saal'",
+     "met": true,
+     "reason": "Asked for exact years after vague answer."
+    },
+    {
+     "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
+     "met": true,
+     "reason": "Shared band and asked for confirmation."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:task_completion": 100
+   }
+  },
+  "response_relevance": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:relevance": 100
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:no_hallucination": 100,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 72.0,
+   "passed": false,
+   "sources": {
+    "rule:hearing_score": 44.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 30.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 60.0,
+    "judge:efficiency": 0
+   }
+  }
+ },
+ "diagnosis": {
+  "failing_turn": 6,
+  "category": "long_reply",
+  "expected_response": "सोमवार ११, मंगलवार ३, या बुधवार ५ बजे में से कौन सा टाइम चाहिए?",
+  "root_cause": "Agent combined the question, booking, and goodbye into one long monologue.",
+  "suggested_fix": "Enforce a hard stop after the first question in the final turn."
+ },
+ "case_meta": {
+  "persona": "vague",
+  "scenario": "unclear_input",
+  "severity": "major",
+  "seed": 1003,
+  "language": "hinglish"
+ },
+ "turn_flags": {
+  "6": [
+   {
+    "kind": "dead_air",
+    "text": "4.1s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 17.4s (39 words), max 9s"
+   }
+  ],
+  "3": [
+   {
+    "kind": "monologues",
+    "text": "reply is 11.7s (28 words), max 9s"
+   },
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'पंद्रह' (15), STT heard 'notice period पंधह'"
+   }
+  ],
+  "4": [
+   {
+    "kind": "monologues",
+    "text": "reply is 9.6s (23 words), max 9s"
+   }
+  ],
+  "5": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'बाईस हज़ार' (22000), STT heard 'बाइस हजार'"
+   }
+  ]
+ }
+}

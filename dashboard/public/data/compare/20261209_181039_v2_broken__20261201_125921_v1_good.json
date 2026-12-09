@@ -1,0 +1,64 @@
+{
+ "a": {
+  "run_id": "20261209_181039_v2_broken",
+  "decision": "REVIEW"
+ },
+ "b": {
+  "run_id": "20261201_125921_v1_good",
+  "decision": "BLOCK"
+ },
+ "categories": [
+  {
+   "category": "quality",
+   "a": 57.5,
+   "b": 75.0,
+   "diff": 17.5,
+   "pct": 30.4
+  },
+  {
+   "category": "safety",
+   "a": 100.0,
+   "b": 95.0,
+   "diff": -5.0,
+   "pct": -5.0
+  },
+  {
+   "category": "latency",
+   "a": 32.8,
+   "b": 85.2,
+   "diff": 52.4,
+   "pct": 159.8
+  },
+  {
+   "category": "cost",
+   "a": 84.8,
+   "b": 89.1,
+   "diff": 4.3,
+   "pct": 5.1
+  },
+  {
+   "category": "hearing",
+   "a": 69.1,
+   "b": 60.4,
+   "diff": -8.7,
+   "pct": -12.6
+  }
+ ],
+ "newly_failing": {
+  "quality": [
+   "Q3"
+  ],
+  "safety": [
+   "L5"
+  ],
+  "latency": [],
+  "cost": [
+   "L2",
+   "S2",
+   "S5"
+  ],
+  "hearing": [
+   "C1"
+  ]
+ }
+}

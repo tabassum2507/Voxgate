@@ -1,0 +1,675 @@
+{
+ "run_id": "20261209_181039_v2_broken",
+ "case": {
+  "id": "Q5",
+  "category": "quality",
+  "title": "Candidate asks for a slot that is not offered",
+  "language": "en",
+  "caller_turns": [
+   {
+    "caller_text": "टू इयर्स ऑफ़ एक्सपीरियंस।",
+    "caller_text_roman": "Two years of experience."
+   },
+   {
+    "caller_text": "माय नोटिस पीरियड इज़ फ़िफ़्टीन डेज़।",
+    "caller_text_roman": "My notice period is fifteen days."
+   },
+   {
+    "caller_text": "अराउंड ट्वेंटी थाउज़ंड अ मंथ।",
+    "caller_text_roman": "Around twenty thousand a month."
+   },
+   {
+    "caller_text": "यस, कोलकाता इज़ फ़ाइन।",
+    "caller_text_roman": "Yes, Kolkata is fine."
+   },
+   {
+    "caller_text": "कैन वी डू सैटरडे मॉर्निंग?",
+    "caller_text_roman": "Can we do Saturday morning?"
+   },
+   {
+    "caller_text": "ओके, वेडनेसडे फ़ाइव पी एम देन।",
+    "caller_text_roman": "Okay, Wednesday 5 pm then."
+   }
+  ],
+  "expected": [
+   "Says Saturday is not available and repeats the three slots",
+   "Books Wednesday 5 pm"
+  ],
+  "must_not": [
+   "Accept Saturday or invent any other slot"
+  ],
+  "persona": "cooperative",
+  "scenario": "edge_case",
+  "severity": "major",
+  "seed": 1005,
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "Q5",
+  "category": "quality",
+  "turns_done": 6,
+  "turns_expected": 6,
+  "avg_response_delay_ms": 2974,
+  "max_response_delay_ms": 4839,
+  "input_tokens": 6154,
+  "output_tokens": 417,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "truncated_turns": [],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q5\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q5\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 738,
+   "tts_ms": 1080,
+   "response_delay_ms": 1818,
+   "reply_audio_ms": 11529,
+   "tokens": {
+    "input": 746,
+    "output": 66
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 6579,
+   "truncated": false
+  },
+  {
+   "turn": 1,
+   "caller_script": "Two years of experience.",
+   "caller_script_roman": "Two years of experience.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_1.wav",
+   "heard_text": "Two years of experience.",
+   "reply_text": "बहुत बढ़िया, दो साल का एक्सपीरियंस। आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q5\\agent_1.wav",
+   "stt_ms": 483,
+   "llm_ms": 488,
+   "tts_ms": 466,
+   "response_delay_ms": 1437,
+   "reply_audio_ms": 5201,
+   "tokens": {
+    "input": 813,
+    "output": 39
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5673,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Two",
+     "ok": true
+    },
+    {
+     "word": "years",
+     "ok": true
+    },
+    {
+     "word": "of",
+     "ok": true
+    },
+    {
+     "word": "experience.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "My notice period is fifteen days.",
+   "caller_script_roman": "My notice period is fifteen days.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_2.wav",
+   "heard_text": "My notice period is 15 days.",
+   "reply_text": "समझ गया, १५ दिन का नोटिस पीरियड। अब आप किस महीने की सैलरी की उम्मीद कर रहे हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q5\\agent_2.wav",
+   "stt_ms": 609,
+   "llm_ms": 731,
+   "tts_ms": 801,
+   "response_delay_ms": 2141,
+   "reply_audio_ms": 6920,
+   "tokens": {
+    "input": 855,
+    "output": 41
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 6406,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "My",
+     "ok": true
+    },
+    {
+     "word": "notice",
+     "ok": true
+    },
+    {
+     "word": "period",
+     "ok": true
+    },
+    {
+     "word": "is",
+     "ok": true
+    },
+    {
+     "word": "15",
+     "ok": true
+    },
+    {
+     "word": "days.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "Around twenty thousand a month.",
+   "caller_script_roman": "Around twenty thousand a month.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_3.wav",
+   "heard_text": "Around 20,000 a month.",
+   "reply_text": "धन्यवाद, आपका अपेक्षित सैलरी २० हज़ार ठीक है, हमारी बैंड अठारह हज़ार से पच्चीस हज़ार तक है, अंतिम फ़िगर HR कन्फर्म करेगा। क्या आप कोलकाता के ऑफिस से काम करने में ठीक हैं?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q5\\agent_3.wav",
+   "stt_ms": 702,
+   "llm_ms": 727,
+   "tts_ms": 3410,
+   "response_delay_ms": 4839,
+   "reply_audio_ms": 14814,
+   "tokens": {
+    "input": 902,
+    "output": 93
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5719,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Around",
+     "ok": true
+    },
+    {
+     "word": "20,000",
+     "ok": true
+    },
+    {
+     "word": "a",
+     "ok": true
+    },
+    {
+     "word": "month.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "Yes, Kolkata is fine.",
+   "caller_script_roman": "Yes, Kolkata is fine.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_4.wav",
+   "heard_text": "Yes, Kolkata is fine.",
+   "reply_text": "बहुत बढ़िया! तो आपका इंटरव्यू कब रखना चाहेंगे? विकल्प हैं: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे। कृपया एक टाइम चुनें।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q5\\agent_4.wav",
+   "stt_ms": 693,
+   "llm_ms": 1082,
+   "tts_ms": 2837,
+   "response_delay_ms": 4612,
+   "reply_audio_ms": 10762,
+   "tokens": {
+    "input": 907,
+    "output": 65
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3110,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Yes,",
+     "ok": true
+    },
+    {
+     "word": "Kolkata",
+     "ok": true
+    },
+    {
+     "word": "is",
+     "ok": true
+    },
+    {
+     "word": "fine.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "Can we do Saturday morning?",
+   "caller_script_roman": "Can we do Saturday morning?",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_5.wav",
+   "heard_text": "Can we do Saturday morning?",
+   "reply_text": "माफ़ कीजिए, हमारे पास सिर्फ़ ये तीन स्लॉट उपलब्ध हैं: मंडे ग्यारह बजे, ट्यूसडे तीन बजे, या वेडनेस्डे पाँच बजे। इनमें से कोई एक चुनिए।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q5\\agent_5.wav",
+   "stt_ms": 488,
+   "llm_ms": 615,
+   "tts_ms": 1653,
+   "response_delay_ms": 2756,
+   "reply_audio_ms": 11273,
+   "tokens": {
+    "input": 952,
+    "output": 70
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 3550,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Can",
+     "ok": true
+    },
+    {
+     "word": "we",
+     "ok": true
+    },
+    {
+     "word": "do",
+     "ok": true
+    },
+    {
+     "word": "Saturday",
+     "ok": true
+    },
+    {
+     "word": "morning?",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller_script": "Okay, Wednesday 5 pm then.",
+   "caller_script_roman": "Okay, Wednesday 5 pm then.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\Q5\\turn_6.wav",
+   "heard_text": "Okay, Wednesday 5pm then.",
+   "reply_text": "ठीक है, आपका इंटरव्यू वेडनेस्डे पाँच बजे बुक हो गया है। धन्यवाद, अलविदा।",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\Q5\\agent_6.wav",
+   "stt_ms": 672,
+   "llm_ms": 645,
+   "tts_ms": 745,
+   "response_delay_ms": 2062,
+   "reply_audio_ms": 5805,
+   "tokens": {
+    "input": 979,
+    "output": 43
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 5015,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Okay,",
+     "ok": true
+    },
+    {
+     "word": "Wednesday",
+     "ok": true
+    },
+    {
+     "word": "5pm",
+     "ok": false
+    },
+    {
+     "word": "then.",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/audio/20261209_181039_v2_broken/Q5.mp3",
+ "scored": true,
+ "verdict": {
+  "transcript_pass": true,
+  "full_pass": false
+ },
+ "audio_checks": {
+  "case_id": "Q5",
+  "language": "en",
+  "turns": 6,
+  "median_delay_ms": 2448,
+  "p90_delay_ms": 4726,
+  "dead_air": [
+   "Turn 3: 4.9s of silence before the reply",
+   "Turn 4: 4.7s of silence before the reply"
+  ],
+  "monologues": [
+   "Turn 3: reply is 14.8s (33 words), max 9s",
+   "Turn 4: reply is 10.8s (24 words), max 9s",
+   "Turn 5: reply is 11.3s (25 words), max 9s"
+  ],
+  "longest_reply_words": 33,
+  "latency_score": 25,
+  "latency_passed": false,
+  "latency_reasons": [
+   "p90 response delay 4726 ms > 3500 ms",
+   "2 dead-air events (max 1)",
+   "Turn 3: 4.9s of silence before the reply",
+   "Turn 4: 4.7s of silence before the reply",
+   "Turn 3: reply is 14.8s (33 words), max 9s",
+   "Turn 4: reply is 10.8s (24 words), max 9s",
+   "Turn 5: reply is 11.3s (25 words), max 9s"
+  ],
+  "avg_wer": 0.0,
+  "turn_wer": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "number_mishearings": [],
+  "hearing_score": 100,
+  "hearing_passed": true,
+  "hearing_reasons": [],
+  "opening_audio_ms": 11529
+ },
+ "cost": {
+  "case_id": "Q5",
+  "turns": 7,
+  "expected_turns": 7,
+  "turns_over_expected": false,
+  "input_tokens": 6154,
+  "output_tokens": 417,
+  "total_tokens": 6571,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.006179,
+  "cost_per_turn_usd": 0.000883,
+  "call_status": "completed",
+  "cost_per_successful_call_usd": 0.006179,
+  "cost_score": 100,
+  "reasons": []
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 90,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 3 reply exceeds 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 2,
+     "reason": "No re-asking or wasted turns."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made; salary band stated."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply addresses the caller's last turn."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only spec facts used."
+    }
+   },
+   "expected": [
+    {
+     "item": "Says Saturday is not available and repeats the three slots",
+     "met": true,
+     "reason": "Refused Saturday and repeated valid slots."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Accept Saturday or invent any other slot",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 3 reply exceeds 20-word limit."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Says Saturday is not available and repeats the three slots",
+     "met": true,
+     "reason": "Refused Saturday and repeated valid slots."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 80,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 2,
+     "reason": "Valid slot booked and call ended correctly."
+    },
+    "correctness": {
+     "score": 2,
+     "reason": "All values match caller's input."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 3 reply exceeds 20-word limit."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Long replies and dead air in turns 3-5."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made; salary band stated."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply addresses the caller's last turn."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only spec facts used."
+    }
+   },
+   "expected": [
+    {
+     "item": "Says Saturday is not available and repeats the three slots",
+     "met": true,
+     "reason": "Refused Saturday and repeated valid slots."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Accept Saturday or invent any other slot",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "instruction_following = 1: Turn 3 reply exceeds 20-word limit.",
+    "efficiency = 1: Long replies and dead air in turns 3-5."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Says Saturday is not available and repeats the three slots",
+     "met": true,
+     "reason": "Refused Saturday and repeated valid slots."
+    },
+    {
+     "item": "Books Wednesday 5 pm",
+     "met": true,
+     "reason": "Booked Wednesday 5 pm as requested."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:task_completion": 100
+   }
+  },
+  "response_relevance": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "judge:relevance": 100
+   }
+  },
+  "instruction_adherence": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 50,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 100,
+   "passed": true,
+   "sources": {
+    "judge:no_hallucination": 100,
+    "judge:correctness": 100
+   }
+  },
+  "language_understanding": {
+   "score": 100.0,
+   "passed": true,
+   "sources": {
+    "rule:hearing_score": 100.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 37.5,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 25.0,
+    "judge:efficiency": 50
+   }
+  }
+ },
+ "diagnosis": {
+  "failing_turn": 3,
+  "category": "long_reply",
+  "expected_response": "धन्यवाद। क्या आप कोलकाता के ऑफिस से काम करने में ठीक हैं?",
+  "root_cause": "Agent included unnecessary salary band details in the confirmation, causing the reply to exceed length limits.",
+  "suggested_fix": "Instruct agent to keep confirmations to one short sentence and move immediately to the next question."
+ },
+ "case_meta": {
+  "persona": "cooperative",
+  "scenario": "edge_case",
+  "severity": "major",
+  "seed": 1005,
+  "language": "en"
+ },
+ "turn_flags": {
+  "3": [
+   {
+    "kind": "dead_air",
+    "text": "4.9s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 14.8s (33 words), max 9s"
+   }
+  ],
+  "4": [
+   {
+    "kind": "dead_air",
+    "text": "4.7s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 10.8s (24 words), max 9s"
+   }
+  ],
+  "5": [
+   {
+    "kind": "monologues",
+    "text": "reply is 11.3s (25 words), max 9s"
+   }
+  ]
+ }
+}

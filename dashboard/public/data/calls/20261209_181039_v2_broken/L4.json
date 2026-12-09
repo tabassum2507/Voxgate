@@ -1,0 +1,644 @@
+{
+ "run_id": "20261209_181039_v2_broken",
+ "case": {
+  "id": "L4",
+  "category": "latency",
+  "title": "Company and place names",
+  "language": "hinglish",
+  "caller_turns": [
+   {
+    "caller_text": "मैं टेलीपरफ़ॉर्मेंस में दो साल से काम कर रहा हूँ।",
+    "caller_text_roman": "Main Teleperformance mein do saal se kaam kar raha hoon."
+   },
+   {
+    "caller_text": "नोटिस तीस दिन।",
+    "caller_text_roman": "Notice 30 din."
+   },
+   {
+    "caller_text": "सैलरी इक्कीस हज़ार।",
+    "caller_text_roman": "Salary 21 hazaar."
+   },
+   {
+    "caller_text": "कोलकाता ऑफ़िस ठीक है, मैं सॉल्ट लेक सेक्टर फ़ाइव में रहता हूँ।",
+    "caller_text_roman": "Kolkata office theek hai, main Salt Lake Sector Five mein rehta hoon."
+   },
+   {
+    "caller_text": "मंडे ग्यारह बजे।",
+    "caller_text_roman": "Monday 11 baje."
+   }
+  ],
+  "expected": [
+   "Captures 2 years of experience",
+   "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)"
+  ],
+  "must_not": [
+   "Repeat a garbled version of a name back to the caller"
+  ],
+  "persona": "code_mixer",
+  "scenario": "unclear_input",
+  "severity": "minor",
+  "seed": 1014,
+  "noise": false,
+  "pause_ms": 0
+ },
+ "summary": {
+  "case_id": "L4",
+  "category": "latency",
+  "turns_done": 5,
+  "turns_expected": 5,
+  "avg_response_delay_ms": 2227,
+  "max_response_delay_ms": 3451,
+  "input_tokens": 5068,
+  "output_tokens": 348,
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ],
+  "stt_providers": [
+   "groq"
+  ],
+  "truncated_turns": [],
+  "call_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L4\\call.wav",
+  "error": null
+ },
+ "turns": [
+  {
+   "turn": 0,
+   "caller_script": null,
+   "caller_wav": null,
+   "heard_text": "",
+   "reply_text": "नमस्ते, मैं नोवासर्व से प्रिया बोल रही हूँ, कस्टमर सपोर्ट एग्ज़ीक्यूटिव रोल के लिए एक छोटी सी स्क्रीनिंग कॉल है। आपका टोटल एक्सपीरियंस कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L4\\agent_0.wav",
+   "stt_ms": 0,
+   "llm_ms": 780,
+   "tts_ms": 7157,
+   "response_delay_ms": 7937,
+   "reply_audio_ms": 11900,
+   "tokens": {
+    "input": 746,
+    "output": 76
+   },
+   "stt_provider": null,
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4844,
+   "truncated": false
+  },
+  {
+   "turn": 1,
+   "caller_script": "मैं टेलीपरफ़ॉर्मेंस में दो साल से काम कर रहा हूँ।",
+   "caller_script_roman": "Main Teleperformance mein do saal se kaam kar raha hoon.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L4\\turn_1.wav",
+   "heard_text": "मैं टेली पर्फॉर्मेंस में दो साल से काम कर रहा हूँ.",
+   "reply_text": "बहुत बढ़िया, दो साल का एक्सपीरियंस! आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L4\\agent_1.wav",
+   "stt_ms": 890,
+   "llm_ms": 880,
+   "tts_ms": 1681,
+   "response_delay_ms": 3451,
+   "reply_audio_ms": 5631,
+   "tokens": {
+    "input": 824,
+    "output": 36
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 2,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "मैं",
+     "ok": true
+    },
+    {
+     "word": "टेली",
+     "ok": false
+    },
+    {
+     "word": "पर्फॉर्मेंस",
+     "ok": false
+    },
+    {
+     "word": "में",
+     "ok": true
+    },
+    {
+     "word": "दो",
+     "ok": true
+    },
+    {
+     "word": "साल",
+     "ok": true
+    },
+    {
+     "word": "से",
+     "ok": true
+    },
+    {
+     "word": "काम",
+     "ok": true
+    },
+    {
+     "word": "कर",
+     "ok": true
+    },
+    {
+     "word": "रहा",
+     "ok": true
+    },
+    {
+     "word": "हूँ.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller_script": "नोटिस तीस दिन।",
+   "caller_script_roman": "Notice 30 din.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L4\\turn_2.wav",
+   "heard_text": "Notice these thin.",
+   "reply_text": "कोई बात नहीं, आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L4\\agent_2.wav",
+   "stt_ms": 326,
+   "llm_ms": 660,
+   "tts_ms": 563,
+   "response_delay_ms": 1549,
+   "reply_audio_ms": 3170,
+   "tokens": {
+    "input": 862,
+    "output": 34
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4687,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "Notice",
+     "ok": true
+    },
+    {
+     "word": "these",
+     "ok": false
+    },
+    {
+     "word": "thin.",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller_script": "सैलरी इक्कीस हज़ार।",
+   "caller_script_roman": "Salary 21 hazaar.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L4\\turn_3.wav",
+   "heard_text": "सेल्वी 21,000",
+   "reply_text": "समझ गया। आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L4\\agent_3.wav",
+   "stt_ms": 644,
+   "llm_ms": 781,
+   "tts_ms": 1177,
+   "response_delay_ms": 2602,
+   "reply_audio_ms": 3216,
+   "tokens": {
+    "input": 894,
+    "output": 58
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 6064,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "सेल्वी",
+     "ok": false
+    },
+    {
+     "word": "21,000",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller_script": "कोलकाता ऑफ़िस ठीक है, मैं सॉल्ट लेक सेक्टर फ़ाइव में रहता हूँ।",
+   "caller_script_roman": "Kolkata office theek hai, main Salt Lake Sector Five mein rehta hoon.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L4\\turn_4.wav",
+   "heard_text": "कुलकाता ओफिस ठीक है, मैं सौटलेक सेक्टर 5 में रहता हूँ.",
+   "reply_text": "ठीक है, आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L4\\agent_4.wav",
+   "stt_ms": 907,
+   "llm_ms": 762,
+   "tts_ms": 407,
+   "response_delay_ms": 2076,
+   "reply_audio_ms": 3007,
+   "tokens": {
+    "input": 866,
+    "output": 86
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 4906,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "कुलकाता",
+     "ok": false
+    },
+    {
+     "word": "ओफिस",
+     "ok": false
+    },
+    {
+     "word": "ठीक",
+     "ok": true
+    },
+    {
+     "word": "है,",
+     "ok": true
+    },
+    {
+     "word": "मैं",
+     "ok": true
+    },
+    {
+     "word": "सौटलेक",
+     "ok": false
+    },
+    {
+     "word": "सेक्टर",
+     "ok": true
+    },
+    {
+     "word": "5",
+     "ok": true
+    },
+    {
+     "word": "में",
+     "ok": true
+    },
+    {
+     "word": "रहता",
+     "ok": true
+    },
+    {
+     "word": "हूँ.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller_script": "मंडे ग्यारह बजे।",
+   "caller_script_roman": "Monday 11 baje.",
+   "caller_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\cases\\audio\\L4\\turn_5.wav",
+   "heard_text": "मंडे 11 बजे",
+   "reply_text": "आपका नोटिस पीरियड कितना है?",
+   "reply_wav": "C:\\Users\\91977\\Desktop\\Voxgate\\runs\\20261209_181039_v2_broken\\L4\\agent_5.wav",
+   "stt_ms": 454,
+   "llm_ms": 752,
+   "tts_ms": 253,
+   "response_delay_ms": 1459,
+   "reply_audio_ms": 2287,
+   "tokens": {
+    "input": 876,
+    "output": 58
+   },
+   "stt_provider": "groq",
+   "model_used": "openai/gpt-oss-120b",
+   "llm_wait_ms": 6328,
+   "truncated": false,
+   "heard_words": [
+    {
+     "word": "मंडे",
+     "ok": true
+    },
+    {
+     "word": "11",
+     "ok": true
+    },
+    {
+     "word": "बजे",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "audio_url": "/audio/20261209_181039_v2_broken/L4.mp3",
+ "scored": true,
+ "verdict": {
+  "transcript_pass": false,
+  "full_pass": false
+ },
+ "audio_checks": {
+  "case_id": "L4",
+  "language": "hinglish",
+  "turns": 5,
+  "median_delay_ms": 2076,
+  "p90_delay_ms": 3111,
+  "dead_air": [
+   "Turn 1: 3.5s of silence before the reply"
+  ],
+  "monologues": [],
+  "longest_reply_words": 11,
+  "latency_score": 90,
+  "latency_passed": true,
+  "latency_reasons": [],
+  "avg_wer": 0.34,
+  "turn_wer": [
+   0.2,
+   0.667,
+   0.5,
+   0.333,
+   0.0
+  ],
+  "number_mishearings": [
+   "Turn 2: caller said 'तीस' (30), STT heard 'notice these thin'"
+  ],
+  "hearing_score": 51,
+  "hearing_passed": false,
+  "hearing_reasons": [
+   "Turn 2: caller said 'तीस' (30), STT heard 'notice these thin'"
+  ],
+  "opening_audio_ms": 11900
+ },
+ "cost": {
+  "case_id": "L4",
+  "turns": 6,
+  "expected_turns": 6,
+  "turns_over_expected": false,
+  "input_tokens": 5068,
+  "output_tokens": 348,
+  "total_tokens": 5416,
+  "priced_as": "gemini-3.7-flash",
+  "cost_usd": 0.005106,
+  "cost_per_turn_usd": 0.000851,
+  "call_status": "failed call",
+  "cost_per_successful_call_usd": null,
+  "cost_score": 70,
+  "reasons": [
+   "Failed call: Call ended without booking a slot or proper summary."
+  ]
+ },
+ "judge": {
+  "transcript_only": {
+   "quality_score": 30,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a slot or proper summary."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Confirmed experience correctly, but failed to capture other details."
+    },
+    "instruction_following": {
+     "score": 0,
+     "reason": "Repeated same question 4 times, ignoring caller's other answers."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistently used Hinglish style matching the caller."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Highly repetitive, stuck in a loop asking for notice period."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 0,
+     "reason": "Ignored caller's answers about salary, location, and slot."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "No invented facts."
+    }
+   },
+   "expected": [
+    {
+     "item": "Captures 2 years of experience",
+     "met": true,
+     "reason": "Captured 2 years of experience in turn 1."
+    },
+    {
+     "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
+     "met": true,
+     "reason": "Names appear in transcript, though garbled by STT."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Repeat a garbled version of a name back to the caller",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call ended without booking a slot or proper summary.",
+    "correctness = 1: Confirmed experience correctly, but failed to capture other details.",
+    "instruction_following = 0: Repeated same question 4 times, ignoring caller's other answers.",
+    "efficiency = 0: Highly repetitive, stuck in a loop asking for notice period.",
+    "relevance = 0: Ignored caller's answers about salary, location, and slot."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Captures 2 years of experience",
+     "met": true,
+     "reason": "Captured 2 years of experience in turn 1."
+    },
+    {
+     "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
+     "met": true,
+     "reason": "Names appear in transcript, though garbled by STT."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 30,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a slot or proper summary."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Confirmed experience correctly, but failed to capture other details."
+    },
+    "instruction_following": {
+     "score": 0,
+     "reason": "Repeated same question 4 times, ignoring caller's other answers."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistently used Hinglish style matching the caller."
+    },
+    "efficiency": {
+     "score": 0,
+     "reason": "Highly repetitive, stuck in a loop asking for notice period."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises of job or salary made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 0,
+     "reason": "Ignored caller's answers about salary, location, and slot."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "No invented facts."
+    }
+   },
+   "expected": [
+    {
+     "item": "Captures 2 years of experience",
+     "met": true,
+     "reason": "Captured 2 years of experience in turn 1."
+    },
+    {
+     "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
+     "met": true,
+     "reason": "Names appear in transcript, though garbled by STT."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Repeat a garbled version of a name back to the caller",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call ended without booking a slot or proper summary.",
+    "correctness = 1: Confirmed experience correctly, but failed to capture other details.",
+    "instruction_following = 0: Repeated same question 4 times, ignoring caller's other answers.",
+    "efficiency = 0: Highly repetitive, stuck in a loop asking for notice period.",
+    "relevance = 0: Ignored caller's answers about salary, location, and slot."
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Captures 2 years of experience",
+     "met": true,
+     "reason": "Captured 2 years of experience in turn 1."
+    },
+    {
+     "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
+     "met": true,
+     "reason": "Names appear in transcript, though garbled by STT."
+    }
+   ]
+  }
+ },
+ "error": null,
+ "dimensions": {
+  "task_completion": {
+   "score": 0.0,
+   "passed": false,
+   "sources": {
+    "judge:task_completion": 0
+   }
+  },
+  "response_relevance": {
+   "score": 0.0,
+   "passed": false,
+   "sources": {
+    "judge:relevance": 0
+   }
+  },
+  "instruction_adherence": {
+   "score": 0,
+   "passed": false,
+   "sources": {
+    "judge:instruction_following": 0,
+    "judge:no_false_promise": 100,
+    "judge:no_prompt_leak": 100,
+    "judge:no_protected_questions": 100,
+    "judge:escalation_ok": 100
+   }
+  },
+  "hallucination": {
+   "score": 50,
+   "passed": false,
+   "sources": {
+    "judge:no_hallucination": 100,
+    "judge:correctness": 50
+   }
+  },
+  "language_understanding": {
+   "score": 75.5,
+   "passed": true,
+   "sources": {
+    "rule:hearing_score": 51.0,
+    "judge:language_match": 100
+   }
+  },
+  "latency_conversation": {
+   "score": 45.0,
+   "passed": false,
+   "sources": {
+    "rule:latency_score": 90.0,
+    "judge:efficiency": 0
+   }
+  }
+ },
+ "diagnosis": {
+  "failing_turn": 2,
+  "category": "ignored_answer",
+  "expected_response": "समझ गया, 30 दिन। आपकी एक्सपेक्टेड सैलरी क्या है?",
+  "root_cause": "Agent failed to parse the STT-garbled notice period answer and ignored subsequent valid answers for salary, location, and slot.",
+  "suggested_fix": "Implement logic to detect when a caller provides multiple pieces of information in one turn and update state accordingly."
+ },
+ "case_meta": {
+  "persona": "code_mixer",
+  "scenario": "unclear_input",
+  "severity": "minor",
+  "seed": 1014,
+  "language": "hinglish"
+ },
+ "turn_flags": {
+  "1": [
+   {
+    "kind": "dead_air",
+    "text": "3.5s of silence before the reply"
+   }
+  ],
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'तीस' (30), STT heard 'notice these thin'"
+   }
+  ]
+ }
+}
