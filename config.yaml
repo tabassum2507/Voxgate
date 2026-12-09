@@ -7,7 +7,7 @@ llm:
   retry_delay_seconds: 1 # doubles on each retry (1s, 2s)
   request_timeout_seconds: 30 # one HTTP request; gemini-3.6-flash often takes ~20s on the free tier
   model_budget_seconds: 35 # max time spent on one model, incl. retries
-  total_timeout_seconds: 60 # give up on the whole call after this
+  total_timeout_seconds: 110 # give up on the whole call after this
 
   # Each role: provider (gemini | groq | ollama), model, and a fallback list tried
   # in order when busy (503/429/timeout). Fallbacks may use another provider.

@@ -49,7 +49,7 @@ export function RunComparisonChart({ runs }: { runs: RunListItemX[] }) {
 
   return (
     <div>
-      <Legend items={shown.map((r, i) => ({ label: name(r), sub: `${fmtShort(r.date)} · ${r.scored_calls} scored`, color: SERIES[i] }))} />
+      <Legend items={shown.map((r, i) => ({ id: r.run_id, label: name(r), sub: `${fmtShort(r.date)} · ${r.scored_calls} scored`, color: SERIES[i] }))} />
       <div className="h-56">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 16, right: 4, left: -18, bottom: 0 }} barGap={2} barCategoryGap="24%">
@@ -104,11 +104,11 @@ export function RunComparisonChart({ runs }: { runs: RunListItemX[] }) {
   );
 }
 
-function Legend({ items }: { items: { label: string; sub?: string; color: string }[] }) {
+function Legend({ items }: { items: { id: string; label: string; sub?: string; color: string }[] }) {
   return (
     <ul className="mb-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
       {items.map((it) => (
-        <li key={it.label} className="flex items-center gap-1.5">
+        <li key={it.id} className="flex items-center gap-1.5">
           <span aria-hidden className="inline-block size-2.5 rounded-sm" style={{ background: it.color }} />
           <span className="text-foreground">{it.label}</span>
           {it.sub && <span className="text-muted-foreground">{it.sub}</span>}

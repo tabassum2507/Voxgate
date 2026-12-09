@@ -248,7 +248,7 @@ function PassRateTrend({
   const data = [...scored]
     .reverse()
     .map((r) => ({
-      name: `${versionName(catalog, r.agent_version)} · ${fmtDate(r.date)}`,
+      name: `${versionName(catalog, r.agent_version)} · ${fmtDate(r.date, true)}`,
       pass: r.pass_rate,
     }));
   return (
