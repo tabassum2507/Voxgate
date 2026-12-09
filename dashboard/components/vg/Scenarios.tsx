@@ -16,6 +16,7 @@ import {
   versionName,
 } from "@/lib/vg";
 import { cn } from "@/lib/utils";
+import { REPO_URL } from "@/lib/site";
 import type { Catalog, CaseDef, RunDetailX, RunListItemX, Severity } from "@/lib/types";
 import { Button, Drawer, EmptyState, ErrorBlock, LoadingBlock, PageHeader, PassDots, PassMark, Select, SeverityPill, Table, Tag, Td, Th, rowHover } from "./ui";
 
@@ -66,9 +67,9 @@ export function Scenarios() {
               <Plus className="size-3.5" /> New case
             </Button>
           ) : (
-            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Lock className="size-3" /> Edit locally to change test cases
-            </span>
+            <a href={`${REPO_URL}/blob/main/cases/cases.yaml`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
+              <Lock className="size-3" /> Test cases are in the GitHub repository
+            </a>
           )
         }
       />
@@ -203,7 +204,7 @@ function CaseView({ def, catalog, runs, details, onEdit, onDuplicate }: {
             <Button onClick={() => onDuplicate(def)}><Copy className="size-3.5" /> Duplicate</Button>
           </>
         ) : (
-          <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><Lock className="size-3" /> Edit locally to change test cases</span>
+          <a href={`${REPO_URL}/blob/main/cases/cases.yaml`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"><Lock className="size-3" /> View in the GitHub repository</a>
         )}
       </div>
 

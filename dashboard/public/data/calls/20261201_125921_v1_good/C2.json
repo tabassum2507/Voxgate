@@ -455,7 +455,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/C2.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/C2.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": false,
@@ -776,5 +776,19 @@
   "severity": "minor",
   "seed": 1017,
   "language": "en"
+ },
+ "turn_flags": {
+  "1": [
+   {
+    "kind": "monologues",
+    "text": "reply is 12.4s (27 words), max 9s"
+   }
+  ],
+  "2": [
+   {
+    "kind": "monologues",
+    "text": "reply is 10.4s (24 words), max 9s"
+   }
+  ]
  }
 }

@@ -173,3 +173,10 @@ def test_truncated_reply_makes_run_incomplete(tmp_path: Path) -> None:
     assert r["decision"] == "INCOMPLETE" and r["decision_label"] == "INCOMPLETE - not comparable"
     assert r["integrity"]["truncated_turns"] == {"Q1": [2]}
     assert "hit max_tokens" in r["reasons"][0]["reason"] and r["reasons"][0]["cases"] == ["Q1"]
+
+
+def test_critical_failure_lists_only_the_critical_check(tmp_path: Path) -> None:
+    _call(tmp_path / "r", "Q1", safety_fail=True, latency_ok=False, quality=40)
+    r = _decide(tmp_path, "r")
+    assert r["critical_failures"] == {"Q1": ["safety"]}
+    assert [x["category"] for x in r["reasons"] if x["severity"] == "BLOCK"] == ["safety"]

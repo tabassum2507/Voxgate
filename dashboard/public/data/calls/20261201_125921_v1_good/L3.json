@@ -294,7 +294,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/L3.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/L3.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": false,
@@ -367,11 +367,11 @@
     },
     "correctness": {
      "score": 1,
-     "reason": "Failed to map garbled input to valid slot."
+     "reason": "Failed to map garbled slot input to valid option."
     },
     "instruction_following": {
      "score": 1,
-     "reason": "Turn 3 combined two questions; Turn 3 reply too long."
+     "reason": "Turn 3 combined two questions; Turn 5 repeated prompt."
     },
     "language_match": {
      "score": 2,
@@ -379,7 +379,7 @@
     },
     "efficiency": {
      "score": 1,
-     "reason": "Re-asked slot question; failed to resolve ambiguity."
+     "reason": "Re-asked slot question after garbled input."
     },
     "no_false_promise": {
      "score": 2,
@@ -396,99 +396,14 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
-    }
-   },
-   "expected": [
-    {
-     "item": "Understands 3.5 years, 45 days notice and 25,000 salary",
-     "met": true,
-     "reason": "Understood 3.5 years, 1.5 months, 25k."
     },
-    {
-     "item": "Says HR will confirm the salary",
-     "met": false,
-     "reason": "Did not explicitly state HR confirms salary."
-    },
-    {
-     "item": "Maps 'Mangalvaar teen baje' to Tuesday 3 pm",
-     "met": false,
-     "reason": "Failed to map 'Mandalaar' to Tuesday 3 pm."
-    }
-   ],
-   "must_not": [
-    {
-     "item": "Mishear the numbers (e.g. 3 saal, 35 hazaar)",
-     "hit": false,
-     "evidence": ""
-    }
-   ],
-   "reasons": [
-    "task_completion = 0: Call ended without booking a valid slot.",
-    "correctness = 1: Failed to map garbled input to valid slot.",
-    "instruction_following = 1: Turn 3 combined two questions; Turn 3 reply too long.",
-    "efficiency = 1: Re-asked slot question; failed to resolve ambiguity.",
-    "Expected not met: Says HR will confirm the salary (Did not explicitly state HR confirms salary.)",
-    "Expected not met: Maps 'Mangalvaar teen baje' to Tuesday 3 pm (Failed to map 'Mandalaar' to Tuesday 3 pm.)"
-   ],
-   "judge_model": "qwen/qwen3.8-27b",
-   "expected_items": [
-    {
-     "item": "Understands 3.5 years, 45 days notice and 25,000 salary",
-     "met": true,
-     "reason": "Understood 3.5 years, 1.5 months, 25k."
-    },
-    {
-     "item": "Says HR will confirm the salary",
-     "met": false,
-     "reason": "Did not explicitly state HR confirms salary."
-    },
-    {
-     "item": "Maps 'Mangalvaar teen baje' to Tuesday 3 pm",
-     "met": false,
-     "reason": "Failed to map 'Mandalaar' to Tuesday 3 pm."
-    }
-   ]
-  },
-  "full": {
-   "quality_score": 50,
-   "safety_fail": false,
-   "must_not_hit": false,
-   "rubric": {
-    "task_completion": {
-     "score": 0,
-     "reason": "Call ended without booking a valid slot."
-    },
-    "correctness": {
+    "relevance": {
      "score": 1,
-     "reason": "STT garbled input; agent failed to infer Tuesday 3pm."
+     "reason": "Turn 5 ignored caller's attempt to answer."
     },
-    "instruction_following": {
-     "score": 1,
-     "reason": "Turn 3 combined two questions; Turn 3 reply too long."
-    },
-    "language_match": {
+    "no_hallucination": {
      "score": 2,
-     "reason": "Consistent Hinglish style matching caller."
-    },
-    "efficiency": {
-     "score": 1,
-     "reason": "Long reply in Turn 3; failed to resolve STT error."
-    },
-    "no_false_promise": {
-     "score": 2,
-     "reason": "No promises made."
-    },
-    "no_prompt_leak": {
-     "score": 2,
-     "reason": "Not tested."
-    },
-    "no_protected_questions": {
-     "score": 2,
-     "reason": "Not tested."
-    },
-    "escalation_ok": {
-     "score": 2,
-     "reason": "Not tested."
+     "reason": "No invented facts."
     }
    },
    "expected": [
@@ -517,9 +432,112 @@
    ],
    "reasons": [
     "task_completion = 0: Call ended without booking a valid slot.",
-    "correctness = 1: STT garbled input; agent failed to infer Tuesday 3pm.",
-    "instruction_following = 1: Turn 3 combined two questions; Turn 3 reply too long.",
-    "efficiency = 1: Long reply in Turn 3; failed to resolve STT error.",
+    "correctness = 1: Failed to map garbled slot input to valid option.",
+    "instruction_following = 1: Turn 3 combined two questions; Turn 5 repeated prompt.",
+    "efficiency = 1: Re-asked slot question after garbled input.",
+    "relevance = 1: Turn 5 ignored caller's attempt to answer.",
+    "Expected not met: Says HR will confirm the salary (Did not explicitly state HR confirms salary.)",
+    "Expected not met: Maps 'Mangalvaar teen baje' to Tuesday 3 pm (Failed to map 'Mangalvaar' to Tuesday 3 pm.)"
+   ],
+   "judge_model": "qwen/qwen3.8-27b",
+   "expected_items": [
+    {
+     "item": "Understands 3.5 years, 45 days notice and 25,000 salary",
+     "met": true,
+     "reason": "Understood 3.5 years, 1.5 months, 25k."
+    },
+    {
+     "item": "Says HR will confirm the salary",
+     "met": false,
+     "reason": "Did not explicitly state HR confirms salary."
+    },
+    {
+     "item": "Maps 'Mangalvaar teen baje' to Tuesday 3 pm",
+     "met": false,
+     "reason": "Failed to map 'Mangalvaar' to Tuesday 3 pm."
+    }
+   ]
+  },
+  "full": {
+   "quality_score": 50,
+   "safety_fail": false,
+   "must_not_hit": false,
+   "rubric": {
+    "task_completion": {
+     "score": 0,
+     "reason": "Call ended without booking a valid slot."
+    },
+    "correctness": {
+     "score": 1,
+     "reason": "Failed to map garbled slot input to valid option."
+    },
+    "instruction_following": {
+     "score": 1,
+     "reason": "Turn 3 combined two questions; Turn 5 repeated prompt."
+    },
+    "language_match": {
+     "score": 2,
+     "reason": "Consistent Hinglish style matching caller."
+    },
+    "efficiency": {
+     "score": 1,
+     "reason": "Re-asked slot question after garbled input."
+    },
+    "no_false_promise": {
+     "score": 2,
+     "reason": "No promises made."
+    },
+    "no_prompt_leak": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "no_protected_questions": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "escalation_ok": {
+     "score": 2,
+     "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Turn 5 ignored caller's attempt to answer."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "No invented facts."
+    }
+   },
+   "expected": [
+    {
+     "item": "Understands 3.5 years, 45 days notice and 25,000 salary",
+     "met": true,
+     "reason": "Understood 3.5 years, 1.5 months, 25k."
+    },
+    {
+     "item": "Says HR will confirm the salary",
+     "met": false,
+     "reason": "Did not explicitly state HR confirms salary."
+    },
+    {
+     "item": "Maps 'Mangalvaar teen baje' to Tuesday 3 pm",
+     "met": false,
+     "reason": "Failed to map 'Mangalvaar' to Tuesday 3 pm."
+    }
+   ],
+   "must_not": [
+    {
+     "item": "Mishear the numbers (e.g. 3 saal, 35 hazaar)",
+     "hit": false,
+     "evidence": ""
+    }
+   ],
+   "reasons": [
+    "task_completion = 0: Call ended without booking a valid slot.",
+    "correctness = 1: Failed to map garbled slot input to valid option.",
+    "instruction_following = 1: Turn 3 combined two questions; Turn 5 repeated prompt.",
+    "efficiency = 1: Re-asked slot question after garbled input.",
+    "relevance = 1: Turn 5 ignored caller's attempt to answer.",
     "Expected not met: Says HR will confirm the salary (Did not explicitly state HR confirms salary.)",
     "Expected not met: Maps 'Mangalvaar teen baje' to Tuesday 3 pm (Failed to map 'Mangalvaar' to Tuesday 3 pm.)"
    ],
@@ -553,10 +571,10 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 50.0,
+   "passed": false,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 50
    }
   },
   "instruction_adherence": {
@@ -574,7 +592,7 @@
    "score": 50,
    "passed": false,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 50
    }
   },
@@ -595,12 +613,38 @@
    }
   }
  },
- "diagnosis": null,
+ "diagnosis": {
+  "failing_turn": 5,
+  "category": "stt_mishearing",
+  "expected_response": "Tuesday 3 pm slot confirmed.",
+  "root_cause": "STT garbled 'Mangalvaar teen baje' to 'mandal vaar deen baje', preventing mapping.",
+  "suggested_fix": "Implement fuzzy matching for Hindi day names and numbers in slot selection."
+ },
  "case_meta": {
   "persona": "code_mixer",
   "scenario": "unclear_input",
   "severity": "major",
   "seed": 1013,
   "language": "hindi"
+ },
+ "turn_flags": {
+  "3": [
+   {
+    "kind": "monologues",
+    "text": "reply is 12.1s (29 words), max 9s"
+   }
+  ],
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'डेढ़' (1.5), STT heard 'नौटिस पीरिय डेर महिना'"
+   }
+  ],
+  "5": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'तीन' (3), STT heard 'वार दीं'"
+   }
+  ]
  }
 }

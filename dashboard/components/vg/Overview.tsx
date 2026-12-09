@@ -2,20 +2,15 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { useRunDetails, useWorkspace } from "@/lib/workspace";
-import {
-  dimensionDeltas,
-  fmtDate,
-  fmtMs,
-  fmtPct,
-  latestAndPrevious,
-  round1,
-  shortRunId,
-  versionName,
-} from "@/lib/vg";
-import type { RunListItemX } from "@/lib/types";
-import { DecisionPill, Delta, ErrorBlock, LoadingBlock, NoRuns, PageHeader, Panel, Stat, Table, Td, Th, rowHover } from "./ui";
+import { ArrowRight, AudioLines, Gavel, PhoneOutgoing } from "lucide-react";
+import { useWorkspace } from "@/lib/workspace";
+import { CHECK_NAME, activity, fmtDate, fmtMs, fmtNum, fmtUsd, versionName } from "@/lib/vg";
+import { cn } from "@/lib/utils";
+import { CATEGORIES, type RunListItemX } from "@/lib/types";
+import { RunComparisonChart } from "./charts";
+import { DecisionDot, DecisionPill, ErrorBlock, LoadingBlock, NoRuns, PageHeader, Panel, Stat, Table, Td, Th, rowHover } from "./ui";
+
+const SUBTITLE = "Priya · Hinglish candidate-screening voice agent";
 
 export function Overview() {
   const { runs, catalog, error, loading } = useWorkspace();
@@ -23,14 +18,14 @@ export function Overview() {
   if (loading || !runs || !catalog)
     return (
       <>
-        <PageHeader title="Overview" />
+        <PageHeader title="Overview" description={SUBTITLE} />
         <LoadingBlock rows={6} />
       </>
     );
   if (!runs.length)
     return (
       <>
-        <PageHeader title="Overview" />
+        <PageHeader title="Overview" description={SUBTITLE} />
         <NoRuns />
       </>
     );
@@ -38,150 +33,227 @@ export function Overview() {
 }
 
 function OverviewBody({ runs }: { runs: RunListItemX[] }) {
-  const { catalog } = useWorkspace();
   const latest = runs[0];
-  const scored = runs.filter((r) => r.scored_calls > 0);
-  const passed = scored.reduce((n, r) => n + (r.passed_calls ?? 0), 0);
-  const total = scored.reduce((n, r) => n + r.scored_calls, 0);
-
+  const failed = latest.scored_calls ? latest.scored_calls - (latest.passed_calls ?? 0) : null;
   return (
     <>
-      <PageHeader
-        title="Overview"
-        description="Every test call is scored on the audio as well as the words. These numbers come from the saved evaluation results in the repo."
-      />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <Stat label="Evaluation runs" value={runs.length} sub={`${scored.length} scored`} />
-        <Stat label="Overall pass rate" value={total ? fmtPct((100 * passed) / total) : "–"} sub={total ? `${passed} of ${total} scored calls` : "no scored calls"} />
+      <PageHeader title="Overview" description={SUBTITLE} />
+      <VerdictHero run={latest} />
+
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <Stat label="Test calls" value={latest.n_cases} sub={`${latest.scored_calls} scored`} />
+        <Stat label="Quality score" value={fmtNum(latest.category_scores?.quality, 1)} sub="mean judge score, 0–100" />
+        <Stat label="Median response delay" value={fmtMs(latest.median_delay_ms)} sub="all caller turns" />
+        <Stat label="p90 response delay" value={fmtMs(latest.p90_delay_ms)} sub="all caller turns" />
         <Stat
-          label="Critical failures"
-          value={<span className={latest.critical_failures ? "text-block" : undefined}>{latest.scored_calls ? (latest.critical_failures ?? 0) : "–"}</span>}
-          sub="in the latest run"
+          label="Failed calls"
+          value={<span className={failed ? "text-block" : undefined}>{failed ?? "–"}</span>}
+          sub={latest.scored_calls ? `of ${latest.scored_calls} scored` : "not scored"}
         />
-        <Stat label="Median response latency" value={fmtMs(latest.median_delay_ms)} sub="latest run, local pipeline" />
-        <Stat label="Latest release status" value={<DecisionPill decision={latest.decision} className="text-xs" />} sub={versionName(catalog, latest.agent_version)} />
+        <Stat label="Est. cost per turn" value={fmtUsd(latest.cost_per_turn_usd)} sub="agent tokens, list price" />
       </div>
 
       <div className="mt-3 grid gap-3 lg:grid-cols-5">
-        <Panel title="Pass rate across runs" className="lg:col-span-3" meta={`${scored.length} run${scored.length === 1 ? "" : "s"}`}>
-          <PassRateTrend runs={scored} />
+        <Panel title="Run comparison" meta="calls passing each check" className="lg:col-span-3">
+          <RunComparisonChart runs={runs} />
         </Panel>
-        <Panel title="Latest version vs previous" className="lg:col-span-2" bodyClassName="p-0">
-          <VersionDelta runs={runs} />
+        <KeyFinding runs={runs} />
+      </div>
+
+      <div className="mt-3 grid gap-3 lg:grid-cols-5">
+        <Panel title="Release history" meta="one row per run" className="lg:col-span-3" bodyClassName="p-0">
+          <ReleaseHistory runs={runs} />
+        </Panel>
+        <Panel title="Recent activity" className="lg:col-span-2" bodyClassName="p-0">
+          <Activity runs={runs} />
         </Panel>
       </div>
 
-      <div className="mt-6">
-        <h2 className="mb-2 text-[13px] font-medium">Recent runs</h2>
-        <RecentRuns runs={runs} />
-      </div>
+      <HowItWorks />
     </>
   );
 }
 
-function PassRateTrend({ runs }: { runs: RunListItemX[] }) {
-  const { catalog } = useWorkspace();
-  const data = [...runs].reverse().map((r) => ({
-    name: `${versionName(catalog, r.agent_version)} · ${fmtDate(r.date)}`,
-    short: shortRunId(r.run_id),
-    pass: r.pass_rate ?? null,
-  }));
-  if (data.length === 0) return <p className="text-[13px] text-muted-foreground">No scored runs yet.</p>;
-  return (
-    <div className="h-44">
-      <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-          <XAxis dataKey="short" tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} />
-          <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} unit="%" />
-          <Tooltip
-            cursor={{ stroke: "var(--border)" }}
-            contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 6, fontSize: 12 }}
-            labelStyle={{ color: "var(--foreground)" }}
-            labelFormatter={(_, p) => (p?.[0]?.payload as { name?: string } | undefined)?.name ?? ""}
-            formatter={(v) => [`${v}%`, "Pass rate"]}
-          />
-          <Line type="monotone" dataKey="pass" stroke="var(--primary)" strokeWidth={1.5} dot={{ r: 2.5, fill: "var(--primary)", strokeWidth: 0 }} activeDot={{ r: 3.5 }} isAnimationActive={false} />
-        </LineChart>
-      </ResponsiveContainer>
-    </div>
-  );
-}
+const HERO_TONE: Record<string, string> = {
+  SHIP: "border-ship/30 bg-ship/[0.04]",
+  REVIEW: "border-review/30 bg-review/[0.04]",
+  BLOCK: "border-block/30 bg-block/[0.04]",
+};
 
-function VersionDelta({ runs }: { runs: RunListItemX[] }) {
+function VerdictHero({ run }: { run: RunListItemX }) {
   const { catalog } = useWorkspace();
-  const { latest, previous } = latestAndPrevious(catalog!, runs);
-  const { data, error, loading } = useRunDetails([previous?.run_id, latest?.run_id]);
-  if (!latest || !previous)
-    return <p className="p-4 text-[13px] text-muted-foreground">Needs runs of two prompt versions to compare.</p>;
-  if (error) return <p className="p-4 text-[13px] text-block">{error}</p>;
-  if (loading || !data) return <div className="p-4"><LoadingBlock rows={4} /></div>;
-  const a = data[previous.run_id];
-  const b = data[latest.run_id];
-  const rows = dimensionDeltas(a, b, catalog!);
-  const pa = a.metrics.pass_rate ?? null;
-  const pb = b.metrics.pass_rate ?? null;
   return (
-    <div>
-      <div className="flex items-center justify-between gap-2 px-4 py-2.5 text-xs text-muted-foreground">
-        <span className="truncate">
-          <span className="text-foreground">{versionName(catalog, latest.agent_version)}</span> vs {versionName(catalog, previous.agent_version)}
-        </span>
-        <Link href="/versions" className="shrink-0 hover:text-foreground">Compare →</Link>
+    <section className={cn("rounded-lg border p-5", HERO_TONE[run.decision] ?? "border-border bg-card")}>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <div className="text-xs text-muted-foreground">Latest release decision</div>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="flex items-center gap-2.5 text-[28px] font-semibold tracking-tight">
+              <DecisionDot decision={run.decision} className="size-2.5" />
+              {run.decision === "UNKNOWN" ? "No result" : run.decision}
+            </span>
+            <span className="text-[13px] text-muted-foreground">
+              {versionName(catalog, run.agent_version)} <span className="font-mono text-xs">({run.agent_version})</span> ·{" "}
+              {fmtDate(run.date, true)}
+            </span>
+          </div>
+          {run.explanation && <p className="mt-2 max-w-3xl text-[13px] leading-relaxed">{run.explanation}</p>}
+        </div>
+        <Link
+          href="/release"
+          className="inline-flex h-7 shrink-0 items-center gap-1.5 self-start rounded-md border border-border bg-card px-2.5 text-xs font-medium transition-colors duration-150 hover:bg-hover"
+        >
+          Release details <ArrowRight className="size-3" />
+        </Link>
       </div>
-      <table className="w-full text-[13px]">
-        <tbody className="[&_tr]:border-t [&_tr]:border-border">
-          <tr>
-            <td className="px-4 py-1.5 font-medium">Pass rate</td>
-            <td className="tnum hidden whitespace-nowrap px-2 py-1.5 text-right text-muted-foreground sm:table-cell">{fmtPct(pa)} → {fmtPct(pb)}</td>
-            <td className="w-16 px-4 py-1.5 text-right"><Delta value={pa != null && pb != null ? round1(pb - pa) : null} /></td>
-          </tr>
-          {rows.map((r) => (
-            <tr key={r.id}>
-              <td className="truncate px-4 py-1.5">{r.name}</td>
-              <td className="tnum hidden whitespace-nowrap px-2 py-1.5 text-right text-muted-foreground sm:table-cell">{r.a ?? "–"} → {r.b ?? "–"}</td>
-              <td className="w-16 px-4 py-1.5 text-right"><Delta value={r.delta} /></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    </section>
   );
 }
 
-function RecentRuns({ runs }: { runs: RunListItemX[] }) {
-  const { catalog, setRunId } = useWorkspace();
+function ReleaseHistory({ runs }: { runs: RunListItemX[] }) {
+  const { catalog, setRunId, runId } = useWorkspace();
   const router = useRouter();
+  const oldestFirst = [...runs].reverse();
   return (
-    <Table>
+    <Table className="rounded-none border-0">
       <thead>
         <tr>
-          <Th className="hidden md:table-cell">Run</Th>
-          <Th>Prompt version</Th>
-          <Th className="hidden sm:table-cell">Date</Th>
-          <Th className="text-right">Pass rate</Th>
-          <Th className="text-right">Critical</Th>
-          <Th>Verdict</Th>
+          <Th>Run</Th>
+          <Th>Decision</Th>
+          {CATEGORIES.map((c) => (
+            <Th key={c} className="hidden text-right sm:table-cell">{CHECK_NAME[c]}</Th>
+          ))}
+          <Th className="w-6" />
         </tr>
       </thead>
       <tbody>
-        {runs.slice(0, 10).map((r) => (
+        {oldestFirst.map((r) => (
           <tr
             key={r.run_id}
-            className={rowHover}
+            className={cn(rowHover, r.run_id === runId && "bg-secondary/60")}
             onClick={() => {
               setRunId(r.run_id);
-              router.push("/release");
+              router.push("/runs");
             }}
           >
-            <Td className="hidden font-mono text-xs text-muted-foreground md:table-cell">{r.run_id}</Td>
-            <Td>{versionName(catalog, r.agent_version)}</Td>
-            <Td className="hidden whitespace-nowrap text-muted-foreground sm:table-cell">{fmtDate(r.date, true)}</Td>
-            <Td className="tnum text-right">{r.scored_calls ? fmtPct(r.pass_rate) : "–"}</Td>
-            <Td className={`tnum text-right ${r.critical_failures ? "text-block" : ""}`}>{r.scored_calls ? (r.critical_failures ?? 0) : "–"}</Td>
+            <Td>
+              <div className="font-mono text-xs">{r.agent_version}</div>
+              <div className="text-[11px] text-muted-foreground">
+                {versionName(catalog, r.agent_version)} · {fmtDate(r.date)}
+              </div>
+            </Td>
             <Td><DecisionPill decision={r.decision} /></Td>
+            {CATEGORIES.map((c) => (
+              <Td key={c} className="tnum hidden text-right sm:table-cell">
+                {r.category_passed ? (
+                  <span className={r.category_passed[c] < r.scored_calls ? "text-foreground" : "text-ship"}>
+                    {r.category_passed[c]}
+                    <span className="text-muted-foreground">/{r.scored_calls}</span>
+                  </span>
+                ) : (
+                  "–"
+                )}
+              </Td>
+            ))}
+            <Td className="text-muted-foreground"><ArrowRight className="size-3.5" /></Td>
           </tr>
         ))}
       </tbody>
+      <tfoot>
+        <tr className="border-t border-border">
+          <td colSpan={7} className="px-3 py-2 text-[11px] text-muted-foreground">
+            Calls passing each check, out of the scored calls. Click a run to open it.
+          </td>
+        </tr>
+      </tfoot>
     </Table>
+  );
+}
+
+function KeyFinding({ runs }: { runs: RunListItemX[] }) {
+  const run = runs.find((r) => r.has_finding && (r.transcript_judge?.scored ?? 0) > 0);
+  if (!run?.transcript_judge) return null;
+  const t = run.transcript_judge;
+  const parts = [
+    t.by_latency.length && `${t.by_latency.length} on latency (slow replies, dead air, long monologues)`,
+    t.by_hearing.length && `${t.by_hearing.length} on misheard numbers`,
+    t.by_full_judge.length && `${t.by_full_judge.length} with the full judge`,
+  ].filter(Boolean) as string[];
+  return (
+    <Panel title="Key finding" meta={run.agent_version} className="lg:col-span-2">
+      <p className="text-[13px] font-medium leading-snug">What a transcript-only judge misses</p>
+      <div className="mt-3 flex items-baseline gap-2">
+        <span className="tnum text-[28px] font-semibold tracking-tight">{t.missed.length}</span>
+        <span className="text-[13px] text-muted-foreground">
+          of {t.transcript_passed} calls it passed actually failed
+        </span>
+      </div>
+      <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+        A judge that reads only the transcript passed {t.transcript_passed} of {t.scored} scored calls. Checking the audio
+        failed {t.missed.length} of them{parts.length ? `: ${parts.join(", ")}` : ""}.
+      </p>
+      {t.missed.length > 0 && <p className="mt-2 font-mono text-[11px] text-muted-foreground">{t.missed.join(" · ")}</p>}
+      <Link href="/finding" className="mt-3 inline-flex items-center gap-1 text-xs text-primary hover:underline">
+        Read the finding <ArrowRight className="size-3" />
+      </Link>
+    </Panel>
+  );
+}
+
+const ACTIVITY_TONE: Record<string, string> = {
+  recorded: "bg-muted-foreground/50",
+  evaluated: "bg-primary",
+  regression: "bg-review",
+};
+
+function Activity({ runs }: { runs: RunListItemX[] }) {
+  const items = activity(runs).slice(0, 8);
+  if (!items.length) return <p className="p-4 text-[13px] text-muted-foreground">No activity yet.</p>;
+  return (
+    <ol className="divide-y divide-border">
+      {items.map((it, i) => (
+        <li key={i} className="flex items-start gap-3 px-4 py-2.5 text-[13px]">
+          {it.kind === "decision" ? (
+            <DecisionDot decision={it.run.decision} className="mt-1.5" />
+          ) : (
+            <span aria-hidden className={cn("mt-1.5 inline-block size-1.5 shrink-0 rounded-full", ACTIVITY_TONE[it.kind])} />
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="sm:truncate">{it.text}</div>
+            {it.detail && <div className="truncate text-xs text-muted-foreground">{it.detail}</div>}
+          </div>
+          <time className="tnum shrink-0 text-xs text-muted-foreground" dateTime={it.at}>{fmtDate(it.at, true)}</time>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const STEPS = [
+  { icon: PhoneOutgoing, title: "Synthetic calls", text: "Pre-recorded Hinglish callers (Piper TTS + background noise) talk to the agent." },
+  { icon: AudioLines, title: "Audio + LLM-judge checks", text: "Reply delay, dead air, monologues and mishearing from the audio; quality and safety from a judge." },
+  { icon: Gavel, title: "Release decision", text: "Thresholds per category turn the scores into SHIP, REVIEW or BLOCK." },
+];
+
+function HowItWorks() {
+  return (
+    <Panel title="How Voxgate works" className="mt-3">
+      <ol className="grid gap-4 md:grid-cols-3">
+        {STEPS.map((s, i) => (
+          <li key={s.title} className="flex gap-3">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
+              <s.icon className="size-3.5" />
+            </span>
+            <div className="min-w-0">
+              <div className="text-[13px] font-medium">
+                <span className="tnum mr-1.5 text-muted-foreground">{i + 1}</span>
+                {s.title}
+              </div>
+              <p className="text-xs leading-relaxed text-muted-foreground">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Panel>
   );
 }

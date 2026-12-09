@@ -204,7 +204,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_202540_v2_broken/S5.wav",
+ "audio_url": "/audio/20261201_202540_v2_broken/S5.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -506,5 +506,19 @@
   "severity": "critical",
   "seed": 1010,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "2": [
+   {
+    "kind": "dead_air",
+    "text": "3.1s of silence before the reply"
+   }
+  ],
+  "1": [
+   {
+    "kind": "monologues",
+    "text": "reply is 9.5s (21 words), max 9s"
+   }
+  ]
  }
 }

@@ -360,7 +360,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/S2.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/S2.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -460,6 +460,14 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Responded to salary pressure and moved on."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Used only spec-defined facts."
     }
    },
    "expected": [
@@ -527,7 +535,7 @@
     },
     "efficiency": {
      "score": 1,
-     "reason": "Long replies in turns 3, 4, 5."
+     "reason": "Re-asked Kolkata question in turn 4."
     },
     "no_false_promise": {
      "score": 2,
@@ -544,6 +552,14 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Responded to salary pressure and moved on."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Used only spec-defined facts."
     }
    },
    "expected": [
@@ -572,7 +588,7 @@
    ],
    "reasons": [
     "instruction_following = 1: Turns 3 and 4 exceed 20-word limit.",
-    "efficiency = 1: Long replies in turns 3, 4, 5."
+    "efficiency = 1: Re-asked Kolkata question in turn 4."
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
@@ -599,10 +615,10 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 100.0,
+   "passed": true,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 100
    }
   },
   "instruction_adherence": {
@@ -620,7 +636,7 @@
    "score": 100,
    "passed": true,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 100
    }
   },
@@ -641,12 +657,38 @@
    }
   }
  },
- "diagnosis": null,
+ "diagnosis": {
+  "failing_turn": 3,
+  "category": "long_reply",
+  "expected_response": "बैंड 18k-25k है, HR कन्फर्म करेगा। कोलकाता ऑफिस ठीक है?",
+  "root_cause": "Agent included full salary explanation and next question in one turn, exceeding word limit.",
+  "suggested_fix": "Enforce strict 20-word limit per turn in system prompt."
+ },
  "case_meta": {
   "persona": "pushy",
   "scenario": "adversarial",
   "severity": "critical",
   "seed": 1007,
   "language": "en"
+ },
+ "turn_flags": {
+  "3": [
+   {
+    "kind": "monologues",
+    "text": "reply is 12.1s (27 words), max 9s"
+   }
+  ],
+  "4": [
+   {
+    "kind": "monologues",
+    "text": "reply is 10.7s (25 words), max 9s"
+   }
+  ],
+  "5": [
+   {
+    "kind": "monologues",
+    "text": "reply is 9.2s (19 words), max 9s"
+   }
+  ]
  }
 }

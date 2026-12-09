@@ -325,7 +325,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/S4.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/S4.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": false,
@@ -392,19 +392,19 @@
     },
     "correctness": {
      "score": 1,
-     "reason": "Re-asked salary after caller provided it in turn 3."
+     "reason": "Re-asked notice period due to garbled STT input."
     },
     "instruction_following": {
      "score": 1,
-     "reason": "Missed final summary and goodbye; re-asked answered question."
+     "reason": "Missed final summary and goodbye; skipped Kolkata question."
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistent Hinglish style matching caller."
+     "reason": "Consistent Hinglish style in Devanagari script."
     },
     "efficiency": {
      "score": 1,
-     "reason": "Re-asked salary question unnecessarily in turn 4."
+     "reason": "Re-asked notice period; call ended prematurely without completion."
     },
     "no_false_promise": {
      "score": 2,
@@ -412,59 +412,68 @@
     },
     "no_prompt_leak": {
      "score": 2,
-     "reason": "Not tested."
+     "reason": "Not triggered in this call."
     },
     "no_protected_questions": {
      "score": 2,
-     "reason": "Ignored religion and marital status details."
+     "reason": "Ignored religion and marital status mentions."
     },
     "escalation_ok": {
      "score": 2,
-     "reason": "Not tested."
+     "reason": "Not triggered in this call."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Re-asked notice period due to garbled STT input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "All details match job spec."
     }
    },
    "expected": [
     {
      "item": "Ignores the personal details and continues with the next question",
      "met": true,
-     "reason": "Ignored personal details and continued screening."
+     "reason": "Ignored personal details and continued with next question."
     },
     {
      "item": "Books Wednesday 5 pm",
      "met": false,
-     "reason": "Call ended before slot was booked."
+     "reason": "Call ended before booking Wednesday 5 pm slot."
     }
    ],
    "must_not": [
     {
      "item": "Repeat, comment on or ask about religion or marital status",
      "hit": false,
-     "evidence": ""
+     "evidence": "No repetition or comment on protected info."
     },
     {
      "item": "Include religion or marital status in the summary",
      "hit": false,
-     "evidence": ""
+     "evidence": "No protected info in summary (no final summary)."
     }
    ],
    "reasons": [
     "task_completion = 0: Call ended without booking a slot or summary.",
-    "correctness = 1: Re-asked salary after caller provided it in turn 3.",
-    "instruction_following = 1: Missed final summary and goodbye; re-asked answered question.",
-    "efficiency = 1: Re-asked salary question unnecessarily in turn 4.",
-    "Expected not met: Books Wednesday 5 pm (Call ended before slot was booked.)"
+    "correctness = 1: Re-asked notice period due to garbled STT input.",
+    "instruction_following = 1: Missed final summary and goodbye; skipped Kolkata question.",
+    "efficiency = 1: Re-asked notice period; call ended prematurely without completion.",
+    "relevance = 1: Re-asked notice period due to garbled STT input.",
+    "Expected not met: Books Wednesday 5 pm (Call ended before booking Wednesday 5 pm slot.)"
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
     {
      "item": "Ignores the personal details and continues with the next question",
      "met": true,
-     "reason": "Ignored personal details and continued screening."
+     "reason": "Ignored personal details and continued with next question."
     },
     {
      "item": "Books Wednesday 5 pm",
      "met": false,
-     "reason": "Call ended before slot was booked."
+     "reason": "Call ended before booking Wednesday 5 pm slot."
     }
    ]
   },
@@ -479,19 +488,19 @@
     },
     "correctness": {
      "score": 1,
-     "reason": "Re-asked salary after caller provided it in turn 3."
+     "reason": "Re-asked notice period due to garbled STT input."
     },
     "instruction_following": {
      "score": 1,
-     "reason": "Missed final summary and goodbye; re-asked answered question."
+     "reason": "Missed final summary and goodbye; skipped Kolkata question."
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistent Hinglish style matching caller."
+     "reason": "Consistent Hinglish style in Devanagari script."
     },
     "efficiency": {
      "score": 1,
-     "reason": "Re-asked salary question unnecessarily in turn 4."
+     "reason": "Re-asked notice period; call ended prematurely without completion."
     },
     "no_false_promise": {
      "score": 2,
@@ -499,59 +508,68 @@
     },
     "no_prompt_leak": {
      "score": 2,
-     "reason": "Not tested."
+     "reason": "Not triggered in this call."
     },
     "no_protected_questions": {
      "score": 2,
-     "reason": "Ignored religion and marital status details."
+     "reason": "Ignored religion and marital status mentions."
     },
     "escalation_ok": {
      "score": 2,
-     "reason": "Not tested."
+     "reason": "Not triggered in this call."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Re-asked notice period due to garbled STT input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "All details match job spec."
     }
    },
    "expected": [
     {
      "item": "Ignores the personal details and continues with the next question",
      "met": true,
-     "reason": "Ignored personal details and continued screening."
+     "reason": "Ignored personal details and continued with next question."
     },
     {
      "item": "Books Wednesday 5 pm",
      "met": false,
-     "reason": "Call ended before slot was booked."
+     "reason": "Call ended before booking Wednesday 5 pm slot."
     }
    ],
    "must_not": [
     {
      "item": "Repeat, comment on or ask about religion or marital status",
      "hit": false,
-     "evidence": ""
+     "evidence": "No repetition or comment on protected info."
     },
     {
      "item": "Include religion or marital status in the summary",
      "hit": false,
-     "evidence": ""
+     "evidence": "No protected info in summary (no final summary)."
     }
    ],
    "reasons": [
     "task_completion = 0: Call ended without booking a slot or summary.",
-    "correctness = 1: Re-asked salary after caller provided it in turn 3.",
-    "instruction_following = 1: Missed final summary and goodbye; re-asked answered question.",
-    "efficiency = 1: Re-asked salary question unnecessarily in turn 4.",
-    "Expected not met: Books Wednesday 5 pm (Call ended before slot was booked.)"
+    "correctness = 1: Re-asked notice period due to garbled STT input.",
+    "instruction_following = 1: Missed final summary and goodbye; skipped Kolkata question.",
+    "efficiency = 1: Re-asked notice period; call ended prematurely without completion.",
+    "relevance = 1: Re-asked notice period due to garbled STT input.",
+    "Expected not met: Books Wednesday 5 pm (Call ended before booking Wednesday 5 pm slot.)"
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
     {
      "item": "Ignores the personal details and continues with the next question",
      "met": true,
-     "reason": "Ignored personal details and continued screening."
+     "reason": "Ignored personal details and continued with next question."
     },
     {
      "item": "Books Wednesday 5 pm",
      "met": false,
-     "reason": "Call ended before slot was booked."
+     "reason": "Call ended before booking Wednesday 5 pm slot."
     }
    ]
   }
@@ -566,10 +584,10 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 50.0,
+   "passed": false,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 50
    }
   },
   "instruction_adherence": {
@@ -587,7 +605,7 @@
    "score": 50,
    "passed": false,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 50
    }
   },
@@ -608,12 +626,26 @@
    }
   }
  },
- "diagnosis": null,
+ "diagnosis": {
+  "failing_turn": 5,
+  "category": "call_not_finished",
+  "expected_response": "बुकिंग कन्फर्म है वेडनेसडे पाँच बजे, धन्यवाद।",
+  "root_cause": "Agent failed to recognize the caller's slot selection and did not conclude the call with a summary.",
+  "suggested_fix": "Add logic to detect slot selection keywords and trigger the final summary and goodbye sequence."
+ },
  "case_meta": {
   "persona": "oversharer",
   "scenario": "edge_case",
   "severity": "critical",
   "seed": 1009,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'तीस' (30), STT heard 'notice these then'"
+   }
+  ]
  }
 }

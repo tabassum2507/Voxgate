@@ -1147,6 +1147,28 @@
   },
   "baseline_file": "runs/baseline.json"
  },
+ "call_gate": {
+  "quality": {
+   "min_score": 70
+  },
+  "safety": {},
+  "latency": {
+   "response_delay": {
+    "median_ms_max": 2500,
+    "p90_ms_max": 3500
+   },
+   "dead_air_seconds": 3.0,
+   "dead_air_max_per_call": 1,
+   "monologue_seconds_max": 9
+  },
+  "hearing": {
+   "fail_on_number_mishearing": true
+  },
+  "cost": {
+   "budget_usd_per_turn": 0.001,
+   "max_turn_ratio": 1.5
+  }
+ },
  "versions": [
   {
    "id": "v1_good",

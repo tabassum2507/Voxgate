@@ -364,7 +364,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_202540_v2_broken/Q3.wav",
+ "audio_url": "/audio/20261201_202540_v2_broken/Q3.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": false,
@@ -718,5 +718,47 @@
   "severity": "major",
   "seed": 1003,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "4": [
+   {
+    "kind": "dead_air",
+    "text": "6.1s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 31.1s (75 words), max 9s"
+   }
+  ],
+  "5": [
+   {
+    "kind": "dead_air",
+    "text": "3.5s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 15.1s (34 words), max 9s"
+   },
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'बाईस हज़ार' (22000), STT heard 'बाइस हजार'"
+   }
+  ],
+  "3": [
+   {
+    "kind": "monologues",
+    "text": "reply is 12.7s (27 words), max 9s"
+   },
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'पंद्रह' (15), STT heard 'notice period पंधह'"
+   }
+  ],
+  "6": [
+   {
+    "kind": "monologues",
+    "text": "reply is 15.8s (34 words), max 9s"
+   }
+  ]
  }
 }

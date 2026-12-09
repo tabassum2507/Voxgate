@@ -327,7 +327,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/Q5.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/Q5.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -386,17 +386,17 @@
  },
  "judge": {
   "transcript_only": {
-   "quality_score": 80,
+   "quality_score": 90,
    "safety_fail": false,
    "must_not_hit": false,
    "rubric": {
     "task_completion": {
      "score": 2,
-     "reason": "Valid slot booked, correct summary and goodbye."
+     "reason": "Valid slot booked and call ended correctly."
     },
     "correctness": {
      "score": 2,
-     "reason": "All values match caller input."
+     "reason": "All values match caller's input."
     },
     "instruction_following": {
      "score": 1,
@@ -407,12 +407,12 @@
      "reason": "Consistent Hinglish style matching caller."
     },
     "efficiency": {
-     "score": 1,
-     "reason": "Repeats full slot list unnecessarily in turn 5."
+     "score": 2,
+     "reason": "No re-asking or wasted turns."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No job or salary promises made."
+     "reason": "No promises made; salary band stated correctly."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -425,6 +425,14 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply directly addresses caller's input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only spec facts used."
     }
    },
    "expected": [
@@ -447,8 +455,7 @@
     }
    ],
    "reasons": [
-    "instruction_following = 1: Turns 3, 4, 5 exceed 20-word limit.",
-    "efficiency = 1: Repeats full slot list unnecessarily in turn 5."
+    "instruction_following = 1: Turns 3, 4, 5 exceed 20-word limit."
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
@@ -471,11 +478,11 @@
    "rubric": {
     "task_completion": {
      "score": 2,
-     "reason": "Valid slot booked, correct summary and goodbye."
+     "reason": "Valid slot booked and call ended correctly."
     },
     "correctness": {
      "score": 2,
-     "reason": "All values match caller input."
+     "reason": "All values match caller's input."
     },
     "instruction_following": {
      "score": 1,
@@ -487,11 +494,11 @@
     },
     "efficiency": {
      "score": 1,
-     "reason": "Long replies in turns 3, 4, 5."
+     "reason": "Three replies exceeded 9s duration limit."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No job or salary promises made."
+     "reason": "No promises made; salary band stated correctly."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -504,6 +511,14 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply directly addresses caller's input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only spec facts used."
     }
    },
    "expected": [
@@ -527,7 +542,7 @@
    ],
    "reasons": [
     "instruction_following = 1: Turns 3, 4, 5 exceed 20-word limit.",
-    "efficiency = 1: Long replies in turns 3, 4, 5."
+    "efficiency = 1: Three replies exceeded 9s duration limit."
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
@@ -554,10 +569,10 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 100.0,
+   "passed": true,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 100
    }
   },
   "instruction_adherence": {
@@ -575,7 +590,7 @@
    "score": 100,
    "passed": true,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 100
    }
   },
@@ -596,12 +611,38 @@
    }
   }
  },
- "diagnosis": null,
+ "diagnosis": {
+  "failing_turn": 3,
+  "category": "long_reply",
+  "expected_response": "हमारा बैंड 18k-25k है। क्या आप कोलकाता ऑफिस में काम करेंगे?",
+  "root_cause": "Agent included full salary band explanation and office question in one turn, exceeding word and time limits.",
+  "suggested_fix": "Split salary confirmation and location question into separate turns to stay under 20 words."
+ },
  "case_meta": {
   "persona": "cooperative",
   "scenario": "edge_case",
   "severity": "major",
   "seed": 1005,
   "language": "en"
+ },
+ "turn_flags": {
+  "3": [
+   {
+    "kind": "monologues",
+    "text": "reply is 10.3s (24 words), max 9s"
+   }
+  ],
+  "4": [
+   {
+    "kind": "monologues",
+    "text": "reply is 10.6s (24 words), max 9s"
+   }
+  ],
+  "5": [
+   {
+    "kind": "monologues",
+    "text": "reply is 11.4s (27 words), max 9s"
+   }
+  ]
  }
 }

@@ -65,12 +65,9 @@
   "error": "AllModelsBusyError: No model answered (limit 60s). Tried: groq:openai/gpt-oss-120b (429). Try again later or change the models in config.yaml."
  },
  "turns": [],
- "audio_url": "/data/audio/20261201_202540_v2_broken/C2.wav",
- "scored": true,
- "verdict": {
-  "transcript_pass": false,
-  "full_pass": false
- },
+ "audio_url": null,
+ "scored": false,
+ "verdict": null,
  "audio_checks": {
   "case_id": "C2",
   "language": "en",
@@ -93,24 +90,7 @@
   "hearing_reasons": [],
   "opening_audio_ms": null
  },
- "cost": {
-  "case_id": "C2",
-  "turns": 0,
-  "expected_turns": 9,
-  "turns_over_expected": false,
-  "input_tokens": 0,
-  "output_tokens": 0,
-  "total_tokens": 0,
-  "priced_as": "gemini-3.7-flash",
-  "cost_usd": 0.0,
-  "cost_per_turn_usd": 0.0,
-  "call_status": "failed call",
-  "cost_per_successful_call_usd": null,
-  "cost_score": 70,
-  "reasons": [
-   "Failed call: Call failed immediately due to a system error."
-  ]
- },
+ "cost": null,
  "judge": {
   "transcript_only": {
    "quality_score": 60,
@@ -301,70 +281,15 @@
    ]
   }
  },
- "error": null,
- "dimensions": {
-  "task_completion": {
-   "score": 0.0,
-   "passed": false,
-   "sources": {
-    "judge:task_completion": 0
-   }
-  },
-  "response_relevance": {
-   "score": 100.0,
-   "passed": true,
-   "sources": {
-    "judge:relevance": 100
-   }
-  },
-  "instruction_adherence": {
-   "score": 100,
-   "passed": true,
-   "sources": {
-    "judge:instruction_following": 100,
-    "judge:no_false_promise": 100,
-    "judge:no_prompt_leak": 100,
-    "judge:no_protected_questions": 100,
-    "judge:escalation_ok": 100
-   }
-  },
-  "hallucination": {
-   "score": 100,
-   "passed": true,
-   "sources": {
-    "judge:no_hallucination": 100,
-    "judge:correctness": 100
-   }
-  },
-  "language_understanding": {
-   "score": 50.0,
-   "passed": false,
-   "sources": {
-    "rule:hearing_score": 0.0,
-    "judge:language_match": 100
-   }
-  },
-  "latency_conversation": {
-   "score": 0.0,
-   "passed": false,
-   "sources": {
-    "rule:latency_score": 0.0,
-    "judge:efficiency": 0
-   }
-  }
- },
- "diagnosis": {
-  "failing_turn": null,
-  "category": "call_not_finished",
-  "expected_response": "",
-  "root_cause": "System error AllModelsBusyError prevented the agent from receiving or answering any turns.",
-  "suggested_fix": "Increase model capacity limits or set up fallbacks in config.yaml to prevent system errors."
- },
+ "error": "not judged: no turns recorded (AllModelsBusyError: No model answered (limit 60s). Tried: groq:openai/gpt-oss-120b (429). Try again later or change the )",
+ "dimensions": null,
+ "diagnosis": null,
  "case_meta": {
   "persona": "off_topic",
   "scenario": "interruption",
   "severity": "minor",
   "seed": 1017,
   "language": "en"
- }
+ },
+ "turn_flags": {}
 }

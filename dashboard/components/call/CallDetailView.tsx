@@ -48,7 +48,11 @@ export function CallDetailView() {
           </div>
           <Verdicts call={call} />
         </div>
-        <Waveform src={audioSrc(call.audio_url)} />
+        {call.audio_url ? (
+          <Waveform src={audioSrc(call.audio_url)!} />
+        ) : (
+          <p className="text-sm text-muted-foreground">No audio for this call: recordings are published for failed calls only.</p>
+        )}
         <AudioSummary call={call} />
         <TechnicalDetails>
           <TechRow label="run" value={call.run_id} />

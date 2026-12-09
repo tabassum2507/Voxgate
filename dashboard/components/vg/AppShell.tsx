@@ -5,6 +5,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AudioWaveform,
+  Check,
+  ChevronDown,
+  ExternalLink,
+  History,
   Gauge,
   GitCompareArrows,
   LayoutDashboard,
@@ -21,12 +25,13 @@ import {
 import { cn } from "@/lib/utils";
 import { IS_STATIC } from "@/lib/api";
 import { useWorkspace } from "@/lib/workspace";
-import { fmtDate, shortRunId, versionName } from "@/lib/vg";
+import { fmtDate, runLabel, versionName } from "@/lib/vg";
 import { DecisionDot, Kbd } from "./ui";
-import { AUTHOR_LINKS, SITE } from "@/lib/site";
+import { AUTHOR_LINKS, REPO_URL, SITE } from "@/lib/site";
 
 export const NAV = [
   { href: "/", label: "Overview", key: "o", icon: LayoutDashboard },
+  { href: "/runs", label: "Runs", key: "u", icon: History },
   { href: "/scenarios", label: "Scenarios", key: "s", icon: ListChecks },
   { href: "/evaluators", label: "Evaluators", key: "e", icon: Gauge },
   { href: "/failures", label: "Failures", key: "f", icon: TriangleAlert },
@@ -42,7 +47,7 @@ export const DEMO_NAV = [
 const ALL_NAV = [...NAV, ...DEMO_NAV];
 
 function pageTitle(path: string): string[] {
-  if (path.startsWith("/runs/")) {
+  if (path.startsWith("/runs/") && path.length > 6) {
     const [, , id, , caseId] = path.split("/");
     return caseId ? ["Runs", decodeURIComponent(id), decodeURIComponent(caseId)] : ["Runs", decodeURIComponent(id)];
   }
@@ -124,8 +129,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </span>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-2">
-            <SelectedRunChip />
+          <div className="ml-auto flex min-w-0 items-center gap-2">
+            <RunSwitcher />
             <button
               onClick={() => setPaletteOpen(true)}
               className="hidden items-center gap-1.5 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground transition-colors duration-150 hover:bg-hover sm:flex"
@@ -134,7 +139,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+          {IS_STATIC && <DemoBanner />}
+          {children}
+        </main>
       </div>
 
       {paletteOpen && <CommandPalette onClose={() => setPaletteOpen(false)} />}
@@ -142,25 +150,100 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function SelectedRunChip() {
-  const { runs, runId, catalog } = useWorkspace();
-  const run = runs?.find((r) => r.run_id === runId);
-  if (!run) return null;
+/** "Interactive product demo" note on the read-only (static) site. */
+function DemoBanner() {
   return (
-    <Link
-      href="/release"
-      title={`Selected run ${run.run_id}`}
-      className="flex max-w-[52vw] items-center gap-1.5 truncate rounded-md border border-border px-2 py-1 text-xs transition-colors duration-150 hover:bg-hover"
-    >
-      <DecisionDot decision={run.decision} />
-      <span className="truncate">{versionName(catalog, run.agent_version)}</span>
-      <span className="tnum hidden text-muted-foreground sm:inline">{shortRunId(run.run_id)}</span>
-    </Link>
+    <div className="mb-6 flex flex-col gap-2 rounded-lg border border-border bg-card px-4 py-2.5 sm:flex-row sm:items-center sm:gap-4">
+      <p className="min-w-0 flex-1 text-xs text-muted-foreground">
+        <span className="font-medium text-foreground">Interactive product demo</span>
+        <span className="mx-1.5 text-muted-foreground/50">·</span>
+        Explore real evaluation results from reproducible test runs. Test cases, thresholds and the evaluation harness are in
+        the GitHub repository.
+      </p>
+      <a
+        href={REPO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex h-7 shrink-0 items-center gap-1.5 self-start rounded-md border border-border bg-background px-2.5 text-xs font-medium transition-colors duration-150 hover:bg-hover sm:self-auto"
+      >
+        View on GitHub <ExternalLink className="size-3" />
+      </a>
+    </div>
+  );
+}
+
+/** The selected run, always visible in the header; the dropdown lists every run in the same format. */
+function RunSwitcher() {
+  const { runs, runId, setRunId, catalog } = useWorkspace();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  const run = runs?.find((r) => r.run_id === runId);
+  if (!runs) return <span className="text-xs text-muted-foreground">Loading runs…</span>;
+  if (!run) return <span className="text-xs text-muted-foreground">No runs yet</span>;
+  return (
+    <div ref={box} className="relative min-w-0">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        title={`Selected run ${run.run_id}`}
+        className="flex min-w-0 max-w-[60vw] items-center gap-1.5 rounded-md border border-border px-2 py-1 text-xs transition-colors duration-150 hover:bg-hover sm:max-w-none"
+      >
+        <DecisionDot decision={run.decision} />
+        <span className="tnum truncate">
+          <span className="sm:hidden">{run.agent_version} · {run.decision}</span>
+          <span className="hidden sm:inline">{runLabel(run)}</span>
+        </span>
+        <ChevronDown className="size-3 shrink-0 text-muted-foreground" />
+      </button>
+      {open && (
+        <div role="listbox" aria-label="Runs" className="vg-pop absolute right-0 top-full z-50 mt-1 w-[min(92vw,360px)] overflow-hidden rounded-lg border border-border bg-popover p-1">
+          <div className="px-2 pb-1 pt-1.5 text-[11px] text-muted-foreground">Runs · newest first</div>
+          {runs.map((r) => (
+            <button
+              key={r.run_id}
+              role="option"
+              aria-selected={r.run_id === runId}
+              onClick={() => {
+                setRunId(r.run_id);
+                setOpen(false);
+              }}
+              className={cn(
+                "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors duration-150",
+                r.run_id === runId ? "bg-secondary" : "hover:bg-hover",
+              )}
+            >
+              <DecisionDot decision={r.decision} />
+              <span className="min-w-0 flex-1">
+                <span className="tnum block truncate">{runLabel(r)}</span>
+                <span className="block truncate text-[11px] text-muted-foreground">
+                  {versionName(catalog, r.agent_version)} · {r.run_id}
+                </span>
+              </span>
+              {r.run_id === runId && <Check className="size-3.5 shrink-0 text-primary" />}
+            </button>
+          ))}
+          <Link href="/runs" onClick={() => setOpen(false)} className="mt-1 block border-t border-border px-2 pb-1 pt-2 text-[11px] text-muted-foreground hover:text-foreground">
+            All runs →
+          </Link>
+        </div>
+      )}
+    </div>
   );
 }
 
 function Sidebar({ path, onPalette, onClose }: { path: string; onPalette: () => void; onClose: () => void }) {
-  const { runs, runId, setRunId, catalog } = useWorkspace();
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   return (
     <div className="flex h-full flex-col">
@@ -177,31 +260,11 @@ function Sidebar({ path, onPalette, onClose }: { path: string; onPalette: () => 
         </button>
       </div>
 
-      <div className="px-3 pb-3">
-        <label className="mb-1 block px-1 text-[11px] text-muted-foreground" htmlFor="run-select">
-          Run
-        </label>
-        <select
-          id="run-select"
-          value={runId ?? ""}
-          onChange={(e) => setRunId(e.target.value)}
-          disabled={!runs?.length}
-          className="h-8 w-full cursor-pointer rounded-md border border-border bg-card px-2 text-xs outline-none transition-colors duration-150 hover:bg-hover focus-visible:border-ring disabled:cursor-default"
-        >
-          {!runs?.length && <option value="">{runs ? "No runs yet" : "Loading…"}</option>}
-          {runs?.map((r) => (
-            <option key={r.run_id} value={r.run_id}>
-              {versionName(catalog, r.agent_version)} · {fmtDate(r.date)} · {r.decision}
-            </option>
-          ))}
-        </select>
-      </div>
-
       <nav className="flex-1 space-y-px overflow-y-auto px-2">
         {NAV.map((n) => (
           <NavItem key={n.href} href={n.href} label={n.label} icon={n.icon} active={active(n.href)} />
         ))}
-        <div className="px-2 pb-1 pt-5 text-[11px] text-muted-foreground">Demo</div>
+        <div className="px-2 pb-1 pt-5 text-[11px] text-muted-foreground">Live demo (separate)</div>
         {DEMO_NAV.map((n) => (
           <NavItem key={n.href} href={n.href} label={n.label} icon={n.icon} active={active(n.href)} />
         ))}
@@ -217,9 +280,7 @@ function Sidebar({ path, onPalette, onClose }: { path: string; onPalette: () => 
           </button>
           <ThemeToggle />
         </div>
-        <p className="px-2 text-[11px] text-muted-foreground">
-          {IS_STATIC ? "Read-only results · edit locally to change test cases" : "Local dev · live API"}
-        </p>
+        {!IS_STATIC && <p className="px-2 text-[11px] text-muted-foreground">Local dev · live API</p>}
         <p className="flex flex-wrap gap-x-3 gap-y-0.5 px-2 text-[11px] text-muted-foreground">
           <span className="w-full">Built by {SITE.author}</span>
           {AUTHOR_LINKS.map((l) => (

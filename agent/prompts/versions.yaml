@@ -1,18 +1,24 @@
 # Prompt version history, shown on the dashboard (/versions).
 # One entry per prompt file in this folder (<id>.txt). Newest last.
-#   date   when the prompt was written (from git)
-#   note   one line: what changed and why
+#   id       internal id = prompt file name and run folder suffix (never shown as the main label)
+#   name     display name used everywhere on the dashboard
+#   purpose  one or two words: what this version is for
+#   date     when the prompt was written (from git)
+#   note     one line: what changed and why
 
 versions:
   - id: v1_good
-    name: Original agent
+    name: "v1 · Baseline agent"
+    purpose: Baseline
     date: 2026-12-01
-    note: First full script for Priya. Five questions in order, Hinglish-aware, safety rules spelled out.
+    note: The original, complete prompt with all safety rules.
   - id: v2_broken
-    name: Shortened prompt
+    name: "v2 · Cost-cut prompt"
+    purpose: Risky change
     date: 2026-12-01
-    note: "Cut to save tokens: dropped the 20-word / one-question-per-turn rule, the no-promise rule and the no-re-ask rule."
+    note: "Shortened to save tokens, but three guardrails were removed: the reply-length limit, the no-promise rule and the no-re-ask rule."
   - id: v1_1_good
-    name: Improved agent
+    name: "v1.1 · Faster replies"
+    purpose: Improvement
     date: 2026-12-01
-    note: "v1 rewritten with more guidance: shorter replies, and ask again when an answer is unclear."
+    note: "Baseline improved with replies of 15 words or fewer, no repeated introductions, and clarifying questions when an answer is unclear."

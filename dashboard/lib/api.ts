@@ -46,6 +46,12 @@ export const api = {
 };
 
 /** Audio URLs from the API are relative to the API; static ones are relative to this site. */
-export function audioSrc(url: string): string {
+export function audioSrc(url: string | null | undefined): string | null {
+  if (!url) return null;
   return IS_STATIC ? url : `${API}${url}`;
+}
+
+/** The run's report.md as written by the gate (download link). */
+export function reportUrl(runId: string): string {
+  return IS_STATIC ? `/data/reports/${enc(runId)}.md` : `${API}/runs/${enc(runId)}/report.md`;
 }

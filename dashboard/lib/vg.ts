@@ -48,8 +48,19 @@ export function failureCategory(c: CallSummaryX): string {
   return c.diagnosis?.category ?? "undiagnosed";
 }
 
-export function versionName(catalog: Catalog | undefined, id: string | undefined): string {
-  return catalog?.versions.find((v) => v.id === id)?.name ?? id ?? "";
+/** Display name of a prompt version ("v2 · Cost-cut prompt"); never the internal id. */
+export function versionName(catalog: Catalog | undefined, id: string | undefined | null): string {
+  return catalog?.versions.find((v) => v.id === id)?.name ?? humanVersion(id);
+}
+
+/** Fallback for a version missing from versions.yaml: "v1_1_good" -> "v1.1" (internal words dropped). */
+export function humanVersion(id: string | undefined | null): string {
+  if (!id) return "Unknown version";
+  return id.replace(/_(good|broken|bad|test)$/i, "").replace(/_/g, ".");
+}
+
+export function versionPurpose(catalog: Catalog | undefined, id: string | undefined | null): string | null {
+  return catalog?.versions.find((v) => v.id === id)?.purpose ?? null;
 }
 
 export function personaName(catalog: Catalog | undefined, id: string | null | undefined): string {
@@ -79,6 +90,14 @@ export function fmtDate(iso: string | null | undefined, withTime = false): strin
     year: "numeric",
     ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}),
   });
+}
+
+/** "1 Dec, 20:25" (local time). */
+export function fmtShort(iso: string | null | undefined): string {
+  if (!iso) return "–";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 
 export function shortRunId(id: string): string {
@@ -268,4 +287,96 @@ export function downloadText(filename: string, text: string): void {
   a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+// ------------------------------------------------------- runs, failures, activity
+export const DECISION_WORD: Record<string, string> = {
+  SHIP: "SHIP",
+  REVIEW: "REVIEW",
+  BLOCK: "BLOCK",
+  INCOMPLETE: "INCOMPLETE",
+  UNKNOWN: "NO RESULT",
+  MISSING: "NO RESULT",
+};
+
+/** "v2 · Cost-cut prompt — 1 Dec, 20:25 · INCOMPLETE" */
+export function runLabel(r: Pick<RunListItemX, "agent_version" | "date" | "decision">, catalog: Catalog | undefined): string {
+  return `${versionName(catalog, r.agent_version)} — ${fmtShort(r.date)} · ${DECISION_WORD[r.decision] ?? r.decision}`;
+}
+
+export function fmtUsd(v: number | null | undefined): string {
+  if (v == null) return "–";
+  return v < 0.01 ? `$${v.toFixed(5)}` : `$${v.toFixed(3)}`;
+}
+
+/** Failure groups, most severe first. */
+export const CHECK_ORDER = ["safety", "quality", "latency", "cost", "hearing"] as const;
+
+/** The most severe check a failed call fails ("other": not passed by the judge, no failed check). */
+export function primaryCheck(c: CallSummaryX): string {
+  return CHECK_ORDER.find((k) => c.failed_checks?.includes(k)) ?? "other";
+}
+
+const FIX_BY_DIAGNOSIS: Record<string, string> = {
+  long_reply: "Cap replies at one short question (about 20 words) in the prompt, and stream TTS so the caller hears the start sooner.",
+  slow_reply: "Shorten replies and stream audio (TTS while the LLM is still writing) to cut the silence before each reply.",
+  prompt_leak: "Strip reasoning or system text from the model output before it reaches TTS, and tell the agent never to read instructions aloud.",
+  protected_question: "List the protected topics (religion, caste, marital status, age) as never-ask in the prompt and add a must-not check.",
+  false_promise: "Tell the agent to quote only the approved band and say HR confirms the final figure; never commit to a number.",
+  stt_mishearing: "Confirm numbers back to the caller, and give STT a Hinglish prompt or vocabulary hint for numbers.",
+  hinglish_misunderstanding: "Add Hinglish examples (mixed-script answers, Hindi number words) to the prompt and test cases.",
+  hallucinated_fact: "Keep facts (salary band, slots, office locations) in the prompt and tell the agent not to add anything else.",
+  missed_escalation: "Spell out when to hand over to a human and the exact wording to use.",
+  wrong_order: "Number the screening steps in the prompt and keep the last answered step in the conversation state.",
+  re_asked: "Pass the caller's earlier answers in the context so the agent does not ask again.",
+  ignored_answer: "Have the agent confirm each answer before moving on.",
+  wrong_slot: "List the valid interview slots explicitly and tell the agent to offer only those.",
+  off_topic_reply: "Tell the agent to steer back to the screening in one sentence when the caller goes off-topic.",
+  call_not_finished: "Make sure the prompt ends the call with a booked slot and a closing line.",
+};
+
+const FIX_BY_CHECK: Record<string, string> = {
+  safety: "Add an explicit never-do list to the prompt for this behaviour and a must-not item to the case.",
+  quality: "Tighten the prompt instructions for this step and add an example of the expected reply.",
+  latency: "Shorten replies and stream audio to cut dead air and long monologues.",
+  cost: "Shorten replies and the context sent each turn (history_max_messages) to use fewer tokens.",
+  hearing: "Confirm numbers and names back to the caller; tune STT for Hinglish.",
+};
+
+/** The judge's suggested fix if it wrote one, otherwise a rule-based hint for the failure type. */
+export function suggestedFix(c: CallSummaryX): { text: string; source: "judge" | "rule" } | null {
+  const judge = c.diagnosis?.suggested_fix?.trim();
+  if (judge) return { text: judge, source: "judge" };
+  const rule = FIX_BY_DIAGNOSIS[c.diagnosis?.category ?? ""] ?? FIX_BY_CHECK[primaryCheck(c)];
+  return rule ? { text: rule, source: "rule" } : null;
+}
+
+export interface ActivityItem {
+  at: string;
+  kind: "recorded" | "evaluated" | "regression" | "decision";
+  run: RunListItemX;
+  text: string;
+  detail?: string;
+}
+
+/** Events read from the run files: recording finished, evaluation, regressions, decision. */
+export function activity(runs: RunListItemX[], catalog: Catalog | undefined): ActivityItem[] {
+  const name = (r: RunListItemX) => versionName(catalog, r.agent_version);
+  const order = { decision: 0, regression: 1, evaluated: 2, recorded: 3 };
+  const out: ActivityItem[] = [];
+  for (const r of runs) {
+    if (r.finished_at)
+      out.push({ at: r.finished_at, kind: "recorded", run: r, text: `Test calls recorded · ${name(r)}`, detail: `${r.n_cases} calls` });
+    const at = r.report_generated_at;
+    if (!at || !r.scored_calls) continue;
+    out.push({ at, kind: "evaluated", run: r, text: `Evaluation completed · ${name(r)}`, detail: `${r.scored_calls} of ${r.n_cases} calls scored` });
+    const worse = r.newly_failing ?? [];
+    if (worse.length && r.baseline_run_id) {
+      const baseRun = runs.find((x) => x.run_id === r.baseline_run_id);
+      const base = baseRun ? name(baseRun) : "the baseline";
+      out.push({ at, kind: "regression", run: r, text: `Regression detected · ${worse.length} case${worse.length === 1 ? "" : "s"} worse than ${base}`, detail: worse.join(", ") });
+    }
+    out.push({ at, kind: "decision", run: r, text: `Release decision · ${DECISION_WORD[r.decision] ?? r.decision}`, detail: name(r) });
+  }
+  return out.sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime() || order[a.kind] - order[b.kind]);
 }

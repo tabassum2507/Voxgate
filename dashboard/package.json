@@ -9,7 +9,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "eval": "node scripts/eval.mjs"
+    "eval": "node scripts/py.mjs eval_all.py",
+    "export-audio": "node scripts/py.mjs export_audio.py"
   },
   "dependencies": {
     "@radix-ui/react-separator": "^1.2.0",

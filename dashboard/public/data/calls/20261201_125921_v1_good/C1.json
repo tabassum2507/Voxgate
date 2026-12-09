@@ -412,7 +412,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/C1.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/C1.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -723,5 +723,23 @@
   "severity": "minor",
   "seed": 1016,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "6": [
+   {
+    "kind": "dead_air",
+    "text": "3.1s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 9.9s (22 words), max 9s"
+   }
+  ],
+  "4": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'तीस' (30), STT heard 'के नो जिस दीस'"
+   }
+  ]
  }
 }

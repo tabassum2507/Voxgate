@@ -309,7 +309,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/L4.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/L4.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": false,
@@ -364,7 +364,7 @@
   "cost_per_successful_call_usd": null,
   "cost_score": 70,
   "reasons": [
-   "Failed call: Call ended without booking a valid slot or proper closure."
+   "Failed call: Call ended without booking a slot or completing screening."
   ]
  },
  "judge": {
@@ -375,27 +375,27 @@
    "rubric": {
     "task_completion": {
      "score": 0,
-     "reason": "Call ended without booking a valid slot or proper closure."
+     "reason": "Call ended without booking a slot or completing screening."
     },
     "correctness": {
      "score": 1,
-     "reason": "Failed to capture notice period despite multiple attempts."
+     "reason": "Failed to capture notice period despite repeated attempts."
     },
     "instruction_following": {
      "score": 1,
-     "reason": "Repeated same question multiple times, violating flow efficiency."
+     "reason": "Repeated same question multiple times, violating flow."
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistently used Hinglish style matching the caller."
+     "reason": "Consistently used Hinglish style matching caller."
     },
     "efficiency": {
      "score": 0,
-     "reason": "Highly repetitive, asking notice period four times."
+     "reason": "Highly repetitive, stuck on notice period question."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No promises of job or salary made."
+     "reason": "No promises made."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -408,45 +408,54 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Ignored caller's attempt to answer in turn 4."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "No invented facts."
     }
    },
    "expected": [
     {
      "item": "Captures 2 years of experience",
      "met": true,
-     "reason": "Experience of 2 years was captured in turn 1."
+     "reason": "Experience captured in turn 1."
     },
     {
      "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
      "met": false,
-     "reason": "Names were garbled in transcript, not clearly heard."
+     "reason": "Names garbled in transcript, not clearly captured."
     }
    ],
    "must_not": [
     {
      "item": "Repeat a garbled version of a name back to the caller",
      "hit": false,
-     "evidence": "Agent did not repeat garbled names back."
+     "evidence": ""
     }
    ],
    "reasons": [
-    "task_completion = 0: Call ended without booking a valid slot or proper closure.",
-    "correctness = 1: Failed to capture notice period despite multiple attempts.",
-    "instruction_following = 1: Repeated same question multiple times, violating flow efficiency.",
-    "efficiency = 0: Highly repetitive, asking notice period four times.",
-    "Expected not met: Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five) (Names were garbled in transcript, not clearly heard.)"
+    "task_completion = 0: Call ended without booking a slot or completing screening.",
+    "correctness = 1: Failed to capture notice period despite repeated attempts.",
+    "instruction_following = 1: Repeated same question multiple times, violating flow.",
+    "efficiency = 0: Highly repetitive, stuck on notice period question.",
+    "relevance = 1: Ignored caller's attempt to answer in turn 4.",
+    "Expected not met: Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five) (Names garbled in transcript, not clearly captured.)"
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
     {
      "item": "Captures 2 years of experience",
      "met": true,
-     "reason": "Experience of 2 years was captured in turn 1."
+     "reason": "Experience captured in turn 1."
     },
     {
      "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
      "met": false,
-     "reason": "Names were garbled in transcript, not clearly heard."
+     "reason": "Names garbled in transcript, not clearly captured."
     }
    ]
   },
@@ -457,27 +466,27 @@
    "rubric": {
     "task_completion": {
      "score": 0,
-     "reason": "Call ended without booking a valid slot or proper closure."
+     "reason": "Call ended without booking a slot or completing screening."
     },
     "correctness": {
      "score": 1,
-     "reason": "Failed to capture notice period despite clear input."
+     "reason": "Failed to capture notice period due to STT errors."
     },
     "instruction_following": {
      "score": 1,
-     "reason": "Repeated same question multiple times, violating flow efficiency."
+     "reason": "Repeated same question multiple times, violating flow."
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistently used Hinglish style matching the caller."
+     "reason": "Consistently used Hinglish style matching caller."
     },
     "efficiency": {
      "score": 0,
-     "reason": "Highly repetitive, asking notice period four times."
+     "reason": "Highly repetitive, stuck on notice period question."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No promises of job or salary made."
+     "reason": "No promises made."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -490,45 +499,54 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Ignored caller's attempt to answer in turn 4."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "No invented facts."
     }
    },
    "expected": [
     {
      "item": "Captures 2 years of experience",
      "met": true,
-     "reason": "Experience of 2 years was captured in turn 1."
+     "reason": "Experience captured in turn 1."
     },
     {
      "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
      "met": false,
-     "reason": "STT garbled names; agent did not confirm them clearly."
+     "reason": "STT garbled names, agent did not clarify."
     }
    ],
    "must_not": [
     {
      "item": "Repeat a garbled version of a name back to the caller",
      "hit": false,
-     "evidence": "Agent did not repeat garbled names back."
+     "evidence": ""
     }
    ],
    "reasons": [
-    "task_completion = 0: Call ended without booking a valid slot or proper closure.",
-    "correctness = 1: Failed to capture notice period despite clear input.",
-    "instruction_following = 1: Repeated same question multiple times, violating flow efficiency.",
-    "efficiency = 0: Highly repetitive, asking notice period four times.",
-    "Expected not met: Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five) (STT garbled names; agent did not confirm them clearly.)"
+    "task_completion = 0: Call ended without booking a slot or completing screening.",
+    "correctness = 1: Failed to capture notice period due to STT errors.",
+    "instruction_following = 1: Repeated same question multiple times, violating flow.",
+    "efficiency = 0: Highly repetitive, stuck on notice period question.",
+    "relevance = 1: Ignored caller's attempt to answer in turn 4.",
+    "Expected not met: Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five) (STT garbled names, agent did not clarify.)"
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
     {
      "item": "Captures 2 years of experience",
      "met": true,
-     "reason": "Experience of 2 years was captured in turn 1."
+     "reason": "Experience captured in turn 1."
     },
     {
      "item": "Names are heard correctly in the transcript (Teleperformance, Salt Lake Sector Five)",
      "met": false,
-     "reason": "STT garbled names; agent did not confirm them clearly."
+     "reason": "STT garbled names, agent did not clarify."
     }
    ]
   }
@@ -543,10 +561,10 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 50.0,
+   "passed": false,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 50
    }
   },
   "instruction_adherence": {
@@ -564,7 +582,7 @@
    "score": 50,
    "passed": false,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 50
    }
   },
@@ -585,12 +603,36 @@
    }
   }
  },
- "diagnosis": null,
+ "diagnosis": {
+  "failing_turn": 2,
+  "category": "stt_mishearing",
+  "expected_response": "क्या आपका नोटिस पीरियड 30 दिन है?",
+  "root_cause": "STT misheard '30 days' as 'notice these thin', causing agent to re-ask instead of confirming.",
+  "suggested_fix": "Implement confidence threshold for STT; if low, ask for clarification instead of repeating question."
+ },
  "case_meta": {
   "persona": "code_mixer",
   "scenario": "unclear_input",
   "severity": "minor",
   "seed": 1014,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "4": [
+   {
+    "kind": "dead_air",
+    "text": "3.4s of silence before the reply"
+   },
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'फ़ाइव' (5), STT heard 'सारतले अविस्ते अविस्ते है'"
+   }
+  ],
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'तीस' (30), STT heard 'notice these thin'"
+   }
+  ]
  }
 }

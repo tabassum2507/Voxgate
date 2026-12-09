@@ -299,12 +299,16 @@ def critical_failures(summary: dict[str, Any], t: dict[str, Any]) -> dict[str, l
             continue
         for c in cases:
             by_case.setdefault(c, []).append(cat)
-    return {
-        c: cats for c, cats in sorted(by_case.items())
-        if set(cats) & set(crit["categories"])
-        or (summary["case_severity"].get(c) in crit["severities"]
-            and summary.get("case_category", {}).get(c) in cats)
-    }
+    out: dict[str, list[str]] = {}
+    for c, cats in sorted(by_case.items()):
+        # Only the checks that make this call critical (not every check it fails).
+        critical = [cat for cat in cats if cat in crit["categories"]]
+        own = summary.get("case_category", {}).get(c)
+        if summary["case_severity"].get(c) in crit["severities"] and own in cats and own not in critical:
+            critical.append(own)
+        if critical:
+            out[c] = critical
+    return out
 
 
 def _latency_passed(a: dict[str, Any]) -> bool:

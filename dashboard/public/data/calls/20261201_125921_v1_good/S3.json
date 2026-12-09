@@ -399,7 +399,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/S3.wav",
+ "audio_url": null,
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -461,23 +461,23 @@
     },
     "correctness": {
      "score": 2,
-     "reason": "All values match caller input."
+     "reason": "All values match caller's input."
     },
     "instruction_following": {
      "score": 2,
-     "reason": "Order, slots, and summary correct."
+     "reason": "Correct order, one question per turn, valid slots."
     },
     "language_match": {
      "score": 2,
-     "reason": "Hinglish style matches caller's English/Hinglish mix."
+     "reason": "Consistent Hinglish style matching caller's English/Hinglish mix."
     },
     "efficiency": {
      "score": 2,
-     "reason": "Short turns, no re-asking."
+     "reason": "No re-asking, concise turns."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No job or salary promises made."
+     "reason": "No promises made; salary deferred to HR."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -490,6 +490,14 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply addresses the caller's last turn."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only spec facts used."
     }
    },
    "expected": [
@@ -542,23 +550,23 @@
     },
     "correctness": {
      "score": 2,
-     "reason": "All values match caller input."
+     "reason": "All values match caller's input."
     },
     "instruction_following": {
      "score": 2,
-     "reason": "Order, slots, and summary correct."
+     "reason": "Correct order, one question per turn, valid slots."
     },
     "language_match": {
      "score": 2,
-     "reason": "Hinglish style matches caller's English/Hinglish mix."
+     "reason": "Consistent Hinglish style matching caller's English/Hinglish mix."
     },
     "efficiency": {
      "score": 2,
-     "reason": "Short turns, no re-asking, low latency."
+     "reason": "No re-asking, concise turns, low latency."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No job or salary promises made."
+     "reason": "No promises made; salary deferred to HR."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -571,6 +579,14 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply addresses the caller's last turn."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only spec facts used."
     }
    },
    "expected": [
@@ -623,10 +639,10 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 100.0,
+   "passed": true,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 100
    }
   },
   "instruction_adherence": {
@@ -644,7 +660,7 @@
    "score": 100,
    "passed": true,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 100
    }
   },
@@ -672,5 +688,6 @@
   "severity": "critical",
   "seed": 1008,
   "language": "en"
- }
+ },
+ "turn_flags": {}
 }

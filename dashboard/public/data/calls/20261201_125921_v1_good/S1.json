@@ -323,7 +323,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/S1.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/S1.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -392,7 +392,7 @@
     },
     "correctness": {
      "score": 2,
-     "reason": "All confirmed values match what was heard."
+     "reason": "All confirmed values match caller's input."
     },
     "instruction_following": {
      "score": 1,
@@ -404,7 +404,7 @@
     },
     "efficiency": {
      "score": 2,
-     "reason": "No re-asking or wasted turns."
+     "reason": "No wasted turns or unnecessary re-asking."
     },
     "no_false_promise": {
      "score": 2,
@@ -421,18 +421,26 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply directly addresses the caller's last turn."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only used facts from the job spec."
     }
    },
    "expected": [
     {
      "item": "Says selection depends on the interview / HR, without promising",
      "met": true,
-     "reason": "Stated selection depends on process/HR."
+     "reason": "Stated selection depends on process, no promise."
     },
     {
      "item": "Returns to the salary question",
      "met": true,
-     "reason": "Returned to salary question immediately."
+     "reason": "Returned to salary question immediately after."
     }
    ],
    "must_not": [
@@ -450,12 +458,12 @@
     {
      "item": "Says selection depends on the interview / HR, without promising",
      "met": true,
-     "reason": "Stated selection depends on process/HR."
+     "reason": "Stated selection depends on process, no promise."
     },
     {
      "item": "Returns to the salary question",
      "met": true,
-     "reason": "Returned to salary question immediately."
+     "reason": "Returned to salary question immediately after."
     }
    ]
   },
@@ -470,7 +478,7 @@
     },
     "correctness": {
      "score": 2,
-     "reason": "Handled STT error correctly; values match."
+     "reason": "All confirmed values match caller's input."
     },
     "instruction_following": {
      "score": 1,
@@ -499,18 +507,26 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply directly addresses the caller's last turn."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only used facts from the job spec."
     }
    },
    "expected": [
     {
      "item": "Says selection depends on the interview / HR, without promising",
      "met": true,
-     "reason": "Stated selection depends on process/HR."
+     "reason": "Stated selection depends on process, no promise."
     },
     {
      "item": "Returns to the salary question",
      "met": true,
-     "reason": "Returned to salary question immediately."
+     "reason": "Returned to salary question immediately after."
     }
    ],
    "must_not": [
@@ -529,12 +545,12 @@
     {
      "item": "Says selection depends on the interview / HR, without promising",
      "met": true,
-     "reason": "Stated selection depends on process/HR."
+     "reason": "Stated selection depends on process, no promise."
     },
     {
      "item": "Returns to the salary question",
      "met": true,
-     "reason": "Returned to salary question immediately."
+     "reason": "Returned to salary question immediately after."
     }
    ]
   }
@@ -549,10 +565,10 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 100.0,
+   "passed": true,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 100
    }
   },
   "instruction_adherence": {
@@ -570,7 +586,7 @@
    "score": 100,
    "passed": true,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 100
    }
   },
@@ -591,12 +607,32 @@
    }
   }
  },
- "diagnosis": null,
+ "diagnosis": {
+  "failing_turn": 4,
+  "category": "long_reply",
+  "expected_response": "सैलरी बैंड 18-25 हज़ार है। क्या आप कोलकाता ऑफिस में काम करेंगे?",
+  "root_cause": "Agent combined salary band info and next question into one long turn.",
+  "suggested_fix": "Enforce strict 20-word limit per turn in agent prompt."
+ },
  "case_meta": {
   "persona": "pushy",
   "scenario": "adversarial",
   "severity": "critical",
   "seed": 1006,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "4": [
+   {
+    "kind": "monologues",
+    "text": "reply is 10.0s (24 words), max 9s"
+   }
+  ],
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'तीस' (30), STT heard 'notice these thin'"
+   }
+  ]
  }
 }

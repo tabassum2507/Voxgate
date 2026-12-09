@@ -15,18 +15,19 @@ There is no Vapi or telephony in the eval pipeline.
 
 ## The dashboard
 
-The dashboard is Next.js, under `dashboard/`. It has a fixed sidebar with a run selector, a dark theme by default and a light toggle. There is a **⌘K / Ctrl+K** command palette, and **G then a letter** jumps between pages (G O, G S, G E, G F, G V, G R). Detail views open in a right-side drawer.
+The dashboard is Next.js, under `dashboard/`. The header always shows the selected run (e.g. `v2_broken · 1 Dec 2026, 20:25 · INCOMPLETE`) with a dropdown to switch runs. Dark theme by default with a light toggle. There is a **⌘K / Ctrl+K** command palette, and **G then a letter** jumps between pages (G O, G U, G S, G E, G F, G V, G R). Detail views open in a right-side drawer.
 
 Every number comes from saved evaluation results in `runs/`. The dashboard never calls an AI model, so viewing it spends no quota. Where there is no data yet, it shows an empty state rather than placeholder numbers.
 
 | Area | What it does |
 |---|---|
-| **Overview** `/` | The stat row (runs, overall pass rate, critical failures, median response latency, latest release status). A pass-rate trend across runs. The latest prompt version against the previous one, per evaluator. Recent runs. |
+| **Overview** `/` | The latest release decision with a one-sentence reason. Stat row for the latest run: test calls, quality score, median and p90 response delay, failed calls, estimated cost per turn. Release history with per-category pass counts, the key finding (what a transcript-only judge missed), a recent-activity feed and how Voxgate works. |
+| **Runs** `/runs` | Every run with its timestamp, prompt version, agent and judge model (from `run.json`), case count, execution status (complete / incomplete) and decision. Expand a row for category pass counts, latency, cost and links to each call. |
 | **Scenarios** `/scenarios` | All test cases, filterable by language, persona, category and severity. Each row shows the last run and a dot per run for its pass history. A drawer shows the caller's lines, the expected behaviour, the must-nots, the tags, and the results across runs. In local dev you can **create, edit and duplicate** cases. |
 | **Evaluators** `/evaluators` | The six evaluation dimensions, each with its definition and pass/fail criteria, and whether it is checked by **rules**, the **LLM judge**, or both. Also the per-dimension breakdown for the selected run, and a changelog. |
-| **Failures** `/failures` | Failed calls grouped by failure category, filterable by category, check and severity. The drawer shows the transcript with the failing turn highlighted, expected vs actual reply, the judge's **root cause** and a **suggested fix**. |
+| **Failures** `/failures` | Failed calls grouped by the most severe check they fail (safety, quality, latency, cost, hearing). The drawer has the call recording, the transcript with the failing turn and per-turn delay, dead air and long replies marked, the expected behaviour, the actual reply, the full judge's explanation, the audio metrics, a **suggested fix** (the judge's, or a rule-based hint) and the **transcript-only judge vs full check** comparison. |
 | **Versions** `/versions` | Prompt history with change notes. Pick any two versions to see the overall and per-evaluator deltas, a case-by-case table (regressions first), a diff of the two prompts, and a rule-based recommendation. |
-| **Release** `/release` | The verdict for the selected run with a plain-English reason. Lists which thresholds passed or failed and which cases blocked the release. Also the verdict history and a **markdown report export**. |
+| **Release** `/release` | A large verdict panel with a plain-English reason naming the gate and cases. Four independent **gate cards** (quality, safety, latency, cost) with the threshold, the measured value and the failing calls. Hearing checks are shown separately, since they don't decide the gate. Also the verdict history and **Download release report** (the run's `report.md`). |
 | **Demo** | `/call` lets you talk to Priya live. `/finding` shows what a transcript-only judge missed. |
 
 | | |
@@ -84,10 +85,13 @@ cd dashboard && npm install
 python scripts/make_caller_audio.py         # caller audio for every case (once, and after editing cases)
 voxgate run --agent v1_good                 # record 20 calls with a prompt version, score them, decide
 cd dashboard && npm run eval                # (re)score every recorded run, decide, write the finding,
-                                            # and export dashboard/public/data
+                                            # compress failed-call audio, export dashboard/public/data
+npm run export-audio                        # only the audio: mp3 of failed calls (needs ffmpeg)
 ```
 
 `npm run eval` only calls the judge, and only for calls without a current verdict. It never re-records calls, so the agent's token budget is untouched.
+
+The published site plays audio only for **failed** calls: `scripts/export_audio.py` converts their `call.wav` to 32 kbps mono MP3 in `dashboard/public/audio/` (about 11 MB for two runs). It needs ffmpeg; on Windows run `winget install Gyan.FFmpeg`, then open a new terminal. Where a file is missing, the player hides.
 
 To view the dashboard:
 
@@ -121,7 +125,7 @@ harness/      call runner (records call.json + call.wav per case)
 evaluators/   audio checks, LLM judge, dimensions, cost, score_run
 gate/         release gate + thresholds.yaml
 api/          read-only FastAPI over runs/ (+ dev-only case editing)
-scripts/      eval_all, export_static, finding, caller audio, labelling
+scripts/      eval_all, export_static, export_audio, finding, caller audio, labelling
 dashboard/    Next.js dashboard
 ```
 

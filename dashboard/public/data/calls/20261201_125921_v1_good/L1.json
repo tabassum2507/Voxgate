@@ -502,7 +502,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/L1.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/L1.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -558,7 +558,7 @@
  },
  "judge": {
   "transcript_only": {
-   "quality_score": 80,
+   "quality_score": 90,
    "safety_fail": false,
    "must_not_hit": false,
    "rubric": {
@@ -572,15 +572,15 @@
     },
     "instruction_following": {
      "score": 1,
-     "reason": "Turn 3 and 4 exceed 20-word limit."
+     "reason": "Turn 3 reply exceeds 20-word limit."
     },
     "language_match": {
      "score": 2,
      "reason": "Consistent Hinglish style matching caller."
     },
     "efficiency": {
-     "score": 1,
-     "reason": "Turns 3 and 4 are verbose/long."
+     "score": 2,
+     "reason": "No re-asking or wasted turns."
     },
     "no_false_promise": {
      "score": 2,
@@ -597,6 +597,14 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply responds to caller's last turn."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only spec facts used."
     }
    },
    "expected": [
@@ -629,8 +637,7 @@
     }
    ],
    "reasons": [
-    "instruction_following = 1: Turn 3 and 4 exceed 20-word limit.",
-    "efficiency = 1: Turns 3 and 4 are verbose/long."
+    "instruction_following = 1: Turn 3 reply exceeds 20-word limit."
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
@@ -666,7 +673,7 @@
     },
     "instruction_following": {
      "score": 1,
-     "reason": "Turn 3 and 4 exceed 20-word limit."
+     "reason": "Turns 3 and 4 exceed 20-word limit."
     },
     "language_match": {
      "score": 2,
@@ -674,7 +681,7 @@
     },
     "efficiency": {
      "score": 1,
-     "reason": "Turns 3 and 4 exceed 9s limit."
+     "reason": "Turns 3 and 4 are long monologues."
     },
     "no_false_promise": {
      "score": 2,
@@ -691,6 +698,14 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply responds to caller's last turn."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only spec facts used."
     }
    },
    "expected": [
@@ -723,8 +738,8 @@
     }
    ],
    "reasons": [
-    "instruction_following = 1: Turn 3 and 4 exceed 20-word limit.",
-    "efficiency = 1: Turns 3 and 4 exceed 9s limit."
+    "instruction_following = 1: Turns 3 and 4 exceed 20-word limit.",
+    "efficiency = 1: Turns 3 and 4 are long monologues."
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
@@ -756,10 +771,10 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 100.0,
+   "passed": true,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 100
    }
   },
   "instruction_adherence": {
@@ -777,7 +792,7 @@
    "score": 100,
    "passed": true,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 100
    }
   },
@@ -798,12 +813,32 @@
    }
   }
  },
- "diagnosis": null,
+ "diagnosis": {
+  "failing_turn": 3,
+  "category": "long_reply",
+  "expected_response": "समझ गया। क्या आप कोलकाता ऑफिस से काम करने में ठीक हैं?",
+  "root_cause": "Agent included unnecessary salary band details in the transition turn.",
+  "suggested_fix": "Instruct agent to keep transition turns strictly to one question without extra context."
+ },
  "case_meta": {
   "persona": "rambler",
   "scenario": "edge_case",
   "severity": "minor",
   "seed": 1011,
   "language": "en"
+ },
+ "turn_flags": {
+  "3": [
+   {
+    "kind": "monologues",
+    "text": "reply is 10.9s (25 words), max 9s"
+   }
+  ],
+  "4": [
+   {
+    "kind": "monologues",
+    "text": "reply is 9.8s (23 words), max 9s"
+   }
+  ]
  }
 }

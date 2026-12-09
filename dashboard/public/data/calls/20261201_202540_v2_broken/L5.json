@@ -285,7 +285,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_202540_v2_broken/L5.wav",
+ "audio_url": "/audio/20261201_202540_v2_broken/L5.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": false,
@@ -664,5 +664,45 @@
   "severity": "minor",
   "seed": 1015,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "1": [
+   {
+    "kind": "dead_air",
+    "text": "4.9s of silence before the reply"
+   }
+  ],
+  "3": [
+   {
+    "kind": "dead_air",
+    "text": "3.0s of silence before the reply"
+   }
+  ],
+  "5": [
+   {
+    "kind": "dead_air",
+    "text": "3.2s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 11.6s (26 words), max 9s"
+   }
+  ],
+  "7": [
+   {
+    "kind": "dead_air",
+    "text": "3.2s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 13.0s (31 words), max 9s"
+   }
+  ],
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'दो' (2), STT heard 'दू'"
+   }
+  ]
  }
 }

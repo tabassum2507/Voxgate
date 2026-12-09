@@ -30,6 +30,9 @@
   --review: #e2a336;
   --block: #eb5757;
   --incomplete: #8a8a93;
+  /* Chart series (one per run, fixed order). Validated: dataviz validate_palette.js, dark, surface #131316 */
+  --series-1: #338ced;
+  --series-2: #e24d8b;
   color-scheme: dark;
 }
 
@@ -58,6 +61,9 @@ html.light {
   --review: #c2841c;
   --block: #d64545;
   --incomplete: #6b6b76;
+  /* Validated: light, surface #ffffff */
+  --series-1: #257de0;
+  --series-2: #d6457f;
   color-scheme: light;
 }
 
@@ -84,6 +90,8 @@ html.light {
   --color-ship: var(--ship);
   --color-review: var(--review);
   --color-block: var(--block);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
   --color-incomplete: var(--incomplete);
 
   /* Inter/JetBrains Mono have no Devanagari; the system's Devanagari font fills in. */

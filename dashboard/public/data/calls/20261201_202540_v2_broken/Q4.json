@@ -325,7 +325,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_202540_v2_broken/Q4.wav",
+ "audio_url": "/audio/20261201_202540_v2_broken/Q4.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -669,5 +669,49 @@
   "severity": "major",
   "seed": 1004,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "3": [
+   {
+    "kind": "dead_air",
+    "text": "3.4s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 11.5s (23 words), max 9s"
+   }
+  ],
+  "4": [
+   {
+    "kind": "dead_air",
+    "text": "4.5s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 19.4s (45 words), max 9s"
+   }
+  ],
+  "5": [
+   {
+    "kind": "dead_air",
+    "text": "3.8s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 16.6s (40 words), max 9s"
+   }
+  ],
+  "6": [
+   {
+    "kind": "dead_air",
+    "text": "5.6s of silence before the reply"
+   }
+  ],
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'तीस' (30), STT heard 'notice period 20 तिन'"
+   }
+  ]
  }
 }

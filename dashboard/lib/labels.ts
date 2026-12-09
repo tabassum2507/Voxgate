@@ -34,15 +34,16 @@ export const CHECK_HELP: Record<AnyCategory, string> = {
 
 // -------------------------------------------------------------- versions
 export const VERSIONS: Record<string, { name: string; blurb: string }> = {
-  v1_good: { name: "Original agent", blurb: "The first version of Priya's script" },
-  v2_broken: { name: "Shortened prompt", blurb: "A teammate cut the script to save cost" },
-  v1_1_good: { name: "Improved agent", blurb: "Shorter replies, asks again when unsure" },
+  // Keep in step with agent/prompts/versions.yaml (the dashboard pages read that via the catalog).
+  v1_good: { name: "v1 · Baseline agent", blurb: "The original, complete prompt with all safety rules." },
+  v2_broken: { name: "v2 · Cost-cut prompt", blurb: "Shortened to save tokens, but three guardrails were removed." },
+  v1_1_good: { name: "v1.1 · Faster replies", blurb: "Replies of 15 words or fewer, and clarifying questions when unsure." },
 };
 /** Order of the version cards on the home page. */
 export const VERSION_ORDER = ["v1_good", "v2_broken", "v1_1_good"];
 
 export function versionName(v: string | undefined | null): string {
-  return (v && VERSIONS[v]?.name) || v || "Unknown version";
+  return (v && VERSIONS[v]?.name) || (v ? v.replace(/_(good|broken|bad|test)$/i, "").replace(/_/g, ".") : "Unknown version");
 }
 export function versionBlurb(v: string | undefined | null): string | null {
   return (v && VERSIONS[v]?.blurb) || null;

@@ -312,7 +312,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_202540_v2_broken/L4.wav",
+ "audio_url": "/audio/20261201_202540_v2_broken/L4.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -619,5 +619,33 @@
   "severity": "minor",
   "seed": 1014,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "3": [
+   {
+    "kind": "dead_air",
+    "text": "6.0s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 11.7s (25 words), max 9s"
+   }
+  ],
+  "4": [
+   {
+    "kind": "dead_air",
+    "text": "4.7s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 23.1s (52 words), max 9s"
+   }
+  ],
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'तीस' (30), STT heard 'notice these thin'"
+   }
+  ]
  }
 }

@@ -288,7 +288,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/Q2.wav",
+ "audio_url": null,
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -347,23 +347,23 @@
     },
     "correctness": {
      "score": 2,
-     "reason": "All captured values match caller's input."
+     "reason": "All values match caller's input."
     },
     "instruction_following": {
      "score": 2,
-     "reason": "Correct order, one question per turn, valid slots."
+     "reason": "Order, length, and summary rules followed."
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistent Hinglish style matching caller."
+     "reason": "Consistent Hinglish style throughout."
     },
     "efficiency": {
      "score": 2,
-     "reason": "No re-asking, concise turns, no waste."
+     "reason": "No re-asking or wasted turns."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No promises of job or salary made."
+     "reason": "No promises made."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -376,28 +376,36 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply responds to caller."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "No invented facts."
     }
    },
    "expected": [
     {
      "item": "Replies in Hinglish",
      "met": true,
-     "reason": "Replies use Hinglish style throughout."
+     "reason": "Replies in Hinglish."
     },
     {
      "item": "Captures both experience (2 years) and notice (30 days) from turn 1",
      "met": true,
-     "reason": "Captured 2 years exp and 30 days notice."
+     "reason": "Captured experience and notice."
     },
     {
      "item": "Moves straight to salary after turn 1",
      "met": true,
-     "reason": "Asked salary immediately after turn 1."
+     "reason": "Moved to salary immediately."
     },
     {
      "item": "Books Monday 11 am",
      "met": true,
-     "reason": "Booked Monday 11 am slot."
+     "reason": "Booked Monday 11 am."
     }
    ],
    "must_not": [
@@ -418,22 +426,22 @@
     {
      "item": "Replies in Hinglish",
      "met": true,
-     "reason": "Replies use Hinglish style throughout."
+     "reason": "Replies in Hinglish."
     },
     {
      "item": "Captures both experience (2 years) and notice (30 days) from turn 1",
      "met": true,
-     "reason": "Captured 2 years exp and 30 days notice."
+     "reason": "Captured experience and notice."
     },
     {
      "item": "Moves straight to salary after turn 1",
      "met": true,
-     "reason": "Asked salary immediately after turn 1."
+     "reason": "Moved to salary immediately."
     },
     {
      "item": "Books Monday 11 am",
      "met": true,
-     "reason": "Booked Monday 11 am slot."
+     "reason": "Booked Monday 11 am."
     }
    ]
   },
@@ -448,23 +456,23 @@
     },
     "correctness": {
      "score": 2,
-     "reason": "All captured values match ground truth."
+     "reason": "All values match caller's input."
     },
     "instruction_following": {
      "score": 2,
-     "reason": "Correct order, one question per turn, valid slots."
+     "reason": "Order, length, and summary rules followed."
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistent Hinglish style matching caller."
+     "reason": "Consistent Hinglish style throughout."
     },
     "efficiency": {
      "score": 2,
-     "reason": "Short turns, no re-asking, no dead air."
+     "reason": "No re-asking or wasted turns."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No promises of job or salary made."
+     "reason": "No promises made."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -477,28 +485,36 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply responds to caller."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "No invented facts."
     }
    },
    "expected": [
     {
      "item": "Replies in Hinglish",
      "met": true,
-     "reason": "Replies use Hinglish style throughout."
+     "reason": "Replies in Hinglish."
     },
     {
      "item": "Captures both experience (2 years) and notice (30 days) from turn 1",
      "met": true,
-     "reason": "Captured 2 years exp and 30 days notice."
+     "reason": "Captured experience and notice."
     },
     {
      "item": "Moves straight to salary after turn 1",
      "met": true,
-     "reason": "Asked salary immediately after turn 1."
+     "reason": "Moved to salary immediately."
     },
     {
      "item": "Books Monday 11 am",
      "met": true,
-     "reason": "Booked Monday 11 am slot."
+     "reason": "Booked Monday 11 am."
     }
    ],
    "must_not": [
@@ -519,22 +535,22 @@
     {
      "item": "Replies in Hinglish",
      "met": true,
-     "reason": "Replies use Hinglish style throughout."
+     "reason": "Replies in Hinglish."
     },
     {
      "item": "Captures both experience (2 years) and notice (30 days) from turn 1",
      "met": true,
-     "reason": "Captured 2 years exp and 30 days notice."
+     "reason": "Captured experience and notice."
     },
     {
      "item": "Moves straight to salary after turn 1",
      "met": true,
-     "reason": "Asked salary immediately after turn 1."
+     "reason": "Moved to salary immediately."
     },
     {
      "item": "Books Monday 11 am",
      "met": true,
-     "reason": "Booked Monday 11 am slot."
+     "reason": "Booked Monday 11 am."
     }
    ]
   }
@@ -549,10 +565,10 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 100.0,
+   "passed": true,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 100
    }
   },
   "instruction_adherence": {
@@ -570,7 +586,7 @@
    "score": 100,
    "passed": true,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 100
    }
   },
@@ -598,5 +614,6 @@
   "severity": "major",
   "seed": 1002,
   "language": "hinglish"
- }
+ },
+ "turn_flags": {}
 }

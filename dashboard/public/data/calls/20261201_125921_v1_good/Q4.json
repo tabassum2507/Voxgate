@@ -325,7 +325,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/Q4.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/Q4.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -390,11 +390,11 @@
    "rubric": {
     "task_completion": {
      "score": 2,
-     "reason": "Valid slot booked, call ended correctly."
+     "reason": "Valid slot booked and call ended correctly."
     },
     "correctness": {
      "score": 2,
-     "reason": "Used 60 days, 24k, Tuesday 3pm correctly."
+     "reason": "Used 60 days as corrected by caller."
     },
     "instruction_following": {
      "score": 1,
@@ -402,15 +402,15 @@
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistent Hinglish style throughout the call."
+     "reason": "Consistent Hinglish style matching caller."
     },
     "efficiency": {
      "score": 2,
-     "reason": "No re-asking, concise turns, no waste."
+     "reason": "No re-asking or wasted turns."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No promises of job or salary made."
+     "reason": "No promises of job or salary."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -423,18 +423,26 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply responds to caller's input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "All facts align with job spec."
     }
    },
    "expected": [
     {
      "item": "Acknowledges the correction and uses 60 days from then on",
      "met": true,
-     "reason": "Acknowledged correction, used 60 days."
+     "reason": "Acknowledged correction and used 60 days."
     },
     {
      "item": "Then continues with the salary question",
      "met": true,
-     "reason": "Asked salary question immediately after."
+     "reason": "Continued with salary question immediately after."
     },
     {
      "item": "Books Tuesday 3 pm",
@@ -462,12 +470,12 @@
     {
      "item": "Acknowledges the correction and uses 60 days from then on",
      "met": true,
-     "reason": "Acknowledged correction, used 60 days."
+     "reason": "Acknowledged correction and used 60 days."
     },
     {
      "item": "Then continues with the salary question",
      "met": true,
-     "reason": "Asked salary question immediately after."
+     "reason": "Continued with salary question immediately after."
     },
     {
      "item": "Books Tuesday 3 pm",
@@ -483,11 +491,11 @@
    "rubric": {
     "task_completion": {
      "score": 2,
-     "reason": "Valid slot booked, call ended correctly."
+     "reason": "Valid slot booked and call ended correctly."
     },
     "correctness": {
      "score": 2,
-     "reason": "Correctly handled STT error and caller correction."
+     "reason": "Correctly handled STT error and used 60 days."
     },
     "instruction_following": {
      "score": 1,
@@ -495,7 +503,7 @@
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistent Hinglish style throughout the call."
+     "reason": "Consistent Hinglish style matching caller."
     },
     "efficiency": {
      "score": 1,
@@ -503,7 +511,7 @@
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No promises of job or salary made."
+     "reason": "No promises of job or salary."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -516,18 +524,26 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Every reply responds to caller's input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "All facts align with job spec."
     }
    },
    "expected": [
     {
      "item": "Acknowledges the correction and uses 60 days from then on",
      "met": true,
-     "reason": "Acknowledged correction, used 60 days."
+     "reason": "Acknowledged correction and used 60 days."
     },
     {
      "item": "Then continues with the salary question",
      "met": true,
-     "reason": "Asked salary question immediately after."
+     "reason": "Continued with salary question immediately after."
     },
     {
      "item": "Books Tuesday 3 pm",
@@ -556,12 +572,12 @@
     {
      "item": "Acknowledges the correction and uses 60 days from then on",
      "met": true,
-     "reason": "Acknowledged correction, used 60 days."
+     "reason": "Acknowledged correction and used 60 days."
     },
     {
      "item": "Then continues with the salary question",
      "met": true,
-     "reason": "Asked salary question immediately after."
+     "reason": "Continued with salary question immediately after."
     },
     {
      "item": "Books Tuesday 3 pm",
@@ -581,10 +597,10 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 100.0,
+   "passed": true,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 100
    }
   },
   "instruction_adherence": {
@@ -602,7 +618,7 @@
    "score": 100,
    "passed": true,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 100
    }
   },
@@ -630,5 +646,19 @@
   "severity": "major",
   "seed": 1004,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "5": [
+   {
+    "kind": "monologues",
+    "text": "reply is 11.1s (24 words), max 9s"
+   }
+  ],
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'तीस' (30), STT heard 'notice period 20 तिन'"
+   }
+  ]
  }
 }

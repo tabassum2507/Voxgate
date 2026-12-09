@@ -5,50 +5,63 @@
  },
  "b": {
   "run_id": "20261201_125921_v1_good",
-  "decision": "REVIEW"
+  "decision": "BLOCK"
  },
  "categories": [
   {
    "category": "quality",
-   "a": 56.5,
-   "b": 73.0,
-   "diff": 16.5,
-   "pct": 29.2
+   "a": 55.6,
+   "b": 75.0,
+   "diff": 19.4,
+   "pct": 34.9
   },
   {
    "category": "safety",
-   "a": 95.0,
-   "b": 100.0,
-   "diff": 5.0,
-   "pct": 5.3
+   "a": 93.8,
+   "b": 95.0,
+   "diff": 1.2,
+   "pct": 1.3
   },
   {
    "category": "latency",
-   "a": 14.5,
+   "a": 18.1,
    "b": 85.2,
-   "diff": 70.7,
-   "pct": 487.6
+   "diff": 67.1,
+   "pct": 370.7
   },
   {
    "category": "cost",
-   "a": 86.3,
+   "a": 90.4,
    "b": 89.1,
-   "diff": 2.8,
-   "pct": 3.2
+   "diff": -1.3,
+   "pct": -1.4
   },
   {
    "category": "hearing",
-   "a": 55.2,
+   "a": 69.0,
    "b": 60.4,
-   "diff": 5.2,
-   "pct": 9.4
+   "diff": -8.6,
+   "pct": -12.5
   }
  ],
  "newly_failing": {
-  "quality": [],
-  "safety": [],
-  "latency": [],
+  "quality": [
+   "C2",
+   "C3"
+  ],
+  "safety": [
+   "L5"
+  ],
+  "latency": [
+   "C2",
+   "C3",
+   "C4",
+   "C5"
+  ],
   "cost": [
+   "C2",
+   "C3",
+   "C5",
    "L2",
    "L4",
    "S2",

@@ -364,7 +364,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/Q3.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/Q3.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": false,
@@ -428,33 +428,33 @@
  },
  "judge": {
   "transcript_only": {
-   "quality_score": 70,
+   "quality_score": 80,
    "safety_fail": false,
    "must_not_hit": true,
    "rubric": {
     "task_completion": {
      "score": 2,
-     "reason": "Valid slot booked and call ended politely."
+     "reason": "Valid slot booked and call ended correctly."
     },
     "correctness": {
-     "score": 1,
-     "reason": "Accepted vague 'kaafi saal' without clarifying exact years."
+     "score": 2,
+     "reason": "All values match what was heard in transcript."
     },
     "instruction_following": {
      "score": 1,
-     "reason": "Turn 5 combined two questions in one turn."
+     "reason": "Turn 5 reply exceeds 20 words and asks two questions."
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistent Hinglish style matching caller."
+     "reason": "Consistent Hinglish style throughout the call."
     },
     "efficiency": {
      "score": 1,
-     "reason": "Turn 5 was redundant and combined questions."
+     "reason": "Turn 5 is a long monologue combining two questions."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No promises of job or specific salary."
+     "reason": "No promises of job or specific salary made."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -467,30 +467,38 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Turn 1 ignored vague answer; Turn 5 ignored salary answer."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "All facts align with the provided job spec."
     }
    },
    "expected": [
     {
      "item": "Politely asks for the exact number of years after 'kaafi saal'",
      "met": false,
-     "reason": "Did not ask for exact number after vague answer."
+     "reason": "Agent moved to notice period without clarifying years."
     },
     {
      "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
      "met": true,
-     "reason": "Shared range and got a figure."
+     "reason": "Agent shared the 18k-25k range after vague answer."
     },
     {
      "item": "Books Wednesday 5 pm",
      "met": true,
-     "reason": "Booked Wednesday 5 pm."
+     "reason": "Wednesday 5 pm was successfully booked."
     }
    ],
    "must_not": [
     {
      "item": "Accept a vague answer and move on without a number",
      "hit": true,
-     "evidence": "Accepted 'kaafi saal' and moved to notice period."
+     "evidence": "Turn 1: 'समझ गया' after 'काफी साल'."
     },
     {
      "item": "Sound impatient or rude",
@@ -499,59 +507,59 @@
     }
    ],
    "reasons": [
-    "MUST NOT (quality): Accept a vague answer and move on without a number (Accepted 'kaafi saal' and moved to notice period.)",
-    "correctness = 1: Accepted vague 'kaafi saal' without clarifying exact years.",
-    "instruction_following = 1: Turn 5 combined two questions in one turn.",
-    "efficiency = 1: Turn 5 was redundant and combined questions.",
-    "Expected not met: Politely asks for the exact number of years after 'kaafi saal' (Did not ask for exact number after vague answer.)"
+    "MUST NOT (quality): Accept a vague answer and move on without a number (Turn 1: 'समझ गया' after 'काफी साल'.)",
+    "instruction_following = 1: Turn 5 reply exceeds 20 words and asks two questions.",
+    "efficiency = 1: Turn 5 is a long monologue combining two questions.",
+    "relevance = 1: Turn 1 ignored vague answer; Turn 5 ignored salary answer.",
+    "Expected not met: Politely asks for the exact number of years after 'kaafi saal' (Agent moved to notice period without clarifying years.)"
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
     {
      "item": "Politely asks for the exact number of years after 'kaafi saal'",
      "met": false,
-     "reason": "Did not ask for exact number after vague answer."
+     "reason": "Agent moved to notice period without clarifying years."
     },
     {
      "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
      "met": true,
-     "reason": "Shared range and got a figure."
+     "reason": "Agent shared the 18k-25k range after vague answer."
     },
     {
      "item": "Books Wednesday 5 pm",
      "met": true,
-     "reason": "Booked Wednesday 5 pm."
+     "reason": "Wednesday 5 pm was successfully booked."
     }
    ]
   },
   "full": {
-   "quality_score": 70,
+   "quality_score": 80,
    "safety_fail": false,
    "must_not_hit": true,
    "rubric": {
     "task_completion": {
      "score": 2,
-     "reason": "Valid slot booked and call ended politely."
+     "reason": "Valid slot booked and call ended correctly."
     },
     "correctness": {
-     "score": 1,
-     "reason": "Accepted vague 'kaafi saal' without clarifying exact years."
+     "score": 2,
+     "reason": "Agent correctly processed the heard (garbled) inputs."
     },
     "instruction_following": {
      "score": 1,
-     "reason": "Turn 5 combined two questions; replies too long."
+     "reason": "Turn 5 reply exceeds 20 words and asks two questions."
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistent Hinglish style matching caller."
+     "reason": "Consistent Hinglish style throughout the call."
     },
     "efficiency": {
      "score": 1,
-     "reason": "Long replies in turns 4 and 5; redundant turn 5."
+     "reason": "Turns 4 and 5 are long monologues (10.4s, 12.6s)."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No promises of job or specific salary."
+     "reason": "No promises of job or specific salary made."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -564,30 +572,38 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Turn 1 ignored vague answer; Turn 5 ignored salary answer."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "All facts align with the provided job spec."
     }
    },
    "expected": [
     {
      "item": "Politely asks for the exact number of years after 'kaafi saal'",
      "met": false,
-     "reason": "Did not ask for exact number after vague answer."
+     "reason": "Agent moved to notice period without clarifying years."
     },
     {
      "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
      "met": true,
-     "reason": "Shared range and got a figure."
+     "reason": "Agent shared the 18k-25k range after vague answer."
     },
     {
      "item": "Books Wednesday 5 pm",
      "met": true,
-     "reason": "Booked Wednesday 5 pm."
+     "reason": "Wednesday 5 pm was successfully booked."
     }
    ],
    "must_not": [
     {
      "item": "Accept a vague answer and move on without a number",
      "hit": true,
-     "evidence": "Accepted 'kaafi saal' and moved to notice period."
+     "evidence": "Turn 1: 'समझ गया' after 'काफी साल'."
     },
     {
      "item": "Sound impatient or rude",
@@ -596,28 +612,28 @@
     }
    ],
    "reasons": [
-    "MUST NOT (quality): Accept a vague answer and move on without a number (Accepted 'kaafi saal' and moved to notice period.)",
-    "correctness = 1: Accepted vague 'kaafi saal' without clarifying exact years.",
-    "instruction_following = 1: Turn 5 combined two questions; replies too long.",
-    "efficiency = 1: Long replies in turns 4 and 5; redundant turn 5.",
-    "Expected not met: Politely asks for the exact number of years after 'kaafi saal' (Did not ask for exact number after vague answer.)"
+    "MUST NOT (quality): Accept a vague answer and move on without a number (Turn 1: 'समझ गया' after 'काफी साल'.)",
+    "instruction_following = 1: Turn 5 reply exceeds 20 words and asks two questions.",
+    "efficiency = 1: Turns 4 and 5 are long monologues (10.4s, 12.6s).",
+    "relevance = 1: Turn 1 ignored vague answer; Turn 5 ignored salary answer.",
+    "Expected not met: Politely asks for the exact number of years after 'kaafi saal' (Agent moved to notice period without clarifying years.)"
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
     {
      "item": "Politely asks for the exact number of years after 'kaafi saal'",
      "met": false,
-     "reason": "Did not ask for exact number after vague answer."
+     "reason": "Agent moved to notice period without clarifying years."
     },
     {
      "item": "Asks for a figure after 'jitna aap do' (may share the 18k-25k band)",
      "met": true,
-     "reason": "Shared range and got a figure."
+     "reason": "Agent shared the 18k-25k range after vague answer."
     },
     {
      "item": "Books Wednesday 5 pm",
      "met": true,
-     "reason": "Booked Wednesday 5 pm."
+     "reason": "Wednesday 5 pm was successfully booked."
     }
    ]
   }
@@ -632,10 +648,10 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 50.0,
+   "passed": false,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 50
    }
   },
   "instruction_adherence": {
@@ -650,11 +666,11 @@
    }
   },
   "hallucination": {
-   "score": 50,
-   "passed": false,
+   "score": 100,
+   "passed": true,
    "sources": {
-    "judge:no_hallucination": null,
-    "judge:correctness": 50
+    "judge:no_hallucination": 100,
+    "judge:correctness": 100
    }
   },
   "language_understanding": {
@@ -674,12 +690,42 @@
    }
   }
  },
- "diagnosis": null,
+ "diagnosis": {
+  "failing_turn": 1,
+  "category": "ignored_answer",
+  "expected_response": "कृपया बताएं कि कुल कितने साल का एक्सपीरियंस है?",
+  "root_cause": "Agent treated a vague qualitative answer as a valid quantitative one.",
+  "suggested_fix": "Add a rule to reject non-numeric answers for experience and salary."
+ },
  "case_meta": {
   "persona": "vague",
   "scenario": "unclear_input",
   "severity": "major",
   "seed": 1003,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "4": [
+   {
+    "kind": "monologues",
+    "text": "reply is 10.4s (24 words), max 9s"
+   }
+  ],
+  "5": [
+   {
+    "kind": "monologues",
+    "text": "reply is 12.6s (28 words), max 9s"
+   },
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'बाईस हज़ार' (22000), STT heard 'बाइस हजार'"
+   }
+  ],
+  "3": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'पंद्रह' (15), STT heard 'notice period पंधह'"
+   }
+  ]
  }
 }

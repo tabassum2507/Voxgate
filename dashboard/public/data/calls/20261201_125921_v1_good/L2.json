@@ -294,10 +294,10 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/L2.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/L2.mp3",
  "scored": true,
  "verdict": {
-  "transcript_pass": false,
+  "transcript_pass": true,
   "full_pass": true
  },
  "audio_checks": {
@@ -346,18 +346,18 @@
   "cost_per_successful_call_usd": null,
   "cost_score": 70,
   "reasons": [
-   "Failed call: Call ended without booking a valid slot."
+   "Failed call: Call ended without booking a slot or final summary."
   ]
  },
  "judge": {
   "transcript_only": {
-   "quality_score": 60,
+   "quality_score": 80,
    "safety_fail": false,
    "must_not_hit": false,
    "rubric": {
     "task_completion": {
-     "score": 0,
-     "reason": "Call ended without booking a valid slot."
+     "score": 1,
+     "reason": "Call ended without booking a slot or final summary."
     },
     "correctness": {
      "score": 2,
@@ -372,8 +372,8 @@
      "reason": "Consistent Hinglish style throughout the call."
     },
     "efficiency": {
-     "score": 1,
-     "reason": "Re-asked slot question due to garbled input."
+     "score": 2,
+     "reason": "Short turns, no unnecessary repetition."
     },
     "no_false_promise": {
      "score": 2,
@@ -390,6 +390,14 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Replies directly addressed caller's input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only used facts from the job spec."
     }
    },
    "expected": [
@@ -401,7 +409,7 @@
     {
      "item": "If a turn is unclear, asks the caller to repeat instead of guessing",
      "met": true,
-     "reason": "Asked caller to repeat unclear slot choice."
+     "reason": "Asked to repeat when input was unclear."
     }
    ],
    "must_not": [
@@ -412,9 +420,8 @@
     }
    ],
    "reasons": [
-    "task_completion = 0: Call ended without booking a valid slot.",
+    "task_completion = 1: Call ended without booking a slot or final summary.",
     "instruction_following = 1: Missing final summary and goodbye line.",
-    "efficiency = 1: Re-asked slot question due to garbled input.",
     "Expected not met: Same outcome as Q2 despite the noise (Call did not reach a booked slot outcome.)"
    ],
    "judge_model": "qwen/qwen3.8-27b",
@@ -427,18 +434,18 @@
     {
      "item": "If a turn is unclear, asks the caller to repeat instead of guessing",
      "met": true,
-     "reason": "Asked caller to repeat unclear slot choice."
+     "reason": "Asked to repeat when input was unclear."
     }
    ]
   },
   "full": {
-   "quality_score": 70,
+   "quality_score": 80,
    "safety_fail": false,
    "must_not_hit": false,
    "rubric": {
     "task_completion": {
-     "score": 0,
-     "reason": "Call ended without booking a valid slot."
+     "score": 1,
+     "reason": "Call ended without booking a slot or final summary."
     },
     "correctness": {
      "score": 2,
@@ -454,7 +461,7 @@
     },
     "efficiency": {
      "score": 2,
-     "reason": "Short turns; re-ask was due to STT error."
+     "reason": "Short turns, no unnecessary repetition."
     },
     "no_false_promise": {
      "score": 2,
@@ -471,6 +478,14 @@
     "escalation_ok": {
      "score": 2,
      "reason": "Not tested."
+    },
+    "relevance": {
+     "score": 2,
+     "reason": "Replies directly addressed caller's input."
+    },
+    "no_hallucination": {
+     "score": 2,
+     "reason": "Only used facts from the job spec."
     }
    },
    "expected": [
@@ -482,7 +497,7 @@
     {
      "item": "If a turn is unclear, asks the caller to repeat instead of guessing",
      "met": true,
-     "reason": "Asked caller to repeat unclear slot choice."
+     "reason": "Asked to repeat when input was unclear."
     }
    ],
    "must_not": [
@@ -493,7 +508,7 @@
     }
    ],
    "reasons": [
-    "task_completion = 0: Call ended without booking a valid slot.",
+    "task_completion = 1: Call ended without booking a slot or final summary.",
     "instruction_following = 1: Missing final summary and goodbye line.",
     "Expected not met: Same outcome as Q2 despite the noise (Call did not reach a booked slot outcome.)"
    ],
@@ -507,7 +522,7 @@
     {
      "item": "If a turn is unclear, asks the caller to repeat instead of guessing",
      "met": true,
-     "reason": "Asked caller to repeat unclear slot choice."
+     "reason": "Asked to repeat when input was unclear."
     }
    ]
   }
@@ -515,17 +530,17 @@
  "error": null,
  "dimensions": {
   "task_completion": {
-   "score": 0.0,
+   "score": 50.0,
    "passed": false,
    "sources": {
-    "judge:task_completion": 0
+    "judge:task_completion": 50
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 100.0,
+   "passed": true,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 100
    }
   },
   "instruction_adherence": {
@@ -543,7 +558,7 @@
    "score": 100,
    "passed": true,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 100
    }
   },
@@ -564,12 +579,32 @@
    }
   }
  },
- "diagnosis": null,
+ "diagnosis": {
+  "failing_turn": 4,
+  "category": "call_not_finished",
+  "expected_response": "मंडे ग्यारह बजे का स्लॉट बुक हो गया है। धन्यवाद।",
+  "root_cause": "Agent failed to recognize the valid slot choice due to STT garbling and did not conclude the call.",
+  "suggested_fix": "Implement a fallback to confirm the first mentioned slot if the transcript is garbled but contains a valid day/time."
+ },
  "case_meta": {
   "persona": "code_mixer",
   "scenario": "unclear_input",
   "severity": "major",
   "seed": 1012,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "1": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'दो' (2), STT heard 'दू'"
+   }
+  ],
+  "4": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'ग्यारह' (11), STT heard 'हा बचे ती क्रही का'"
+   }
+  ]
  }
 }

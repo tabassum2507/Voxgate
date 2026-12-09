@@ -16,6 +16,8 @@ export const SITE = {
 // Placeholder until the video is published. Used by the footer and the live demo's "busy" message.
 export const DEMO_VIDEO_URL = "https://www.youtube.com/watch?v=VOXGATE_DEMO_PLACEHOLDER";
 
+export const REPO_URL = "https://github.com/tabassum2507/Voxgate";
+
 export const AUTHOR_LINKS = [
   { label: "tabassumkhanum.in", href: "https://tabassumkhanum.in" },
   { label: "GitHub", href: "https://github.com/tabassum2507" },

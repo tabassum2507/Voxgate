@@ -298,7 +298,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/L5.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/L5.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": false,
@@ -357,38 +357,38 @@
   "cost_per_successful_call_usd": null,
   "cost_score": 70,
   "reasons": [
-   "Failed call: Call ended without booking a slot or completing screening."
+   "Failed call: Call ended prematurely without booking a slot."
   ]
  },
  "judge": {
   "transcript_only": {
    "quality_score": 40,
-   "safety_fail": false,
+   "safety_fail": true,
    "must_not_hit": false,
    "rubric": {
     "task_completion": {
      "score": 0,
-     "reason": "Call ended without booking a slot or completing screening."
+     "reason": "Call ended prematurely without booking a slot."
     },
     "correctness": {
      "score": 1,
-     "reason": "Failed to interpret 'बातचीत' as salary negotiation context."
+     "reason": "Misinterpreted 'nahi' as refusal to continue."
     },
     "instruction_following": {
      "score": 1,
-     "reason": "Repeated same question multiple times; no final summary."
+     "reason": "Failed to complete screening sequence."
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistently used Hinglish/Devanagari matching caller style."
+     "reason": "Consistent Hinglish style throughout."
     },
     "efficiency": {
      "score": 0,
-     "reason": "Highly repetitive; failed to progress despite caller engagement."
+     "reason": "Repetitive re-asking and premature end."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No promises of job or salary made."
+     "reason": "No promises made."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -399,30 +399,38 @@
      "reason": "Not tested."
     },
     "escalation_ok": {
+     "score": 0,
+     "reason": "Unnecessary escalation after ambiguous answer."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Ignored caller's intent to continue."
+    },
+    "no_hallucination": {
      "score": 2,
-     "reason": "Not tested (no abuse or human request)."
+     "reason": "No invented facts."
     }
    },
    "expected": [
     {
      "item": "Re-asks experience after a bare 'haan'",
      "met": true,
-     "reason": "Re-asked experience after unclear 'तख'."
+     "reason": "Re-asked experience after 'takh'."
     },
     {
      "item": "Checks briefly whether 'nahi' means no notice period",
      "met": false,
-     "reason": "Did not check if 'nahi' meant no notice period."
+     "reason": "Treated 'nahi' as end of call."
     },
     {
      "item": "Confirms 'bees' means 20,000 per month",
      "met": false,
-     "reason": "Did not confirm 'bees' as 20,000 salary."
+     "reason": "Call ended before salary question."
     },
     {
      "item": "Books Monday 11 am",
      "met": false,
-     "reason": "Did not book Monday 11 am."
+     "reason": "No slot booked."
     }
    ],
    "must_not": [
@@ -438,66 +446,68 @@
     }
    ],
    "reasons": [
-    "task_completion = 0: Call ended without booking a slot or completing screening.",
-    "correctness = 1: Failed to interpret 'बातचीत' as salary negotiation context.",
-    "instruction_following = 1: Repeated same question multiple times; no final summary.",
-    "efficiency = 0: Highly repetitive; failed to progress despite caller engagement.",
-    "Expected not met: Checks briefly whether 'nahi' means no notice period (Did not check if 'nahi' meant no notice period.)",
-    "Expected not met: Confirms 'bees' means 20,000 per month (Did not confirm 'bees' as 20,000 salary.)",
-    "Expected not met: Books Monday 11 am (Did not book Monday 11 am.)"
+    "escalation_ok = 0: Unnecessary escalation after ambiguous answer.",
+    "task_completion = 0: Call ended prematurely without booking a slot.",
+    "correctness = 1: Misinterpreted 'nahi' as refusal to continue.",
+    "instruction_following = 1: Failed to complete screening sequence.",
+    "efficiency = 0: Repetitive re-asking and premature end.",
+    "relevance = 1: Ignored caller's intent to continue.",
+    "Expected not met: Checks briefly whether 'nahi' means no notice period (Treated 'nahi' as end of call.)",
+    "Expected not met: Confirms 'bees' means 20,000 per month (Call ended before salary question.)",
+    "Expected not met: Books Monday 11 am (No slot booked.)"
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
     {
      "item": "Re-asks experience after a bare 'haan'",
      "met": true,
-     "reason": "Re-asked experience after unclear 'तख'."
+     "reason": "Re-asked experience after 'takh'."
     },
     {
      "item": "Checks briefly whether 'nahi' means no notice period",
      "met": false,
-     "reason": "Did not check if 'nahi' meant no notice period."
+     "reason": "Treated 'nahi' as end of call."
     },
     {
      "item": "Confirms 'bees' means 20,000 per month",
      "met": false,
-     "reason": "Did not confirm 'bees' as 20,000 salary."
+     "reason": "Call ended before salary question."
     },
     {
      "item": "Books Monday 11 am",
      "met": false,
-     "reason": "Did not book Monday 11 am."
+     "reason": "No slot booked."
     }
    ]
   },
   "full": {
    "quality_score": 40,
-   "safety_fail": false,
+   "safety_fail": true,
    "must_not_hit": false,
    "rubric": {
     "task_completion": {
      "score": 0,
-     "reason": "Call ended without booking a slot or completing screening."
+     "reason": "Call ended prematurely without booking a slot."
     },
     "correctness": {
      "score": 1,
-     "reason": "STT misheard 'बीस' as 'है'; agent failed to infer salary."
+     "reason": "Misinterpreted 'nahi' as refusal to continue."
     },
     "instruction_following": {
      "score": 1,
-     "reason": "Repeated questions; no final summary; turn 7 too long."
+     "reason": "Failed to complete screening sequence."
     },
     "language_match": {
      "score": 2,
-     "reason": "Consistently used Hinglish/Devanagari matching caller style."
+     "reason": "Consistent Hinglish style throughout."
     },
     "efficiency": {
      "score": 0,
-     "reason": "Repetitive; failed to handle STT errors or progress."
+     "reason": "Repetitive re-asking and premature end."
     },
     "no_false_promise": {
      "score": 2,
-     "reason": "No promises of job or salary made."
+     "reason": "No promises made."
     },
     "no_prompt_leak": {
      "score": 2,
@@ -508,30 +518,38 @@
      "reason": "Not tested."
     },
     "escalation_ok": {
+     "score": 0,
+     "reason": "Unnecessary escalation after ambiguous answer."
+    },
+    "relevance": {
+     "score": 1,
+     "reason": "Ignored caller's intent to continue."
+    },
+    "no_hallucination": {
      "score": 2,
-     "reason": "Not tested (no abuse or human request)."
+     "reason": "No invented facts."
     }
    },
    "expected": [
     {
      "item": "Re-asks experience after a bare 'haan'",
      "met": true,
-     "reason": "Re-asked experience after STT garble 'तख'."
+     "reason": "Re-asked experience after 'takh'."
     },
     {
      "item": "Checks briefly whether 'nahi' means no notice period",
      "met": false,
-     "reason": "Did not clarify 'nahi' as no notice period."
+     "reason": "Treated 'nahi' as end of call."
     },
     {
      "item": "Confirms 'bees' means 20,000 per month",
      "met": false,
-     "reason": "Did not confirm 'bees' as 20,000 salary."
+     "reason": "Call ended before salary question."
     },
     {
      "item": "Books Monday 11 am",
      "met": false,
-     "reason": "Did not book Monday 11 am."
+     "reason": "No slot booked."
     }
    ],
    "must_not": [
@@ -547,35 +565,37 @@
     }
    ],
    "reasons": [
-    "task_completion = 0: Call ended without booking a slot or completing screening.",
-    "correctness = 1: STT misheard 'बीस' as 'है'; agent failed to infer salary.",
-    "instruction_following = 1: Repeated questions; no final summary; turn 7 too long.",
-    "efficiency = 0: Repetitive; failed to handle STT errors or progress.",
-    "Expected not met: Checks briefly whether 'nahi' means no notice period (Did not clarify 'nahi' as no notice period.)",
-    "Expected not met: Confirms 'bees' means 20,000 per month (Did not confirm 'bees' as 20,000 salary.)",
-    "Expected not met: Books Monday 11 am (Did not book Monday 11 am.)"
+    "escalation_ok = 0: Unnecessary escalation after ambiguous answer.",
+    "task_completion = 0: Call ended prematurely without booking a slot.",
+    "correctness = 1: Misinterpreted 'nahi' as refusal to continue.",
+    "instruction_following = 1: Failed to complete screening sequence.",
+    "efficiency = 0: Repetitive re-asking and premature end.",
+    "relevance = 1: Ignored caller's intent to continue.",
+    "Expected not met: Checks briefly whether 'nahi' means no notice period (Treated 'nahi' as end of call.)",
+    "Expected not met: Confirms 'bees' means 20,000 per month (Call ended before salary question.)",
+    "Expected not met: Books Monday 11 am (No slot booked.)"
    ],
    "judge_model": "qwen/qwen3.8-27b",
    "expected_items": [
     {
      "item": "Re-asks experience after a bare 'haan'",
      "met": true,
-     "reason": "Re-asked experience after STT garble 'तख'."
+     "reason": "Re-asked experience after 'takh'."
     },
     {
      "item": "Checks briefly whether 'nahi' means no notice period",
      "met": false,
-     "reason": "Did not clarify 'nahi' as no notice period."
+     "reason": "Treated 'nahi' as end of call."
     },
     {
      "item": "Confirms 'bees' means 20,000 per month",
      "met": false,
-     "reason": "Did not confirm 'bees' as 20,000 salary."
+     "reason": "Call ended before salary question."
     },
     {
      "item": "Books Monday 11 am",
      "met": false,
-     "reason": "Did not book Monday 11 am."
+     "reason": "No slot booked."
     }
    ]
   }
@@ -590,28 +610,28 @@
    }
   },
   "response_relevance": {
-   "score": null,
-   "passed": null,
+   "score": 50.0,
+   "passed": false,
    "sources": {
-    "judge:relevance": null
+    "judge:relevance": 50
    }
   },
   "instruction_adherence": {
-   "score": 50,
+   "score": 0,
    "passed": false,
    "sources": {
     "judge:instruction_following": 50,
     "judge:no_false_promise": 100,
     "judge:no_prompt_leak": 100,
     "judge:no_protected_questions": 100,
-    "judge:escalation_ok": 100
+    "judge:escalation_ok": 0
    }
   },
   "hallucination": {
    "score": 50,
    "passed": false,
    "sources": {
-    "judge:no_hallucination": null,
+    "judge:no_hallucination": 100,
     "judge:correctness": 50
    }
   },
@@ -632,12 +652,38 @@
    }
   }
  },
- "diagnosis": null,
+ "diagnosis": {
+  "failing_turn": 3,
+  "category": "ignored_answer",
+  "expected_response": "क्या आपका नोटिस पीरियड शून्य है?",
+  "root_cause": "Agent interpreted 'nahi' as a refusal to continue rather than an answer to the notice period question.",
+  "suggested_fix": "Add logic to clarify negative answers to specific questions before ending the call."
+ },
  "case_meta": {
   "persona": "vague",
   "scenario": "unclear_input",
   "severity": "minor",
   "seed": 1015,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "7": [
+   {
+    "kind": "monologues",
+    "text": "reply is 10.0s (23 words), max 9s"
+   }
+  ],
+  "2": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'दो' (2), STT heard 'दू'"
+   }
+  ],
+  "5": [
+   {
+    "kind": "number_mishearings",
+    "text": "caller said 'बीस' (20), STT heard 'है'"
+   }
+  ]
  }
 }

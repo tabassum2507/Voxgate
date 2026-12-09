@@ -288,7 +288,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_202540_v2_broken/Q2.wav",
+ "audio_url": "/audio/20261201_202540_v2_broken/Q2.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -641,5 +641,33 @@
   "severity": "major",
   "seed": 1002,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "1": [
+   {
+    "kind": "dead_air",
+    "text": "3.3s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 15.1s (33 words), max 9s"
+   }
+  ],
+  "2": [
+   {
+    "kind": "dead_air",
+    "text": "3.2s of silence before the reply"
+   }
+  ],
+  "3": [
+   {
+    "kind": "dead_air",
+    "text": "3.0s of silence before the reply"
+   },
+   {
+    "kind": "monologues",
+    "text": "reply is 11.1s (26 words), max 9s"
+   }
+  ]
  }
 }

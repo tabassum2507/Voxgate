@@ -86,6 +86,15 @@ def get_call_audio(run_id: str, case_id: str) -> FileResponse:
     return FileResponse(path, media_type="audio/wav", filename=f"{run_id}_{case_id}.wav")
 
 
+@app.get("/runs/{run_id}/report.md")
+def get_report(run_id: str) -> FileResponse:
+    try:
+        path = data.report_path(RUNS_DIR, _run_id(run_id))
+    except data.NotFound as e:
+        raise HTTPException(404, str(e)) from e
+    return FileResponse(path, media_type="text/markdown", filename=f"voxgate-release-{run_id}.md")
+
+
 @app.get("/runs/{run_id}/finding")
 def get_finding(run_id: str) -> dict[str, Any]:
     try:

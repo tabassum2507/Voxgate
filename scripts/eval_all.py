@@ -6,7 +6,8 @@ For each active run (folders directly in runs/, not runs/_old):
                             root cause + suggested fix
   2. gate.gate              SHIP / REVIEW / BLOCK / INCOMPLETE, writes report.md
   3. scripts/finding.py     the "transcript judge missed it" finding (finding.md)
-then scripts/export_static.py writes dashboard/public/data/ (the read-only site).
+then scripts/export_audio.py (mp3 of failed calls) and scripts/export_static.py write
+dashboard/public/ (the read-only site).
 
 It never records new calls (that is `voxgate run --agent <version>`), so the agent's
 token budget is not touched; only the judge is called, and only where needed.
@@ -59,9 +60,16 @@ def main() -> int:
         _finding(run_id)
 
     if not args.no_export:
+        import shutil
+
+        from scripts.export_audio import export_audio
         from scripts.export_static import DEFAULT_OUT, export
 
-        index = export(DEFAULT_OUT, run_ids, audio=True, runs_dir=runs_dir)
+        if shutil.which("ffmpeg"):  # mp3s of failed calls first: export points the player at them
+            export_audio(run_ids)
+        else:
+            print("ffmpeg not found: no call audio for the dashboard (winget install Gyan.FFmpeg)")
+        index = export(DEFAULT_OUT, run_ids, runs_dir=runs_dir)
         print(f"\nDashboard data: {len(index['runs'])} runs exported to {DEFAULT_OUT}")
     return 0
 

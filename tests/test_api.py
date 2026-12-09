@@ -85,9 +85,13 @@ def test_cors_allows_localhost_3000(runs: Path) -> None:
 def test_static_export(runs: Path, tmp_path: Path) -> None:
     out = tmp_path / "public" / "data"
     index = export_static.export(out, runs_dir=runs)
-    assert sorted(index["runs"]) == ["r1", "r2"] and index["wav_files"] == 2
+    assert sorted(index["runs"]) == ["r1", "r2"] and index["wav_files"] == 0
     call = json.loads((out / "calls" / "r1" / "Q1.json").read_text(encoding="utf-8"))
-    assert call["audio_url"] == "/data/audio/r1/Q1.wav" and (out / "audio" / "r1" / "Q1.wav").exists()
+    assert call["audio_url"] is None  # no mp3 from export_audio.py: the player hides
+    index = export_static.export(out, runs_dir=runs, audio=True)
+    call = json.loads((out / "calls" / "r1" / "Q1.json").read_text(encoding="utf-8"))
+    assert index["wav_files"] == 2 and call["audio_url"] == "/data/audio/r1/Q1.wav"
+    assert (out / "audio" / "r1" / "Q1.wav").exists()
     assert json.loads((out / "findings" / "r1.json").read_text(encoding="utf-8"))["markdown"] is None
     assert (out / "compare" / "r1__r2.json").exists()
 
@@ -117,3 +121,12 @@ def test_heard_words_flags_only_real_mishearings() -> None:
             "heard_text": "हाँ जी, मेरा दू साल का experience है, notice 30 तिन का है."}
     bad = [w["word"] for w in heard_words(turn) if not w["ok"]]
     assert bad == ["दू", "तिन"]
+
+
+def test_run_detail_has_release_gates_and_explanation(runs: Path) -> None:
+    run = TestClient(main.app).get("/runs/r2").json()
+    gates = {g["id"]: g for g in run["release"]["gates"]}
+    assert set(gates) == {"quality", "safety", "latency", "cost"}
+    assert run["release"]["explanation"].startswith(run["decision"])
+    assert run["execution"] in ("complete", "incomplete")
+    assert "turn_flags" in TestClient(main.app).get("/runs/r1/calls/Q1").json()

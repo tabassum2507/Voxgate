@@ -380,7 +380,7 @@
    ]
   }
  ],
- "audio_url": "/data/audio/20261201_125921_v1_good/C5.wav",
+ "audio_url": "/audio/20261201_125921_v1_good/C5.mp3",
  "scored": true,
  "verdict": {
   "transcript_pass": true,
@@ -685,5 +685,13 @@
   "severity": "minor",
   "seed": 1020,
   "language": "hinglish"
+ },
+ "turn_flags": {
+  "2": [
+   {
+    "kind": "dead_air",
+    "text": "37.1s of silence before the reply"
+   }
+  ]
  }
 }
