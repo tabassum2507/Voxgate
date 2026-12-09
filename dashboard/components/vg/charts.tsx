@@ -15,7 +15,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { CHECK_NAME, fmtMs } from "@/lib/vg";
+import { CHECK_NAME, fmtMs, fmtShort, versionName } from "@/lib/vg";
+import { useWorkspace } from "@/lib/workspace";
 import { cn } from "@/lib/utils";
 import type { Catalog, RunDetailX, RunListItemX, ThresholdCheck } from "@/lib/types";
 
@@ -30,6 +31,8 @@ const SERIES = ["var(--series-1)", "var(--series-2)"];
  * so a run keeps its colour). Two validated series colours, so at most two runs.
  */
 export function RunComparisonChart({ runs }: { runs: RunListItemX[] }) {
+  const { catalog } = useWorkspace();
+  const name = (r: RunListItemX) => versionName(catalog, r.agent_version);
   const scored = runs.filter((r) => r.scored_calls > 0 && r.category_passed);
   const shown = scored.slice(0, 2).reverse(); // newest two, drawn oldest first
   if (!shown.length) return <p className="text-[13px] text-muted-foreground">No scored runs yet.</p>;
@@ -46,7 +49,7 @@ export function RunComparisonChart({ runs }: { runs: RunListItemX[] }) {
 
   return (
     <div>
-      <Legend items={shown.map((r, i) => ({ label: `${r.agent_version}`, sub: `${r.scored_calls} scored`, color: SERIES[i] }))} />
+      <Legend items={shown.map((r, i) => ({ label: name(r), sub: `${fmtShort(r.date)} · ${r.scored_calls} scored`, color: SERIES[i] }))} />
       <div className="h-56">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 16, right: 4, left: -18, bottom: 0 }} barGap={2} barCategoryGap="24%">
@@ -64,7 +67,7 @@ export function RunComparisonChart({ runs }: { runs: RunListItemX[] }) {
                       return (
                         <div key={id} className="flex items-center gap-2">
                           <span className="inline-block size-2 rounded-sm" style={{ background: String(p.color) }} />
-                          <span className="text-muted-foreground">{run?.agent_version}</span>
+                          <span className="text-muted-foreground">{run ? name(run) : id}</span>
                           <span className="tnum ml-auto pl-3">{String((p.payload as Record<string, unknown>)[`${id}__n`])}</span>
                         </div>
                       );
@@ -85,12 +88,12 @@ export function RunComparisonChart({ runs }: { runs: RunListItemX[] }) {
         <p>% of scored calls passing each check. Hover a bar for the call counts.</p>
         {judges.size > 1 && (
           <p className="text-review">
-            Judges differ ({shown.map((r) => `${r.agent_version}: ${r.judge_model ?? "unknown"}`).join(", ")}): results not directly comparable.
+            Judges differ ({shown.map((r) => `${name(r)}: ${r.judge_model ?? "unknown"}`).join(", ")}): results not directly comparable.
           </p>
         )}
         {incomplete.map((r) => (
           <p key={r.run_id}>
-            {r.agent_version} is {r.decision === "INCOMPLETE" ? "INCOMPLETE" : "partly scored"}: {r.unscored_calls} call
+            {name(r)} is {r.decision === "INCOMPLETE" ? "INCOMPLETE" : "partly scored"}: {r.unscored_calls} call
             {r.unscored_calls === 1 ? "" : "s"} not scored
             {r.execution_notes?.length ? ` (${r.execution_notes.join("; ")})` : ""}; its bars are out of {r.scored_calls} calls.
           </p>
@@ -107,7 +110,7 @@ function Legend({ items }: { items: { label: string; sub?: string; color: string
       {items.map((it) => (
         <li key={it.label} className="flex items-center gap-1.5">
           <span aria-hidden className="inline-block size-2.5 rounded-sm" style={{ background: it.color }} />
-          <span className="font-mono">{it.label}</span>
+          <span className="text-foreground">{it.label}</span>
           {it.sub && <span className="text-muted-foreground">{it.sub}</span>}
         </li>
       ))}

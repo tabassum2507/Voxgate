@@ -7,7 +7,8 @@
 import Link from "next/link";
 import { ArrowUpRight, Ban, CircleAlert, CircleCheck, CircleX, Info, MinusCircle } from "lucide-react";
 import { Bar, BarChart, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { CHECK_NAME, FAILURE_CATEGORY_LABEL, fmtMs, fmtNum, fmtPct, fmtUsd } from "@/lib/vg";
+import { CHECK_NAME, FAILURE_CATEGORY_LABEL, fmtMs, fmtNum, fmtPct, fmtUsd, versionName } from "@/lib/vg";
+import { useWorkspace } from "@/lib/workspace";
 import { cn } from "@/lib/utils";
 import type { CallSummaryX, Catalog, RunDetailX, RunListItemX } from "@/lib/types";
 import { DecisionPill, Drawer, Panel, SeverityPill } from "./ui";
@@ -301,13 +302,32 @@ function Swatch({ cls, label }: { cls: string; label: string }) {
 }
 
 // ---------------------------------------------------------------- heatmap
-export function ExecutionHeatmap({ run, calls, onOpen }: { run: RunDetailX; calls: CallSummaryX[]; onOpen: (id: string) => void }) {
+export function ExecutionHeatmap({ run, calls, onOpen, onClearFilters }: {
+  run: RunDetailX;
+  calls: CallSummaryX[];
+  onOpen: (id: string) => void;
+  /** Set when the page filters are narrowing `calls`. */
+  onClearFilters?: () => void;
+}) {
+  const total = run.n_cases ?? run.calls.length;
   const errors = run.integrity?.runner_errors ?? {};
   const counts = { passed: 0, failed: 0, skipped: 0, error: 0 } as Record<CallState, number>;
   for (const c of run.calls) counts[callState(c, errors)]++;
   const groups = [...new Set(calls.map((c) => c.category))].map((cat) => ({ cat, calls: calls.filter((c) => c.category === cat) }));
   return (
-    <Panel title="Test execution" meta={`${(run.n_cases ?? run.calls.length)} test cases · click a case to inspect`}>
+    <Panel
+      title="Test execution"
+      meta={
+        onClearFilters ? (
+          <span className="flex items-center gap-2">
+            <span className="text-foreground">Filtered: {calls.length} of {total} cases</span>
+            <button onClick={onClearFilters} className="text-primary hover:underline">Clear filters</button>
+          </span>
+        ) : (
+          `${total} test cases · click a case to inspect`
+        )
+      }
+    >
       <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-muted-foreground">
         {(Object.keys(STATE) as CallState[]).map((s) => (
           <span key={s} className="flex items-center gap-1.5">
@@ -478,6 +498,7 @@ export function CostAnalytics({ run, item, catalog }: { run: RunDetailX; item?: 
 
 // ------------------------------------------------------------ case drawer
 export function CaseDrawer({ run, caseId, onClose }: { run: RunDetailX; caseId: string | null; onClose: () => void }) {
+  const { catalog } = useWorkspace();
   const call = run.calls.find((c) => c.case_id === caseId);
   const errors = run.integrity?.runner_errors ?? {};
   const s = call ? callState(call, errors) : "skipped";
@@ -487,7 +508,7 @@ export function CaseDrawer({ run, caseId, onClose }: { run: RunDetailX; caseId: 
       open={!!call}
       onClose={onClose}
       title={call ? <span className="flex items-center gap-2"><span className="font-mono text-muted-foreground">{call.case_id}</span> {call.title}</span> : ""}
-      subtitle={call ? `${CHECK_NAME[call.category] ?? call.category} case · ${run.agent_version} · ${run.run_id}` : undefined}
+      subtitle={call ? `${CHECK_NAME[call.category] ?? call.category} case · ${versionName(catalog, run.agent_version)}` : undefined}
     >
       {call && (
         <div className="space-y-5 text-[13px]">

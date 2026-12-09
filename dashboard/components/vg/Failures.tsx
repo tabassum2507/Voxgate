@@ -75,7 +75,7 @@ export function Failures() {
         title="Failures"
         description={
           <>
-            Failed calls in <span className="text-foreground">{run?.agent_version}</span>, grouped by the most severe check they
+            Failed calls in <span className="text-foreground">{versionName(catalog, run?.agent_version)}</span>, grouped by the most severe check they
             fail. Root causes and fixes were written by the judge when the run was evaluated.
           </>
         }

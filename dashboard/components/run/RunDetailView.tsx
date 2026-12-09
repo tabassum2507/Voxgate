@@ -163,7 +163,7 @@ function Hero({ run }: { run: RunDetail }) {
           </Link>
           <TechnicalDetails>
             <TechRow label="run" value={run.run_id} />
-            <TechRow label="prompt version" value={run.agent_version} />
+            <TechRow label="prompt version" value={versionName(run.agent_version)} />
             <TechRow label="agent model" value={run.integrity?.configured_model} />
             <TechRow label="started" value={formatDate(run.started_at)} />
             <TechRow label="git commit" value={run.git_commit} />

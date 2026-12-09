@@ -3,6 +3,7 @@
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ALL_CATEGORIES, CATEGORY_LABEL } from "@/lib/derive";
+import { runTitle } from "@/lib/labels";
 import type { RunDetail } from "@/lib/types";
 
 /** Per-category scores of this run next to the baseline. Missing values are left out, not drawn as 0. */
@@ -16,7 +17,11 @@ export function CompareChart({ run }: { run: RunDetail }) {
     <Card>
       <CardHeader>
         <CardTitle className="text-sm">This run vs baseline</CardTitle>
-        <p className="font-mono text-xs text-muted-foreground">baseline {run.baseline_run_id}</p>
+        {run.baseline_run_id && (
+          <p className="text-xs text-muted-foreground" title={`Run ID: ${run.baseline_run_id}`}>
+            Baseline: {runTitle(run.baseline_run_id)}
+          </p>
+        )}
       </CardHeader>
       <CardContent className="h-72 pt-2">
         <ResponsiveContainer width="100%" height="100%">

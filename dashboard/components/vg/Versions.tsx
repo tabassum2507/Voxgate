@@ -56,8 +56,8 @@ function VersionsBody({ runs, catalog }: { runs: RunListItemX[]; catalog: Catalo
             return (
               <tr key={v.id} id={v.id} className="scroll-mt-20">
                 <Td className="whitespace-nowrap">
-                  <div>{v.name}</div>
-                  <div className="font-mono text-xs text-muted-foreground">{v.id}</div>
+                  <div title={`Prompt file: ${v.id}.txt`}>{v.name}</div>
+                  {v.purpose && <div className="text-xs text-muted-foreground">{v.purpose}</div>}
                 </Td>
                 <Td className="whitespace-nowrap text-muted-foreground">{fmtDate(v.date)}</Td>
                 <Td className="min-w-[240px] text-muted-foreground">{v.note}</Td>
@@ -199,7 +199,7 @@ function ComparisonBody({ catalog, a, b }: { catalog: Catalog; a: RunDetailX; b:
         </div>
       </Panel>
 
-      <PromptDiff a={va?.prompt ?? ""} b={vb?.prompt ?? ""} aName={va?.id ?? ""} bName={vb?.id ?? ""} />
+      <PromptDiff a={va?.prompt ?? ""} b={vb?.prompt ?? ""} aName={va?.name ?? ""} bName={vb?.name ?? ""} files={`${va?.id ?? ""}.txt → ${vb?.id ?? ""}.txt`} />
     </div>
   );
 }
@@ -223,7 +223,7 @@ function DeltaRow({ label, a, b, unit = "" }: { label: string; a: number | null;
   );
 }
 
-function PromptDiff({ a, b, aName, bName }: { a: string; b: string; aName: string; bName: string }) {
+function PromptDiff({ a, b, aName, bName, files }: { a: string; b: string; aName: string; bName: string; files: string }) {
   const [changedOnly, setChangedOnly] = useState(true);
   const lines = useMemo(() => diffLines(a, b), [a, b]);
   const added = lines.filter((l) => l.kind === "add").length;
@@ -231,7 +231,7 @@ function PromptDiff({ a, b, aName, bName }: { a: string; b: string; aName: strin
   const shown = changedOnly ? lines.filter((l, i) => l.kind !== "same" || near(lines, i)) : lines;
   return (
     <Panel
-      title={<span>Prompt diff <span className="font-mono text-xs font-normal text-muted-foreground">{aName}.txt → {bName}.txt</span></span>}
+      title={<span>Prompt diff <span className="text-xs font-normal text-muted-foreground" title={`Prompt files: ${files}`}>{aName} → {bName}</span></span>}
       meta={
         <span className="flex items-center gap-3">
           <span className="tnum"><span className="text-ship">+{added}</span> <span className="text-block">−{removed}</span></span>

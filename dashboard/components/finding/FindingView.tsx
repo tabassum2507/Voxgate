@@ -12,7 +12,7 @@ import { parseFindingStats } from "@/lib/derive";
 import type { Finding, RunListItem } from "@/lib/types";
 import { useData } from "@/lib/useData";
 import { cn } from "@/lib/utils";
-import { versionName } from "@/lib/labels";
+import { humanizeRunIds, versionName } from "@/lib/labels";
 import { DecisionBadge, ErrorState } from "../common";
 
 /** ?id=<run> shows that run's finding; otherwise the newest run that has one. */
@@ -75,7 +75,7 @@ export function FindingView() {
           <Card>
             <CardContent className="p-6 sm:p-8">
               <article className="prose prose-invert max-w-none prose-headings:tracking-tight prose-h1:text-2xl prose-h2:text-lg prose-a:text-primary prose-strong:text-foreground prose-code:font-mono prose-code:before:content-none prose-code:after:content-none prose-li:my-1">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{finding.markdown}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{humanizeRunIds(finding.markdown)}</ReactMarkdown>
               </article>
             </CardContent>
           </Card>

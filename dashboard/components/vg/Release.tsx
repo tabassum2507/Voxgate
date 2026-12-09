@@ -50,7 +50,7 @@ export function Release() {
                 ))}
               </div>
               <HearingRow hearing={run.release.hearing} />
-              <Panel title="Response delay per turn" meta={`${run.agent_version} · config.yaml limits`}>
+              <Panel title="Response delay per turn" meta={`${versionName(catalog, run.agent_version)} · config.yaml limits`}>
                 <LatencyStrip run={run} catalog={catalog} height={240} />
               </Panel>
             </>
@@ -92,8 +92,8 @@ function VerdictPanel({ run, catalog }: { run: RunDetailX; catalog: Catalog }) {
             <div className="mt-1 text-[13px] text-muted-foreground">{run.decision_label}</div>
           )}
           <div className="mt-3 text-[13px] text-muted-foreground">
-            {versionName(catalog, run.agent_version)} <span className="font-mono text-xs">({run.agent_version})</span> ·{" "}
-            {fmtDate(run.started_at, true)} · <span className="font-mono text-xs">{run.run_id}</span>
+            <span className="text-foreground">{versionName(catalog, run.agent_version)}</span> · {fmtDate(run.started_at, true)}
+            <div className="mt-0.5 font-mono text-[10px] text-muted-foreground/70" title="Run ID">{run.run_id}</div>
           </div>
           <p className="mt-3 max-w-3xl text-[14px] leading-relaxed">{run.release?.explanation ?? "No release decision for this run yet."}</p>
         </div>
@@ -283,7 +283,7 @@ function Rules({ catalog, className }: { catalog: Catalog; className?: string })
 }
 
 function History() {
-  const { runs, runId, setRunId } = useWorkspace();
+  const { runs, catalog, runId, setRunId } = useWorkspace();
   return (
     <Panel title="Verdict history" bodyClassName="p-0">
       <Table className="rounded-none border-0">
@@ -302,7 +302,7 @@ function History() {
               className={cn("cursor-pointer transition-colors duration-150 hover:bg-hover", r.run_id === runId && "bg-secondary")}
             >
               <Td>
-                <div className="truncate font-mono text-xs">{r.agent_version}</div>
+                <div className="truncate" title={`Run ID: ${r.run_id}`}>{versionName(catalog, r.agent_version)}</div>
                 <div className="text-xs text-muted-foreground">{fmtDate(r.date, true)}</div>
               </Td>
               <Td className="tnum text-right">{r.scored_calls ? fmtPct(r.pass_rate) : <Minus className="ml-auto size-3 text-muted-foreground" />}</Td>

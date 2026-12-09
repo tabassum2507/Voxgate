@@ -25,7 +25,7 @@ import {
 import { cn } from "@/lib/utils";
 import { IS_STATIC } from "@/lib/api";
 import { useWorkspace } from "@/lib/workspace";
-import { fmtDate, runLabel, versionName } from "@/lib/vg";
+import { DECISION_WORD, fmtShort, runLabel, versionName, versionPurpose } from "@/lib/vg";
 import { DecisionDot, Kbd } from "./ui";
 import { AUTHOR_LINKS, REPO_URL, SITE } from "@/lib/site";
 
@@ -197,13 +197,13 @@ function RunSwitcher() {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        title={`Selected run ${run.run_id}`}
+        title={`Run ID: ${run.run_id}`}
         className="flex min-w-0 max-w-[60vw] items-center gap-1.5 rounded-md border border-border px-2 py-1 text-xs transition-colors duration-150 hover:bg-hover sm:max-w-none"
       >
         <DecisionDot decision={run.decision} />
         <span className="tnum truncate">
-          <span className="sm:hidden">{run.agent_version} · {run.decision}</span>
-          <span className="hidden sm:inline">{runLabel(run)}</span>
+          <span className="sm:hidden">{versionName(catalog, run.agent_version)} · {DECISION_WORD[run.decision] ?? run.decision}</span>
+          <span className="hidden sm:inline">{runLabel(run, catalog)}</span>
         </span>
         <ChevronDown className="size-3 shrink-0 text-muted-foreground" />
       </button>
@@ -226,10 +226,12 @@ function RunSwitcher() {
             >
               <DecisionDot decision={r.decision} />
               <span className="min-w-0 flex-1">
-                <span className="tnum block truncate">{runLabel(r)}</span>
-                <span className="block truncate text-[11px] text-muted-foreground">
-                  {versionName(catalog, r.agent_version)} · {r.run_id}
+                <span className="flex items-center gap-2">
+                  <span className="truncate">{versionName(catalog, r.agent_version)}</span>
+                  <span className="ml-auto shrink-0 text-[10px] font-medium text-muted-foreground">{DECISION_WORD[r.decision] ?? r.decision}</span>
                 </span>
+                <span className="tnum block truncate text-[11px] text-muted-foreground">{fmtShort(r.date)}</span>
+                <span className="block truncate font-mono text-[10px] text-muted-foreground/70">{r.run_id}</span>
               </span>
               {r.run_id === runId && <Check className="size-3.5 shrink-0 text-primary" />}
             </button>
@@ -368,15 +370,15 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
     for (const r of runs ?? [])
       out.push({
         group: "Runs",
-        label: `${versionName(catalog, r.agent_version)} · ${fmtDate(r.date, true)}`,
-        hint: `${r.decision} · ${r.run_id}`,
+        label: `${versionName(catalog, r.agent_version)} — ${fmtShort(r.date)}`,
+        hint: DECISION_WORD[r.decision] ?? r.decision,
         run: () => {
           setRunId(r.run_id);
           go("/release");
         },
       });
     for (const v of catalog?.versions ?? [])
-      out.push({ group: "Versions", label: `${v.name}`, hint: v.id, run: () => go(`/versions#${v.id}`) });
+      out.push({ group: "Versions", label: v.name, hint: versionPurpose(catalog, v.id) ?? "Prompt version", run: () => go(`/versions#${v.id}`) });
     for (const c of catalog?.cases ?? [])
       out.push({
         group: "Test cases",

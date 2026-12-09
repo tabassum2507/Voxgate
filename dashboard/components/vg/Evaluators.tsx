@@ -1,7 +1,7 @@
 "use client";
 
 import { useRunDetail, useWorkspace } from "@/lib/workspace";
-import { METHOD_LABEL, fmtNum, versionName } from "@/lib/vg";
+import { METHOD_LABEL, fmtNum, fmtShort, versionName } from "@/lib/vg";
 import { cn } from "@/lib/utils";
 import type { DimensionDef, RunDetailX } from "@/lib/types";
 import { ErrorBlock, LoadingBlock, PageHeader, Panel, Tag } from "./ui";
@@ -36,7 +36,7 @@ export function Evaluators() {
 
       <Panel
         title="Score breakdown"
-        meta={run ? `${versionName(catalog, run.agent_version)} · ${run.run_id}` : "no run selected"}
+        meta={run ? `${versionName(catalog, run.agent_version)} · ${fmtShort(run.date)}` : "no run selected"}
         className="mb-6"
       >
         {detail.error ? (

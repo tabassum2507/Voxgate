@@ -93,8 +93,8 @@ function VerdictHero({ run }: { run: RunListItemX }) {
               {run.decision === "UNKNOWN" ? "No result" : run.decision}
             </span>
             <span className="text-[13px] text-muted-foreground">
-              {versionName(catalog, run.agent_version)} <span className="font-mono text-xs">({run.agent_version})</span> ·{" "}
-              {fmtDate(run.date, true)}
+              <span className="text-foreground">{versionName(catalog, run.agent_version)}</span> · {fmtDate(run.date, true)}{" "}
+              <span className="font-mono text-[10px] text-muted-foreground/70" title="Run ID">{run.run_id}</span>
             </span>
           </div>
           {run.explanation && <p className="mt-2 max-w-3xl text-[13px] leading-relaxed">{run.explanation}</p>}
@@ -137,10 +137,8 @@ function ReleaseHistory({ runs }: { runs: RunListItemX[] }) {
             }}
           >
             <Td>
-              <div className="font-mono text-xs">{r.agent_version}</div>
-              <div className="text-[11px] text-muted-foreground">
-                {versionName(catalog, r.agent_version)} · {fmtDate(r.date)}
-              </div>
+              <div title={`Run ID: ${r.run_id}`}>{versionName(catalog, r.agent_version)}</div>
+              <div className="text-[11px] text-muted-foreground">{fmtDate(r.date, true)}</div>
             </Td>
             <Td><DecisionPill decision={r.decision} /></Td>
             {CATEGORIES.map((c) => (
@@ -171,6 +169,7 @@ function ReleaseHistory({ runs }: { runs: RunListItemX[] }) {
 }
 
 function KeyFinding({ runs }: { runs: RunListItemX[] }) {
+  const { catalog } = useWorkspace();
   const run = runs.find((r) => r.has_finding && (r.transcript_judge?.scored ?? 0) > 0);
   if (!run?.transcript_judge) return null;
   const t = run.transcript_judge;
@@ -180,7 +179,7 @@ function KeyFinding({ runs }: { runs: RunListItemX[] }) {
     t.by_full_judge.length && `${t.by_full_judge.length} with the full judge`,
   ].filter(Boolean) as string[];
   return (
-    <Panel title="Key finding" meta={run.agent_version} className="lg:col-span-2">
+    <Panel title="Key finding" meta={versionName(catalog, run.agent_version)} className="lg:col-span-2">
       <p className="text-[13px] font-medium leading-snug">What a transcript-only judge misses</p>
       <div className="mt-3 flex items-baseline gap-2">
         <span className="tnum text-[28px] font-semibold tracking-tight">{t.missed.length}</span>
@@ -207,7 +206,8 @@ const ACTIVITY_TONE: Record<string, string> = {
 };
 
 function Activity({ runs }: { runs: RunListItemX[] }) {
-  const items = activity(runs).slice(0, 8);
+  const { catalog } = useWorkspace();
+  const items = activity(runs, catalog).slice(0, 8);
   if (!items.length) return <p className="p-4 text-[13px] text-muted-foreground">No activity yet.</p>;
   return (
     <ol className="divide-y divide-border">

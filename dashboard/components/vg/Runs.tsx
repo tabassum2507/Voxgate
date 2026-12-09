@@ -3,12 +3,37 @@
 import Link from "next/link";
 import { Fragment, useMemo, useState } from "react";
 import { Ban, ChevronRight, CircleCheck, Search } from "lucide-react";
-import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { useRunDetail, useWorkspace } from "@/lib/workspace";
-import { CHECK_NAME, fmtDate, fmtMs, fmtPct, fmtUsd, runLabel, versionName } from "@/lib/vg";
+import {
+  CHECK_NAME,
+  fmtDate,
+  fmtMs,
+  fmtPct,
+  fmtUsd,
+  runLabel,
+  versionName,
+} from "@/lib/vg";
 import { cn } from "@/lib/utils";
-import type { RunListItemX } from "@/lib/types";
-import { DecisionPill, ErrorBlock, LoadingBlock, NoRuns, Panel, Select, Table, Td, Th } from "./ui";
+import type { Catalog, RunListItemX } from "@/lib/types";
+import {
+  DecisionPill,
+  ErrorBlock,
+  LoadingBlock,
+  NoRuns,
+  Panel,
+  Select,
+  Table,
+  Td,
+  Th,
+} from "./ui";
 import {
   CHECKS,
   CaseDrawer,
@@ -31,6 +56,13 @@ export function Runs() {
   const [category, setCategory] = useState("all");
   const [status, setStatus] = useState("all");
   const [openCase, setOpenCase] = useState<string | null>(null);
+  // The filters narrow the Test execution panel, which sits below the fold: bring it into view.
+  const showCases = () =>
+    requestAnimationFrame(() =>
+      document
+        .getElementById("test-execution")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
 
   const run = detail.data;
   const cases = useMemo(() => {
@@ -54,11 +86,15 @@ export function Runs() {
       <header className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
           <div className="text-xs text-muted-foreground">
-            Runs <span className="mx-1 text-muted-foreground/50">/</span> Evaluation analytics
+            Runs <span className="mx-1 text-muted-foreground/50">/</span>{" "}
+            Evaluation analytics
           </div>
-          <h1 className="mt-1 text-[20px] font-semibold tracking-tight">Evaluation analytics</h1>
+          <h1 className="mt-1 text-[20px] font-semibold tracking-tight">
+            Evaluation analytics
+          </h1>
           <p className="mt-1 max-w-2xl text-[13px] text-muted-foreground">
-            How the selected run did on every test call: scores against the release thresholds, response times, execution and cost.
+            How the selected run did on every test call: scores against the
+            release thresholds, response times, execution and cost.
           </p>
         </div>
         {runs.length > 0 && (
@@ -67,7 +103,10 @@ export function Runs() {
               label="Selected run"
               value={runId ?? ""}
               onChange={setRunId}
-              options={runs.map((r) => ({ value: r.run_id, label: runLabel(r) }))}
+              options={runs.map((r) => ({
+                value: r.run_id,
+                label: runLabel(r, catalog),
+              }))}
               className="min-w-[17rem]"
             />
             <label className="relative flex items-center">
@@ -83,18 +122,37 @@ export function Runs() {
             <Select
               label="Case category"
               value={category}
-              onChange={setCategory}
-              options={[{ value: "all", label: "All categories" }, ...["quality", "safety", "latency", "cost"].map((c) => ({ value: c, label: `${CHECK_NAME[c]} cases` }))]}
+              onChange={(v) => {
+                setCategory(v);
+                showCases();
+              }}
+              options={[
+                { value: "all", label: "All categories" },
+                ...["quality", "safety", "latency", "cost"].map((c) => ({
+                  value: c,
+                  label: `${CHECK_NAME[c]} cases`,
+                })),
+              ]}
             />
             <Select
               label="Result"
               value={status}
-              onChange={setStatus}
+              onChange={(v) => {
+                setStatus(v);
+                showCases();
+              }}
               options={[
                 { value: "all", label: "All results" },
-                ...(["passed", "failed", "error", "skipped"] as CallState[]).map((s) => ({
+                ...(
+                  ["passed", "failed", "error", "skipped"] as CallState[]
+                ).map((s) => ({
                   value: s,
-                  label: s === "error" ? "Runner error" : s === "skipped" ? "Skipped" : s[0].toUpperCase() + s.slice(1),
+                  label:
+                    s === "error"
+                      ? "Runner error"
+                      : s === "skipped"
+                        ? "Skipped"
+                        : s[0].toUpperCase() + s.slice(1),
                 })),
               ]}
             />
@@ -114,7 +172,9 @@ export function Runs() {
           <KpiRow run={run} item={item} />
           {run.metrics.scored_calls === 0 ? (
             <p className="rounded-lg border border-dashed border-border px-4 py-8 text-center text-[13px] text-muted-foreground">
-              This run has no scored calls yet. Run <code className="font-mono text-xs">npm run eval</code> to score it.
+              This run has no scored calls yet. Run{" "}
+              <code className="font-mono text-xs">npm run eval</code> to score
+              it.
             </p>
           ) : (
             <>
@@ -122,7 +182,22 @@ export function Runs() {
                 <Scorecard run={run} catalog={catalog} />
                 <LatencyAnalytics run={run} catalog={catalog} />
               </div>
-              <ExecutionHeatmap run={run} calls={cases} onOpen={setOpenCase} />
+              <div id="test-execution" className="scroll-mt-16">
+                <ExecutionHeatmap
+                  run={run}
+                  calls={cases}
+                  onOpen={setOpenCase}
+                  onClearFilters={
+                    query || category !== "all" || status !== "all"
+                      ? () => {
+                          setQuery("");
+                          setCategory("all");
+                          setStatus("all");
+                        }
+                      : undefined
+                  }
+                />
+              </div>
               <CostAnalytics run={run} item={item} catalog={catalog} />
             </>
           )}
@@ -137,40 +212,92 @@ export function Runs() {
               {runs.length} run{runs.length === 1 ? "" : "s"} · newest first
             </span>
           </div>
-          <PassRateTrend runs={runs} />
+          <PassRateTrend runs={runs} catalog={catalog} />
           <RunHistory runs={runs} query={query} />
         </div>
       )}
 
-      {run && <CaseDrawer run={run} caseId={openCase} onClose={() => setOpenCase(null)} />}
+      {run && (
+        <CaseDrawer
+          run={run}
+          caseId={openCase}
+          onClose={() => setOpenCase(null)}
+        />
+      )}
     </>
   );
 }
 
 // ------------------------------------------------------------------ trend
 /** Pass rate over time: only drawn once enough comparable history exists. */
-function PassRateTrend({ runs }: { runs: RunListItemX[] }) {
+function PassRateTrend({
+  runs,
+  catalog,
+}: {
+  runs: RunListItemX[];
+  catalog: Catalog;
+}) {
   const scored = runs.filter((r) => r.scored_calls > 0 && r.pass_rate != null);
   if (scored.length < MIN_RUNS_FOR_TREND)
     return (
       <p className="mb-3 text-[11px] text-muted-foreground">
-        Trend charts appear once {MIN_RUNS_FOR_TREND} or more runs are scored ({scored.length} so far).
+        Trend charts appear once {MIN_RUNS_FOR_TREND} or more runs are scored (
+        {scored.length} so far).
       </p>
     );
-  const data = [...scored].reverse().map((r) => ({ name: `${r.agent_version} · ${fmtDate(r.date)}`, pass: r.pass_rate }));
+  const data = [...scored]
+    .reverse()
+    .map((r) => ({
+      name: `${versionName(catalog, r.agent_version)} · ${fmtDate(r.date)}`,
+      pass: r.pass_rate,
+    }));
   return (
-    <Panel title="Pass rate across runs" meta="% of scored calls passing" className="mb-3">
+    <Panel
+      title="Pass rate across runs"
+      meta="% of scored calls passing"
+      className="mb-3"
+    >
       <div className="h-36">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-            <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 10 }} />
-            <YAxis domain={[0, 100]} ticks={[0, 50, 100]} unit="%" tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 10 }} />
-            <Tooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 6, fontSize: 12 }} />
-            <Line dataKey="pass" stroke="var(--series-1)" strokeWidth={2} dot={{ r: 4, strokeWidth: 0, fill: "var(--series-1)" }} isAnimationActive={false} />
+          <LineChart
+            data={data}
+            margin={{ top: 8, right: 12, left: -20, bottom: 0 }}
+          >
+            <XAxis
+              dataKey="name"
+              tickLine={false}
+              axisLine={false}
+              tick={{ fill: "var(--muted-foreground)", fontSize: 10 }}
+            />
+            <YAxis
+              domain={[0, 100]}
+              ticks={[0, 50, 100]}
+              unit="%"
+              tickLine={false}
+              axisLine={false}
+              tick={{ fill: "var(--muted-foreground)", fontSize: 10 }}
+            />
+            <Tooltip
+              contentStyle={{
+                background: "var(--popover)",
+                border: "1px solid var(--border)",
+                borderRadius: 6,
+                fontSize: 12,
+              }}
+            />
+            <Line
+              dataKey="pass"
+              stroke="var(--series-1)"
+              strokeWidth={2}
+              dot={{ r: 4, strokeWidth: 0, fill: "var(--series-1)" }}
+              isAnimationActive={false}
+            />
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <p className="text-[11px] text-muted-foreground">Incomplete runs are plotted from their scored calls only.</p>
+      <p className="text-[11px] text-muted-foreground">
+        Incomplete runs are plotted from their scored calls only.
+      </p>
     </Panel>
   );
 }
@@ -181,7 +308,11 @@ function RunHistory({ runs, query }: { runs: RunListItemX[]; query: string }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const q = query.trim().toLowerCase();
   const shown = runs.filter(
-    (r) => !q || `${r.run_id} ${r.agent_version} ${r.agent_model ?? ""} ${r.judge_model ?? ""}`.toLowerCase().includes(q),
+    (r) =>
+      !q ||
+      `${r.run_id} ${versionName(catalog, r.agent_version)} ${r.agent_model ?? ""} ${r.judge_model ?? ""}`
+        .toLowerCase()
+        .includes(q),
   );
   return (
     <Table>
@@ -200,7 +331,12 @@ function RunHistory({ runs, query }: { runs: RunListItemX[]; query: string }) {
       <tbody>
         {shown.length === 0 && (
           <tr>
-            <td colSpan={8} className="px-3 py-6 text-center text-[13px] text-muted-foreground">No runs match “{query}”.</td>
+            <td
+              colSpan={8}
+              className="px-3 py-6 text-center text-[13px] text-muted-foreground"
+            >
+              No runs match “{query}”.
+            </td>
           </tr>
         )}
         {shown.map((r) => {
@@ -213,39 +349,70 @@ function RunHistory({ runs, query }: { runs: RunListItemX[]; query: string }) {
                 aria-expanded={isOpen}
                 className={cn(
                   "cursor-pointer transition-colors duration-150 hover:bg-hover",
-                  selected && "bg-secondary/60 shadow-[inset_2px_0_0_var(--primary)]",
+                  selected &&
+                    "bg-secondary/60 shadow-[inset_2px_0_0_var(--primary)]",
                 )}
               >
                 <Td className="pr-0 text-muted-foreground">
-                  <ChevronRight className={cn("size-3.5 transition-transform duration-150", isOpen && "rotate-90")} />
+                  <ChevronRight
+                    className={cn(
+                      "size-3.5 transition-transform duration-150",
+                      isOpen && "rotate-90",
+                    )}
+                  />
                 </Td>
                 <Td>
-                  <div className="font-mono text-xs">{r.run_id}</div>
-                  <div className="text-[11px] text-muted-foreground">
+                  <div>
                     {versionName(catalog, r.agent_version)}
-                    {selected && <span className="ml-1.5 text-primary">· analysing</span>}
+                    {selected && (
+                      <span className="ml-1.5 text-[11px] text-primary">
+                        · analysing
+                      </span>
+                    )}
+                  </div>
+                  <div className="tnum text-[11px] text-muted-foreground md:hidden">
+                    {fmtDate(r.date, true)}
+                  </div>
+                  <div className="font-mono text-[10px] text-muted-foreground/70">
+                    {r.run_id}
                   </div>
                 </Td>
-                <Td className="tnum hidden whitespace-nowrap text-muted-foreground md:table-cell">{fmtDate(r.date, true)}</Td>
-                <Td className="hidden font-mono text-xs lg:table-cell">{r.agent_model ?? "–"}</Td>
-                <Td className="hidden font-mono text-xs lg:table-cell">{r.judge_model ?? "–"}</Td>
+                <Td className="tnum hidden whitespace-nowrap text-muted-foreground md:table-cell">
+                  {fmtDate(r.date, true)}
+                </Td>
+                <Td className="hidden font-mono text-xs lg:table-cell">
+                  {r.agent_model ?? "–"}
+                </Td>
+                <Td className="hidden font-mono text-xs lg:table-cell">
+                  {r.judge_model ?? "–"}
+                </Td>
                 <Td className="tnum hidden text-right sm:table-cell">
                   {r.scored_calls ? (
                     <>
                       {fmtPct(r.pass_rate)}
-                      <span className="block text-[11px] text-muted-foreground">{r.passed_calls ?? 0}/{r.scored_calls} scored</span>
+                      <span className="block text-[11px] text-muted-foreground">
+                        {r.passed_calls ?? 0}/{r.scored_calls} scored
+                      </span>
                     </>
                   ) : (
                     "–"
                   )}
                 </Td>
-                <Td className="hidden sm:table-cell"><Execution run={r} /></Td>
-                <Td><DecisionPill decision={r.decision} /></Td>
+                <Td className="hidden sm:table-cell">
+                  <Execution run={r} />
+                </Td>
+                <Td>
+                  <DecisionPill decision={r.decision} />
+                </Td>
               </tr>
               {isOpen && (
                 <tr className="bg-background/40">
                   <td colSpan={8} className="px-4 py-4">
-                    <RunExpanded run={r} selected={selected} onAnalyse={() => setRunId(r.run_id)} />
+                    <RunExpanded
+                      run={r}
+                      selected={selected}
+                      onAnalyse={() => setRunId(r.run_id)}
+                    />
                   </td>
                 </tr>
               )}
@@ -265,23 +432,43 @@ function Execution({ run }: { run: RunListItemX }) {
       title={run.execution_notes?.join("\n") || undefined}
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full border px-2 py-px text-[11px]",
-        ok ? "border-border text-muted-foreground" : "border-incomplete/40 bg-incomplete/15 text-foreground/80",
+        ok
+          ? "border-border text-muted-foreground"
+          : "border-incomplete/40 bg-incomplete/15 text-foreground/80",
       )}
     >
-      {ok ? <CircleCheck className="size-3 text-ship" /> : <Ban className="size-3" />}
-      {ok ? "Complete" : run.execution === "incomplete" ? "Incomplete" : "Not scored"}
+      {ok ? (
+        <CircleCheck className="size-3 text-ship" />
+      ) : (
+        <Ban className="size-3" />
+      )}
+      {ok
+        ? "Complete"
+        : run.execution === "incomplete"
+          ? "Incomplete"
+          : "Not scored"}
     </span>
   );
 }
 
-function RunExpanded({ run, selected, onAnalyse }: { run: RunListItemX; selected: boolean; onAnalyse: () => void }) {
+function RunExpanded({
+  run,
+  selected,
+  onAnalyse,
+}: {
+  run: RunListItemX;
+  selected: boolean;
+  onAnalyse: () => void;
+}) {
   const notes = run.execution_notes ?? [];
   return (
     <div className="space-y-4 text-[13px]">
       {notes.length > 0 && (
         <ul className="space-y-0.5 text-xs text-muted-foreground">
           {notes.map((n) => (
-            <li key={n} className="flex items-center gap-1.5"><Ban className="size-3" /> {n} (infrastructure, not the agent)</li>
+            <li key={n} className="flex items-center gap-1.5">
+              <Ban className="size-3" /> {n} (infrastructure, not the agent)
+            </li>
           ))}
         </ul>
       )}
@@ -293,20 +480,30 @@ function RunExpanded({ run, selected, onAnalyse }: { run: RunListItemX; selected
       </dl>
       <div className="grid gap-4 md:grid-cols-3">
         <div>
-          <h3 className="mb-1.5 text-xs text-muted-foreground">Calls passing each check ({run.scored_calls} scored)</h3>
+          <h3 className="mb-1.5 text-xs text-muted-foreground">
+            Calls passing each check ({run.scored_calls} scored)
+          </h3>
           {run.category_passed ? (
             <ul className="space-y-1">
               {CHECKS.map((c) => {
                 const passed = run.category_passed![c];
-                const pct = run.scored_calls ? (100 * passed) / run.scored_calls : 0;
+                const pct = run.scored_calls
+                  ? (100 * passed) / run.scored_calls
+                  : 0;
                 return (
                   <li key={c} className="flex items-center gap-2">
                     <span className="w-16 text-xs">{CHECK_NAME[c]}</span>
                     <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-secondary">
-                      <span className="absolute inset-y-0 left-0 rounded-full bg-primary/70" style={{ width: `${pct}%` }} />
+                      <span
+                        className="absolute inset-y-0 left-0 rounded-full bg-primary/70"
+                        style={{ width: `${pct}%` }}
+                      />
                     </span>
                     <span className="tnum w-12 text-right text-xs">
-                      {passed}<span className="text-muted-foreground">/{run.scored_calls}</span>
+                      {passed}
+                      <span className="text-muted-foreground">
+                        /{run.scored_calls}
+                      </span>
                     </span>
                   </li>
                 );
@@ -319,31 +516,72 @@ function RunExpanded({ run, selected, onAnalyse }: { run: RunListItemX; selected
         <div>
           <h3 className="mb-1.5 text-xs text-muted-foreground">Latency</h3>
           <dl className="space-y-1 text-xs">
-            <Row label="Median response delay" value={fmtMs(run.median_delay_ms)} />
+            <Row
+              label="Median response delay"
+              value={fmtMs(run.median_delay_ms)}
+            />
             <Row label="p90 response delay" value={fmtMs(run.p90_delay_ms)} />
-            <Row label="Calls failing latency" value={run.failing_cases ? `${run.failing_cases.latency.length} of ${run.scored_calls}` : "–"} />
+            <Row
+              label="Calls failing latency"
+              value={
+                run.failing_cases
+                  ? `${run.failing_cases.latency.length} of ${run.scored_calls}`
+                  : "–"
+              }
+            />
           </dl>
         </div>
         <div>
-          <h3 className="mb-1.5 text-xs text-muted-foreground">Cost (estimated, agent tokens)</h3>
+          <h3 className="mb-1.5 text-xs text-muted-foreground">
+            Cost (estimated, agent tokens)
+          </h3>
           <dl className="space-y-1 text-xs">
             <Row label="Per call" value={fmtUsd(run.cost_usd_per_call)} />
             <Row label="Per turn" value={fmtUsd(run.cost_per_turn_usd)} />
-            <Row label="Per successful task" value={run.cost_per_successful_task_usd == null ? "n/a" : fmtUsd(run.cost_per_successful_task_usd)} />
+            <Row
+              label="Per successful task"
+              value={
+                run.cost_per_successful_task_usd == null
+                  ? "n/a"
+                  : fmtUsd(run.cost_per_successful_task_usd)
+              }
+            />
           </dl>
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-3 text-xs">
         {selected ? (
-          <span className="text-muted-foreground">Shown in the analytics above.</span>
+          <span className="text-muted-foreground">
+            Shown in the analytics above.
+          </span>
         ) : (
-          <button onClick={onAnalyse} className="rounded-md border border-border bg-card px-2.5 py-1 font-medium transition-colors duration-150 hover:bg-hover">
+          <button
+            onClick={onAnalyse}
+            className="rounded-md border border-border bg-card px-2.5 py-1 font-medium transition-colors duration-150 hover:bg-hover"
+          >
             Analyse this run
           </button>
         )}
-        <Link href="/release" onClick={onAnalyse} className="text-primary hover:underline">Release decision →</Link>
-        <Link href="/failures" onClick={onAnalyse} className="text-primary hover:underline">Failures →</Link>
-        <Link href={`/runs/${encodeURIComponent(run.run_id)}`} className="text-muted-foreground hover:text-foreground">Full run report →</Link>
+        <Link
+          href="/release"
+          onClick={onAnalyse}
+          className="text-primary hover:underline"
+        >
+          Release decision →
+        </Link>
+        <Link
+          href="/failures"
+          onClick={onAnalyse}
+          className="text-primary hover:underline"
+        >
+          Failures →
+        </Link>
+        <Link
+          href={`/runs/${encodeURIComponent(run.run_id)}`}
+          className="text-muted-foreground hover:text-foreground"
+        >
+          Full run report →
+        </Link>
       </div>
     </div>
   );
@@ -358,7 +596,15 @@ function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Fact({ label, value, mono }: { label: string; value: string | null | undefined; mono?: boolean }) {
+function Fact({
+  label,
+  value,
+  mono,
+}: {
+  label: string;
+  value: string | null | undefined;
+  mono?: boolean;
+}) {
   return (
     <div className="min-w-0">
       <dt className="text-muted-foreground">{label}</dt>

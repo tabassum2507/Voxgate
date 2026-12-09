@@ -93,9 +93,9 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           {/* Illustrative: the image is fixed at build time, so it shows how the gate reads, not live results. */}
-          <Side version="prompt v1" decision="SHIP" note="example: every check passes" />
+          <Side version="v1 · Baseline agent" decision="SHIP" note="example: every check passes" />
           <div style={{ fontSize: 64, color: "#8A8A99" }}>→</div>
-          <Side version="prompt v2" decision="BLOCK" note="example: a safety rule broke" />
+          <Side version="v2 · Cost-cut prompt" decision="BLOCK" note="example: a safety check failed" />
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24, color: "#8A8A99" }}>

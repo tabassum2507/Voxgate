@@ -45,6 +45,23 @@ export const VERSION_ORDER = ["v1_good", "v2_broken", "v1_1_good"];
 export function versionName(v: string | undefined | null): string {
   return (v && VERSIONS[v]?.name) || (v ? v.replace(/_(good|broken|bad|test)$/i, "").replace(/_/g, ".") : "Unknown version");
 }
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "20261201_202540_v2_broken" -> "v2 · Cost-cut prompt — 1 Dec, 20:25" (folder names stay as they are). */
+export function runTitle(runId: string): string {
+  const m = /^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})\d{2}_(.+)$/.exec(runId);
+  if (!m) return runId;
+  const [, , mo, d, h, mi, version] = m;
+  return `${versionName(version)} — ${Number(d)} ${MONTHS[Number(mo) - 1] ?? mo}, ${h}:${mi}`;
+}
+
+/** Swap raw run ids in prose for display names; ids inside commands (after --run) are kept. */
+export function humanizeRunIds(text: string): string {
+  return text.replace(/(--run\s+)?\b(\d{8}_\d{6}_[a-z0-9_]+)\b/g, (all, flag: string | undefined, id: string) =>
+    flag ? all : runTitle(id),
+  );
+}
+
 export function versionBlurb(v: string | undefined | null): string | null {
   return (v && VERSIONS[v]?.blurb) || null;
 }

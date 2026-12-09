@@ -160,7 +160,7 @@ export function NoRuns() {
   return (
     <EmptyState title="No runs yet">
       Run <code className="rounded bg-secondary px-1 py-px font-mono text-xs">npm run eval</code> to generate results
-      (record calls first with <code className="rounded bg-secondary px-1 py-px font-mono text-xs">voxgate run --agent v1_good</code>).
+      (record calls first with <code className="rounded bg-secondary px-1 py-px font-mono text-xs">voxgate run --agent &lt;version id&gt;</code>).
     </EmptyState>
   );
 }
